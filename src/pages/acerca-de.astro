@@ -1,0 +1,28 @@
+---
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContentHeader from '../components/ContentHeader.astro';
+import ProseContent from '../components/ProseContent.astro';
+
+const entry = await getEntry('pages', 'acerca-de');
+if (!entry) throw new Error('Página no encontrada');
+
+const { Content } = await render(entry);
+---
+
+<BaseLayout
+  title={entry.data.title}
+  description={entry.data.description}
+  seoTitle={entry.data.seoTitle}
+  seoDescription={entry.data.seoDescription}
+  ogImage={entry.data.ogImage}
+  sitemap={entry.data.sitemap}
+  currentPath="/acerca-de"
+>
+  <article class="container section">
+    <ContentHeader title={entry.data.title} />
+    <ProseContent>
+      <Content />
+    </ProseContent>
+  </article>
+</BaseLayout>

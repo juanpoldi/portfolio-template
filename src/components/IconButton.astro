@@ -1,0 +1,42 @@
+---
+import { Icon } from 'astro-icon/components';
+
+interface Props {
+  href: string;
+  icon: string;
+  label: string;
+}
+
+const { href, icon, label } = Astro.props;
+---
+
+<a class="icon-button" href={href} aria-label={label}>
+  <Icon name={icon} class="icon-button__icon" aria-hidden="true" />
+</a>
+
+<style>
+  .icon-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-full);
+    background-color: var(--btn-secondary-surface);
+    color: var(--btn-secondary-fg);
+    border: 1px solid var(--btn-secondary-border);
+    text-decoration: none;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+
+  .icon-button:hover,
+  .icon-button:focus-visible {
+    transform: translateY(-1px);
+    border-color: var(--fg-2);
+  }
+
+  .icon-button__icon {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+</style>

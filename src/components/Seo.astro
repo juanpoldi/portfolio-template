@@ -1,0 +1,63 @@
+---
+import { site } from '../config/site';
+
+interface Props {
+  title: string;
+  description: string;
+  seoTitle?: string;
+  seoDescription?: string;
+  ogImage?: string;
+  sitemap?: boolean;
+}
+
+const {
+  title,
+  description,
+  seoTitle,
+  seoDescription,
+  ogImage,
+  sitemap = true,
+} = Astro.props;
+
+const base = Astro.site ?? new URL('https://localhost');
+const finalTitle = seoTitle ?? `${title} — ${site.name}`;
+const finalDescription = seoDescription ?? description;
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const pageUrl = new URL(path, base).toString();
+
+const resolveImage = (input?: string) => {
+  if (!input) return new URL(site.ogImage, base).toString();
+  if (/^https?:\/\//.test(input)) return input;
+  return new URL(input, base).toString();
+};
+const ogImageUrl = resolveImage(ogImage);
+
+const ogSiteName = `${site.tagline} — ${site.name}`;
+---
+
+<title>{finalTitle}</title>
+<meta name="description" content={finalDescription} />
+
+{
+  sitemap ? (
+    <link rel="canonical" href={pageUrl} />
+  ) : (
+    <meta name="robots" content="noindex, nofollow" />
+  )
+}
+
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="icon" type="image/x-icon" href="/favicon.ico" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={ogSiteName} />
+<meta property="og:title" content={finalTitle} />
+<meta property="og:description" content={finalDescription} />
+<meta property="og:url" content={pageUrl} />
+<meta property="og:image" content={ogImageUrl} />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={finalTitle} />
+<meta name="twitter:description" content={finalDescription} />
+<meta name="twitter:image" content={ogImageUrl} />

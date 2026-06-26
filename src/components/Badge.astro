@@ -1,0 +1,36 @@
+---
+interface Props {
+  label: string;
+  variant?: 'solid' | 'transparent';
+  class?: string;
+}
+
+const { label, variant = 'solid', class: className } = Astro.props;
+---
+
+<span class:list={['badge', className]} data-variant={variant}>{label}</span>
+
+<style>
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    height: 32px;
+    padding: 0 14px;
+    border-radius: var(--radius-full);
+    font-size: 0.75rem;
+    line-height: 1.66;
+    font-weight: 500;
+    color: var(--badge-fg);
+    text-transform: capitalize;
+    white-space: nowrap;
+  }
+
+  .badge[data-variant='solid'] {
+    background-color: var(--badge-solid-surface);
+  }
+
+  .badge[data-variant='transparent'] {
+    background-color: var(--badge-transparent-surface);
+    backdrop-filter: blur(4px);
+  }
+</style>

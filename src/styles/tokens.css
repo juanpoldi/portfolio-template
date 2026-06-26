@@ -1,0 +1,91 @@
+:root {
+  /* Neutral (Tailwind) */
+  --neutral-50: #fafafa;
+  --neutral-100: #f5f5f5;
+  --neutral-200: #e5e5e5;
+  --neutral-300: #d4d4d4;
+  --neutral-400: #a3a3a3;
+  --neutral-500: #737373;
+  --neutral-600: #525252;
+  --neutral-700: #404040;
+  --neutral-800: #262626;
+  --neutral-900: #171717;
+  --neutral-950: #0a0a0a;
+  --white: #ffffff;
+
+  /* Espaciado (escala Tailwind, en rem) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-14: 3.5rem;
+  --space-16: 4rem;
+
+  /* Radios */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-full: 999px;
+
+  /* Layout */
+  --max-width: 1536px;
+  --reading-width: 768px;
+  --gutter: var(--space-6);
+
+  /* Superficies y texto */
+  --bg: var(--neutral-950);
+  --surface: var(--neutral-900);
+  --fg-0: var(--neutral-50);
+  --fg-1: var(--neutral-200);
+  --fg-2: var(--neutral-400);
+  --border: var(--neutral-800);
+
+  /* Botón primario */
+  --btn-primary-surface: var(--neutral-50);
+  --btn-primary-fg: var(--neutral-950);
+
+  /* Botón secundario */
+  --btn-secondary-surface: var(--neutral-950);
+  --btn-secondary-fg: var(--white);
+  --btn-secondary-border: var(--neutral-700);
+
+  /* Tabs */
+  --tab-selected-surface: var(--neutral-700);
+  --tab-default-surface: transparent;
+  --tab-fg: var(--white);
+
+  /* Badges */
+  --badge-solid-surface: var(--neutral-500);
+  --badge-transparent-surface: rgb(10 10 10 / 0.7);
+  --badge-fg: var(--white);
+
+  /* Overlay */
+  --overlay: rgb(10 10 10 / 0.4);
+}
+
+/* Light mode tokens */
+[data-theme="light"] {
+  --bg: var(--neutral-50);
+  --surface: var(--neutral-100);
+  --fg-0: var(--neutral-950);
+  --fg-1: var(--neutral-800);
+  --fg-2: var(--neutral-500);
+  --border: var(--neutral-200);
+
+  --btn-primary-surface: var(--neutral-950);
+  --btn-primary-fg: var(--neutral-50);
+
+  --btn-secondary-surface: var(--neutral-50);
+  --btn-secondary-fg: var(--neutral-950);
+  --btn-secondary-border: var(--neutral-300);
+
+  --tab-selected-surface: var(--neutral-200);
+  --tab-fg: var(--neutral-950);
+
+  --badge-solid-surface: var(--neutral-600);
+
+  --overlay: rgb(10 10 10 / 0.35);
+}

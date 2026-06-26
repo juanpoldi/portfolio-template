@@ -1,0 +1,140 @@
+---
+const categories = [
+  { id: 'all', label: 'Todo' },
+  { id: 'producto', label: 'Diseño de Producto' },
+  { id: 'investigacion', label: 'Investigación UX' },
+  { id: 'sistemas', label: 'Sistemas de Diseño' },
+];
+---
+
+<div class="category-tabs" role="tablist" aria-label="Filtrar proyectos por categoría">
+  {
+    categories.map((cat, index) => (
+      <button
+        class="category-tabs__button"
+        type="button"
+        role="tab"
+        data-category={cat.id}
+        aria-selected={index === 0 ? 'true' : 'false'}
+        aria-pressed={index === 0 ? 'true' : 'false'}
+        tabindex={index === 0 ? 0 : -1}
+      >
+        {cat.label}
+      </button>
+    ))
+  }
+</div>
+
+<script>
+  (function () {
+    const tabs = document.querySelectorAll<HTMLButtonElement>('.category-tabs__button');
+    const cards = document.querySelectorAll<HTMLElement>('.project-card');
+
+    function updateSelection(selected: HTMLButtonElement) {
+      tabs.forEach((tab) => {
+        const isSelected = tab === selected;
+        tab.setAttribute('aria-selected', String(isSelected));
+        tab.setAttribute('aria-pressed', String(isSelected));
+        tab.tabIndex = isSelected ? 0 : -1;
+        tab.classList.toggle('is-selected', isSelected);
+      });
+
+      const category = selected.dataset.category;
+      cards.forEach((card) => {
+        const cardCategory = card.dataset.category;
+        if (!cardCategory) return;
+        const visible = category === 'all' || cardCategory === category;
+        card.style.display = visible ? '' : 'none';
+        card.hidden = !visible;
+      });
+    }
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => updateSelection(tab));
+
+      tab.addEventListener('keydown', (event) => {
+        const items = Array.from(tabs);
+        const index = items.indexOf(tab);
+        let nextIndex = index;
+
+        if (event.key === 'ArrowRight') {
+          nextIndex = (index + 1) % items.length;
+        } else if (event.key === 'ArrowLeft') {
+          nextIndex = (index - 1 + items.length) % items.length;
+        } else if (event.key === 'Home') {
+          nextIndex = 0;
+        } else if (event.key === 'End') {
+          nextIndex = items.length - 1;
+        } else {
+          return;
+        }
+
+        event.preventDefault();
+        items[nextIndex].focus();
+        updateSelection(items[nextIndex]);
+      });
+    });
+
+    const initial = document.querySelector<HTMLButtonElement>('.category-tabs__button[data-category="all"]');
+    if (initial) {
+      updateSelection(initial);
+    }
+
+    // Activar categoría desde hash (#categoria=producto)
+    const hash = window.location.hash;
+    const match = hash.match(/categoria=(producto|investigacion|sistemas)/);
+    if (match) {
+      const target = document.querySelector<HTMLButtonElement>(
+        `.category-tabs__button[data-category="${match[1]}"]`
+      );
+      if (target) {
+        updateSelection(target);
+        target.scrollIntoView({ inline: 'center', behavior: 'smooth' });
+      }
+    }
+  })();
+</script>
+
+<style>
+  .category-tabs {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: var(--space-2);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding-bottom: var(--space-1);
+  }
+
+  .category-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .category-tabs__button {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    height: 36px;
+    padding: 0 16px;
+    border-radius: var(--radius-full);
+    background-color: var(--tab-default-surface);
+    color: var(--tab-fg);
+    font-size: 0.875rem;
+    line-height: 1;
+    font-weight: 500;
+    border: 1px solid transparent;
+    scroll-snap-align: start;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .category-tabs__button:hover,
+  .category-tabs__button:focus-visible {
+    border-color: var(--fg-2);
+  }
+
+  .category-tabs__button[aria-selected='true'],
+  .category-tabs__button.is-selected {
+    background-color: var(--tab-selected-surface);
+  }
+</style>

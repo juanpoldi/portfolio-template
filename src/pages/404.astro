@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ButtonPrimary from '../components/ButtonPrimary.astro';
+---
+
+<BaseLayout
+  title="Página no encontrada"
+  description="La página que buscas no existe o ha sido movida."
+  sitemap={false}
+>
+  <section class="container section not-found">
+    <div class="not-found__content">
+      <p class="not-found__code">404</p>
+      <h1 class="not-found__title text-page-title">Página no encontrada</h1>
+      <p class="not-found__text text-body">
+        La página que buscas no existe o ha sido movida. Puedes volver al inicio para seguir explorando.
+      </p>
+      <ButtonPrimary href="/" label="Volver al inicio" icon="ph:arrow-left" />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 60vh;
+    text-align: center;
+  }
+
+  .not-found__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-5);
+    max-width: 56ch;
+  }
+
+  .not-found__code {
+    font-size: clamp(4rem, 10vw, 7rem);
+    line-height: 1;
+    font-weight: 600;
+    color: var(--neutral-700);
+  }
+
+  .not-found__title {
+    max-width: none;
+  }
+</style>

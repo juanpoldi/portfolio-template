@@ -1,0 +1,114 @@
+---
+import Avatar from './Avatar.astro';
+import ButtonPrimary from './ButtonPrimary.astro';
+import ButtonSecondary from './ButtonSecondary.astro';
+import IconButton from './IconButton.astro';
+import IconButtonPrimary from './IconButtonPrimary.astro';
+import ThemeToggle from './ThemeToggle.astro';
+import { site } from '../config/site';
+
+interface Props {
+  homeLink?: boolean;
+}
+
+const { homeLink = true } = Astro.props;
+
+const avatarSrc = site.avatar;
+const name = site.name;
+---
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <div class="site-header__brand">
+      {
+        homeLink ? (
+          <a href="/" class="site-header__brand-link" aria-label={`Inicio — ${name}`}>
+            <Avatar size={48} src={avatarSrc} alt={name} />
+            <span class="site-header__name">{name}</span>
+          </a>
+        ) : (
+          <div class="site-header__brand-link">
+            <Avatar size={48} src={avatarSrc} alt={name} />
+            <span class="site-header__name">{name}</span>
+          </div>
+        )
+      }
+    </div>
+    <nav class="site-header__nav" aria-label="Navegación principal">
+      <div class="site-header__nav-desktop">
+        <ButtonPrimary href="/acerca-de" label="Acerca de" icon="ph:user" />
+        <ButtonSecondary href="/servicios" label="Servicios" icon="ph:briefcase" />
+      </div>
+      <div class="site-header__nav-mobile">
+        <IconButtonPrimary href="/acerca-de" icon="ph:user" label="Acerca de" />
+        <IconButton href="/servicios" icon="ph:briefcase" label="Servicios" />
+      </div>
+      <ThemeToggle />
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding-block: var(--space-6);
+    background-color: color-mix(in srgb, var(--bg) 90%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .site-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+
+  .site-header__brand-link {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    text-decoration: none;
+  }
+
+  .site-header__name {
+    font-size: 1.5rem;
+    line-height: 1.2;
+    font-weight: 600;
+    color: var(--fg-0);
+  }
+
+  .site-header__nav {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .site-header__nav-desktop {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .site-header__nav-mobile {
+    display: none;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  @media (max-width: 767px) {
+    .site-header__name {
+      display: none;
+    }
+
+    .site-header__nav-desktop {
+      display: none;
+    }
+
+    .site-header__nav-mobile {
+      display: flex;
+    }
+  }
+</style>

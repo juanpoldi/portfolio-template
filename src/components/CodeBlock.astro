@@ -1,0 +1,82 @@
+---
+interface Props {
+  code: string;
+  filename?: string;
+  lang?: string;
+}
+
+const { code, filename, lang = 'astro' } = Astro.props;
+
+const lines = code.replace(/\n$/, '').split('\n');
+---
+
+<figure class="codeblock">
+  {
+    filename && (
+      <figcaption class="codeblock__filename">
+        <span class="codeblock__dot" />
+        <span class="codeblock__dot" />
+        <span class="codeblock__dot" />
+        {filename}
+      </figcaption>
+    )
+  }
+  <pre class="codeblock__pre" data-lang={lang}><code>{lines.map((line) => <span class="codeblock__line">{line || '\u00a0'}</span>)}</code></pre>
+</figure>
+
+<style>
+  .codeblock {
+    margin: 0;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background-color: #0d1117;
+  }
+
+  .codeblock__filename {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-4);
+    background-color: #161b22;
+    border-bottom: 1px solid var(--border);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.75rem;
+    color: #8b949e;
+  }
+
+  .codeblock__dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: #30363d;
+  }
+
+  .codeblock__filename .codeblock__dot:nth-child(1) {
+    background-color: #f85149;
+  }
+
+  .codeblock__filename .codeblock__dot:nth-child(2) {
+    background-color: #d29922;
+  }
+
+  .codeblock__filename .codeblock__dot:nth-child(3) {
+    background-color: #3fb950;
+  }
+
+  .codeblock__pre {
+    margin: 0;
+    padding: var(--space-4);
+    overflow-x: auto;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.8125rem;
+    line-height: 1.7;
+    color: #c9d1d9;
+    background-color: #0d1117;
+  }
+
+  .codeblock__line {
+    display: block;
+    white-space: pre;
+  }
+</style>

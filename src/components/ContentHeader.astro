@@ -1,0 +1,42 @@
+---
+import Badge from './Badge.astro';
+
+interface Props {
+  title: string;
+  badgeLabel?: string;
+}
+
+const { title, badgeLabel } = Astro.props;
+---
+
+<header class="content-header">
+  <div class="content-header__inner">
+    <div class="content-header__breadcrumb">
+      <slot name="breadcrumb" />
+    </div>
+    {badgeLabel && <Badge label={badgeLabel} variant="solid" />}
+    <h1 class="content-header__title text-page-title">{title}</h1>
+  </div>
+</header>
+
+<style>
+  .content-header {
+    padding-block: var(--space-10) var(--space-8);
+  }
+
+  .content-header__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-5);
+    text-align: center;
+  }
+
+  .content-header__breadcrumb {
+    margin-bottom: var(--space-3);
+  }
+
+  .content-header__title {
+    max-width: 20ch;
+  }
+</style>

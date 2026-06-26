@@ -1,0 +1,30 @@
+---
+import { Image } from 'astro:assets';
+
+interface Props {
+  size: 48 | 80;
+  src: string;
+  alt: string;
+}
+
+const { size, src, alt } = Astro.props;
+---
+
+<Image
+  class="avatar"
+  src={src}
+  alt={alt}
+  width={size}
+  height={size}
+  loading="lazy"
+/>
+
+<style define:vars={{ size: `${size}px` }}>
+  .avatar {
+    width: var(--size);
+    height: var(--size);
+    border-radius: var(--radius-full);
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+</style>

@@ -1,17 +1,73 @@
 ---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CategoryTabs from '../components/CategoryTabs.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { site } from '../config/site';
 
+const projects = await getCollection('projects', ({ data }) => !data.draft);
+projects.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout
+  title={site.tagline}
+  description="Diseñadora UX especializada en productos digitales, investigación cualitativa y sistemas de diseño."
+  variant="home"
+>
+  <section class="container section project-section" aria-labelledby="proyectos-titulo">
+    <h2 id="proyectos-titulo" class="sr-only">Proyectos</h2>
+    <CategoryTabs />
+    <div class="project-grid">
+      {
+        projects.map((p) => (
+          <ProjectCard
+            title={p.data.title}
+            description={p.data.description}
+            category={p.data.category}
+            cover={p.data.cover}
+            href={`/proyectos/${p.id}`}
+          />
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .project-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+  }
+
+  .project-grid {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: var(--space-6);
+  }
+
+  @media (min-width: 640px) {
+    .project-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .project-grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-8);
+    }
+  }
+</style>

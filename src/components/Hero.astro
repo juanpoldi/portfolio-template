@@ -1,0 +1,153 @@
+---
+import { Image } from 'astro:assets';
+import Avatar from './Avatar.astro';
+import ButtonPrimary from './ButtonPrimary.astro';
+import ButtonSecondary from './ButtonSecondary.astro';
+import ThemeToggle from './ThemeToggle.astro';
+import { site } from '../config/site';
+
+const avatarSrc = site.avatar;
+const heroImage = 'https://images.unsplash.com/photo-1497215728101-856f4ea42174?w=1200&q=80&fit=crop';
+const name = site.name;
+---
+
+<header class="hero">
+  <div class="container hero__inner">
+    <div class="hero__theme">
+      <ThemeToggle />
+    </div>
+    <div class="hero__content">
+      <div class="hero__avatar">
+        <Avatar size={80} src={avatarSrc} alt={name} />
+        <span class="hero__name">{name}</span>
+      </div>
+      <h1 class="hero__title text-hero">
+        Diseño experiencias digitales centradas en las personas
+      </h1>
+      <p class="hero__info text-body">
+        Especializada en diseño de producto, investigación cualitativa y sistemas de diseño. Ayudo a equipos a construir interfaces claras, coherentes y escalables.
+      </p>
+      <div class="hero__actions">
+        <ButtonPrimary href="/acerca-de" label="Acerca de" icon="ph:arrow-right" />
+        <ButtonSecondary href="/servicios" label="Servicios" icon="ph:briefcase" />
+      </div>
+    </div>
+    <div class="hero__media">
+      <Image
+        class="hero__image"
+        src={heroImage}
+        alt="Espacio de trabajo minimalista con ordenador y plantas"
+        width={1200}
+        height={900}
+        loading="eager"
+      />
+    </div>
+  </div>
+</header>
+
+<style>
+  .hero {
+    padding-block: 26px var(--space-10);
+  }
+
+  .hero__inner {
+    display: grid;
+    grid-template-columns: 1fr;
+    row-gap: var(--space-4);
+    align-items: center;
+  }
+
+  .hero__content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  .hero__avatar {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+
+  .hero__avatar :global(.avatar) {
+    width: 80px;
+    height: 80px;
+  }
+
+  .hero__theme {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    grid-column: 1 / -1;
+  }
+
+  .hero__name {
+    font-size: 1.5rem;
+    line-height: 1.2;
+    font-weight: 600;
+    color: var(--fg-0);
+  }
+
+  .hero__title {
+    max-width: 16ch;
+  }
+
+  .hero__info {
+    max-width: 50ch;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-2);
+  }
+
+  .hero__media {
+    margin-top: var(--space-4);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+
+  .hero__image {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+  }
+
+  @media (max-width: 1023px) {
+    .hero__avatar :global(.avatar) {
+      width: 56px;
+      height: 56px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .hero__avatar :global(.avatar) {
+      width: 48px;
+      height: 48px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .hero__inner {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto 1fr;
+      column-gap: var(--space-14);
+      row-gap: var(--space-8);
+    }
+
+    .hero__content {
+      grid-column: 1;
+      grid-row: 2;
+    }
+
+    .hero__media {
+      grid-column: 2;
+      grid-row: 2;
+      margin-top: 0;
+    }
+  }
+</style>

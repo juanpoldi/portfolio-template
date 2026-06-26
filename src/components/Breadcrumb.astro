@@ -1,0 +1,81 @@
+---
+import { Icon } from 'astro-icon/components';
+
+interface Props {
+  category: string;
+  title: string;
+}
+
+const { category, title } = Astro.props;
+
+const categoryLabels: Record<string, string> = {
+  producto: 'Diseño de Producto',
+  investigacion: 'Investigación UX',
+  sistemas: 'Sistemas de Diseño',
+};
+
+const categoryHref = `/#categoria=${category}`;
+---
+
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <ol class="breadcrumb__list">
+    <li class="breadcrumb__item">
+      <a class="breadcrumb__link" href="/">Inicio</a>
+    </li>
+    <li class="breadcrumb__item" aria-hidden="true">
+      <Icon name="ph:caret-right" class="breadcrumb__separator" />
+    </li>
+    <li class="breadcrumb__item">
+      <a class="breadcrumb__link" href={categoryHref}>{categoryLabels[category] ?? category}</a>
+    </li>
+    <li class="breadcrumb__item" aria-hidden="true">
+      <Icon name="ph:caret-right" class="breadcrumb__separator" />
+    </li>
+    <li class="breadcrumb__item">
+      <span class="breadcrumb__text breadcrumb__text--current" aria-current="page">{title}</span>
+    </li>
+  </ol>
+</nav>
+
+<style>
+  .breadcrumb {
+    width: 100%;
+  }
+
+  .breadcrumb__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    font-size: 0.875rem;
+    line-height: 1.57;
+  }
+
+  .breadcrumb__link {
+    color: var(--fg-2);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+    transition: color 0.2s ease;
+  }
+
+  .breadcrumb__link:hover,
+  .breadcrumb__link:focus-visible {
+    color: var(--fg-0);
+  }
+
+  .breadcrumb__text {
+    color: var(--fg-2);
+  }
+
+  .breadcrumb__text--current {
+    color: var(--fg-0);
+    font-weight: 500;
+  }
+
+  .breadcrumb__separator {
+    width: 0.875rem;
+    height: 0.875rem;
+    color: var(--fg-2);
+  }
+</style>
