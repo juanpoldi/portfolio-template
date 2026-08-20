@@ -3,6 +3,7 @@ title: Onboarding para SaaS B2B
 description: Diseño de un flujo de onboarding guiado que redujo el time-to-value de una herramienta de analítica de datos.
 category: producto
 cover: https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&q=80&fit=crop
+coverAlt: Portátil abierto sobre una mesa con un panel de métricas de usuarios en pantalla
 date: 2024-10-08
 tags: [saas, onboarding, b2b]
 draft: false

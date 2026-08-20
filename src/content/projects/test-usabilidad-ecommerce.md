@@ -3,6 +3,7 @@ title: Test de Usabilidad en E-commerce
 description: Evaluación de usabilidad remota para rediseñar el checkout de una tienda online de electrónica.
 category: investigacion
 cover: https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1200&q=80&fit=crop
+coverAlt: Clienta pagando con el móvil en el mostrador de una tienda mientras la atiende un dependiente
 date: 2024-09-08
 tags: [ecommerce, usabilidad, checkout]
 draft: false

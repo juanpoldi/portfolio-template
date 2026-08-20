@@ -2,6 +2,7 @@
 title: Acerca de
 description: Conoce a María López, diseñadora UX especializada en productos digitales centradas en las personas.
 updated: 2024-12-01
+pageType: ProfilePage
 ---
 
 ## Quién soy

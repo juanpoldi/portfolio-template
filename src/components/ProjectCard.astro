@@ -7,17 +7,19 @@ interface Props {
   description: string;
   category: string;
   cover: string;
+  /** Texto alternativo de la portada. Si falta, se describe por el título. */
+  coverAlt?: string;
   href: string;
 }
 
-const { title, description, category, cover, href } = Astro.props;
+const { title, description, category, cover, coverAlt, href } = Astro.props;
 ---
 
 <a class="project-card" href={href} data-category={category}>
   <Image
     class="project-card__image"
     src={cover}
-    alt={`Portada de ${title}`}
+    alt={coverAlt ?? `Portada de ${title}`}
     width={800}
     height={600}
     loading="lazy"

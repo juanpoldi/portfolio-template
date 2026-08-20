@@ -3,6 +3,7 @@ title: Rediseño App de Banca
 description: Rediseño completo de la app móvil de un banco digital para reducir el tiempo de tareas clave y mejorar la confianza del usuario.
 category: producto
 cover: https://images.unsplash.com/photo-1563986768609-322da13575f3?w=1200&q=80&fit=crop
+coverAlt: Persona trabajando con un portátil y un teléfono móvil a la vez en una cafetería
 date: 2024-11-15
 tags: [fintech, app móvil, usabilidad]
 draft: false

@@ -3,6 +3,7 @@ title: Documentación de Diseño
 description: Rediseño de la documentación de un design system para mejorar su descubrimiento y adopción entre desarrolladores y diseñadores.
 category: sistemas
 cover: https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1200&q=80&fit=crop
+coverAlt: Portátil mostrando un editor de código con resaltado de sintaxis sobre fondo oscuro
 date: 2024-08-05
 tags: [documentación, design system, adopción]
 draft: false

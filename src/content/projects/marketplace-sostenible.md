@@ -3,6 +3,7 @@ title: Marketplace Sostenible
 description: Diseño de experiencia para un marketplace de productos eco-friendly, desde descubrimiento hasta checkout.
 category: producto
 cover: https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=1200&q=80&fit=crop
+coverAlt: Manos sosteniendo un puñado de tierra con un pequeño brote verde sobre un suelo de hojas
 date: 2024-09-20
 tags: [marketplace, ecommerce, sostenibilidad]
 draft: false

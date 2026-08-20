@@ -3,6 +3,7 @@ title: Design System Fintech
 description: Creación de un sistema de diseño end-to-end para una fintech con productos web, móvil y back-office.
 category: sistemas
 cover: https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&q=80&fit=crop
+coverAlt: Pantalla de portátil con un panel de analítica web lleno de gráficos de barras y líneas
 date: 2024-11-20
 tags: [design system, fintech, componentes]
 draft: false

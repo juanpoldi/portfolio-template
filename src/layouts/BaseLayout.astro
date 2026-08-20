@@ -3,6 +3,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Hero from '../components/Hero.astro';
 import Seo from '../components/Seo.astro';
+import type { BreadcrumbItem, Props as SeoProps } from '../components/Seo.astro';
 import { site } from '@config';
 
 interface Props {
@@ -11,7 +12,16 @@ interface Props {
   seoTitle?: string;
   seoDescription?: string;
   ogImage?: string;
+  ogImageAlt?: string;
   sitemap?: boolean;
+  noindex?: boolean;
+  nofollow?: boolean;
+  pageType?: SeoProps['pageType'];
+  publishedTime?: Date;
+  modifiedTime?: Date;
+  section?: string;
+  tags?: string[];
+  breadcrumbs?: BreadcrumbItem[];
   currentPath?: string;
   variant?: 'home' | 'internal';
 }
@@ -22,7 +32,16 @@ const {
   seoTitle,
   seoDescription,
   ogImage,
+  ogImageAlt,
   sitemap,
+  noindex,
+  nofollow,
+  pageType,
+  publishedTime,
+  modifiedTime,
+  section,
+  tags,
+  breadcrumbs,
   currentPath,
   variant = 'internal',
 } = Astro.props;
@@ -33,12 +52,31 @@ const {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <script is:inline>
+    <script is:inline define:vars={{ themeColor: site.themeColor }}>
       (function () {
         const stored = localStorage.getItem('theme');
         const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
         const theme = stored || (systemDark ? 'dark' : 'light');
         document.documentElement.dataset.theme = theme;
+
+        // Mantiene la barra del navegador alineada con el tema elegido, que
+        // puede no coincidir con la preferencia del sistema.
+        document.addEventListener('DOMContentLoaded', function () {
+          const sync = function () {
+            const current = document.documentElement.dataset.theme;
+            document
+              .querySelectorAll('meta[name="theme-color"]')
+              .forEach(function (meta) {
+                meta.setAttribute('content', themeColor[current] || themeColor.light);
+                meta.removeAttribute('media');
+              });
+          };
+          sync();
+          new MutationObserver(sync).observe(document.documentElement, {
+            attributes: true,
+            attributeFilter: ['data-theme'],
+          });
+        });
       })();
     </script>
     <Seo
@@ -47,7 +85,16 @@ const {
       seoTitle={seoTitle}
       seoDescription={seoDescription}
       ogImage={ogImage}
+      ogImageAlt={ogImageAlt}
       sitemap={sitemap}
+      noindex={noindex}
+      nofollow={nofollow}
+      pageType={pageType}
+      publishedTime={publishedTime}
+      modifiedTime={modifiedTime}
+      section={section}
+      tags={tags}
+      breadcrumbs={breadcrumbs}
     />
 
     {

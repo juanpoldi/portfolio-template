@@ -6,6 +6,7 @@ import ContentHeader from '../../components/ContentHeader.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import ProseContent from '../../components/ProseContent.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
+import { categoryLabel } from '@config';
 
 export async function getStaticPaths() {
   const projects = await getCollection('projects', ({ data }) => !data.draft);
@@ -26,6 +27,8 @@ const related = projects
   .filter((p) => p.data.category === entry.data.category && p.id !== entry.id)
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
   .slice(0, 3);
+
+const label = categoryLabel(entry.data.category);
 ---
 
 <BaseLayout
@@ -34,7 +37,20 @@ const related = projects
   seoTitle={entry.data.seoTitle}
   seoDescription={entry.data.seoDescription}
   ogImage={entry.data.ogImage ?? entry.data.cover}
+  ogImageAlt={entry.data.coverAlt}
   sitemap={entry.data.sitemap}
+  noindex={entry.data.noindex}
+  nofollow={entry.data.nofollow}
+  pageType="CreativeWork"
+  publishedTime={entry.data.date}
+  modifiedTime={entry.data.updated}
+  section={label}
+  tags={entry.data.tags}
+  breadcrumbs={[
+    { label: 'Inicio', href: '/' },
+    { label, href: `/proyectos/${entry.data.category}` },
+    { label: entry.data.title },
+  ]}
 >
   <article class="container section project-detail">
     <ContentHeader title={entry.data.title} badgeLabel={entry.data.category}>
@@ -44,7 +60,7 @@ const related = projects
     <figure class="featured-image">
       <Image
         src={entry.data.cover}
-        alt={`Portada de ${entry.data.title}`}
+        alt={entry.data.coverAlt}
         width={1200}
         height={900}
         loading="eager"
@@ -68,6 +84,7 @@ const related = projects
                 description={p.data.description}
                 category={p.data.category}
                 cover={p.data.cover}
+                coverAlt={p.data.coverAlt}
                 href={`/proyectos/${p.id}`}
               />
             ))}

@@ -17,6 +17,14 @@ const { Content } = await render(entry);
   seoDescription={entry.data.seoDescription}
   ogImage={entry.data.ogImage}
   sitemap={entry.data.sitemap}
+  noindex={entry.data.noindex}
+  nofollow={entry.data.nofollow}
+  pageType={entry.data.pageType}
+  modifiedTime={entry.data.updated}
+  breadcrumbs={[
+    { label: 'Inicio', href: '/' },
+    { label: entry.data.title },
+  ]}
   currentPath="/legal/privacidad"
 >
   <article class="container section">

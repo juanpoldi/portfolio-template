@@ -1,13 +1,40 @@
 ---
 import { site, siteUrl } from '@config';
 
-interface Props {
+export interface BreadcrumbItem {
+  label: string;
+  /** Ruta absoluta del sitio. Se omite en el último nivel. */
+  href?: string;
+}
+
+export interface Props {
   title: string;
   description: string;
   seoTitle?: string;
   seoDescription?: string;
   ogImage?: string;
+  /** Texto alternativo de la imagen compartida. */
+  ogImageAlt?: string;
+  /** Equivalente heredado de `noindex`. */
   sitemap?: boolean;
+  noindex?: boolean;
+  nofollow?: boolean;
+  /** Tipo de Schema.org de la página. Los proyectos usan `CreativeWork`. */
+  pageType?:
+    | 'WebPage'
+    | 'AboutPage'
+    | 'ContactPage'
+    | 'ProfilePage'
+    | 'FAQPage'
+    | 'CollectionPage'
+    | 'CreativeWork';
+  /** Fecha de publicación (solo artículos y proyectos). */
+  publishedTime?: Date;
+  modifiedTime?: Date;
+  /** Categoría del contenido. */
+  section?: string;
+  tags?: string[];
+  breadcrumbs?: BreadcrumbItem[];
 }
 
 const {
@@ -16,48 +43,198 @@ const {
   seoTitle,
   seoDescription,
   ogImage,
+  ogImageAlt,
   sitemap = true,
+  noindex = false,
+  nofollow = false,
+  pageType = 'WebPage',
+  publishedTime,
+  modifiedTime,
+  section,
+  tags,
+  breadcrumbs,
 } = Astro.props;
 
 const base = Astro.site ?? new URL(siteUrl);
-const finalTitle = seoTitle ?? `${title} — ${site.name}`;
-const finalDescription = seoDescription ?? description;
+
+/**
+ * Recorta un texto sin partir palabras. Cortar a mitad de palabra produce
+ * resultados peores que el problema que se intenta evitar.
+ */
+function truncate(text: string, max: number): string {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max - 1);
+  const lastSpace = cut.lastIndexOf(' ');
+  return `${(lastSpace > max * 0.6 ? cut.slice(0, lastSpace) : cut).trimEnd()}…`;
+}
+
+// ── Título y descripción ───────────────────────────────────────────────
+const rawTitle = seoTitle ?? title;
+// El sufijo no se repite si el título ya menciona el nombre del sitio.
+const withSuffix = rawTitle.includes(site.name) ? rawTitle : `${rawTitle} — ${site.name}`;
+const finalTitle = truncate(withSuffix, site.seo.titleMaxLength);
+const finalDescription = truncate(
+  seoDescription ?? description,
+  site.seo.descriptionMaxLength
+);
+
+// ── Indexación ─────────────────────────────────────────────────────────
+const isNoindex = noindex || sitemap === false;
+const robots = [isNoindex ? 'noindex' : 'index', nofollow ? 'nofollow' : 'follow'].join(', ');
 
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const pageUrl = new URL(path, base).toString();
 
-const resolveImage = (input?: string) => {
-  if (!input) return new URL(site.ogImage, base).toString();
-  if (/^https?:\/\//.test(input)) return input;
-  return new URL(input, base).toString();
-};
-const ogImageUrl = resolveImage(ogImage);
+// ── Imagen social ──────────────────────────────────────────────────────
+const toAbsolute = (input: string) =>
+  /^https?:\/\//.test(input) ? input : new URL(input, base).toString();
 
+const usesDefaultImage = !ogImage;
+const ogImageUrl = toAbsolute(ogImage ?? site.ogImage);
+const ogImageAltText = ogImageAlt ?? finalDescription;
+
+// Solo se declaran dimensiones cuando se conocen de verdad: la imagen por
+// defecto es 1200×630. Las portadas de proyecto son 4:3, así que anunciar
+// esas medidas sería falso.
+const ogImageIsPng = ogImageUrl.endsWith('.png');
+
+const isArticle = pageType === 'CreativeWork';
+const ogType = isArticle ? 'article' : 'website';
 const ogSiteName = `${site.tagline} — ${site.name}`;
+
+const twitterHandle = site.socials.find((s) => s.handle)?.handle;
+
+// ── Datos estructurados ────────────────────────────────────────────────
+const personId = `${siteUrl}/#person`;
+
+const person = {
+  '@type': 'Person',
+  '@id': personId,
+  name: site.name,
+  jobTitle: site.role,
+  description: site.description,
+  url: `${siteUrl}/`,
+  image: toAbsolute(site.avatar),
+  email: site.email,
+  ...(site.phone ? { telephone: site.phone } : {}),
+  ...(site.location ? { address: { '@type': 'PostalAddress', name: site.location } } : {}),
+  ...(site.socials.length > 0 ? { sameAs: site.socials.map((s) => s.href) } : {}),
+};
+
+const website = {
+  '@type': 'WebSite',
+  '@id': `${siteUrl}/#website`,
+  url: `${siteUrl}/`,
+  name: ogSiteName,
+  description: site.description,
+  inLanguage: site.lang,
+  publisher: { '@id': personId },
+};
+
+const pageSchema = isArticle
+  ? {
+      '@type': 'CreativeWork',
+      '@id': `${pageUrl}#creativework`,
+      name: rawTitle,
+      headline: rawTitle,
+      description: finalDescription,
+      url: pageUrl,
+      image: ogImageUrl,
+      inLanguage: site.lang,
+      author: { '@id': personId },
+      creator: { '@id': personId },
+      ...(publishedTime ? { datePublished: publishedTime.toISOString() } : {}),
+      ...(modifiedTime ? { dateModified: modifiedTime.toISOString() } : {}),
+      ...(section ? { about: section } : {}),
+      ...(tags?.length ? { keywords: tags.join(', ') } : {}),
+      isPartOf: { '@id': `${siteUrl}/#website` },
+    }
+  : {
+      '@type': pageType,
+      '@id': `${pageUrl}#webpage`,
+      name: rawTitle,
+      description: finalDescription,
+      url: pageUrl,
+      inLanguage: site.lang,
+      isPartOf: { '@id': `${siteUrl}/#website` },
+      ...(pageType === 'ProfilePage' ? { mainEntity: { '@id': personId } } : {}),
+      ...(modifiedTime ? { dateModified: modifiedTime.toISOString() } : {}),
+    };
+
+const breadcrumbSchema =
+  breadcrumbs && breadcrumbs.length > 0
+    ? {
+        '@type': 'BreadcrumbList',
+        '@id': `${pageUrl}#breadcrumb`,
+        itemListElement: breadcrumbs.map((item, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          name: item.label,
+          ...(item.href ? { item: new URL(item.href, base).toString() } : {}),
+        })),
+      }
+    : null;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [website, person, pageSchema, ...(breadcrumbSchema ? [breadcrumbSchema] : [])],
+};
 ---
 
 <title>{finalTitle}</title>
 <meta name="description" content={finalDescription} />
+<meta name="author" content={site.name} />
+<meta name="robots" content={robots} />
 
-{
-  sitemap ? (
-    <link rel="canonical" href={pageUrl} />
-  ) : (
-    <meta name="robots" content="noindex, nofollow" />
-  )
-}
+{!isNoindex && <link rel="canonical" href={pageUrl} />}
+
+<meta name="theme-color" content={site.themeColor.dark} media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content={site.themeColor.light} media="(prefers-color-scheme: light)" />
 
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="icon" type="image/x-icon" href="/favicon.ico" />
 
-<meta property="og:type" content="website" />
+<meta property="og:type" content={ogType} />
+<meta property="og:locale" content={site.locale} />
 <meta property="og:site_name" content={ogSiteName} />
 <meta property="og:title" content={finalTitle} />
 <meta property="og:description" content={finalDescription} />
 <meta property="og:url" content={pageUrl} />
 <meta property="og:image" content={ogImageUrl} />
+<meta property="og:image:secure_url" content={ogImageUrl} />
+<meta property="og:image:alt" content={ogImageAltText} />
+{ogImageIsPng && <meta property="og:image:type" content="image/png" />}
+{
+  usesDefaultImage && (
+    <>
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+    </>
+  )
+}
+
+{
+  isArticle && (
+    <>
+      {publishedTime && (
+        <meta property="article:published_time" content={publishedTime.toISOString()} />
+      )}
+      {modifiedTime && (
+        <meta property="article:modified_time" content={modifiedTime.toISOString()} />
+      )}
+      {section && <meta property="article:section" content={section} />}
+      {tags?.map((tag) => <meta property="article:tag" content={tag} />)}
+      <meta property="article:author" content={site.name} />
+    </>
+  )
+}
 
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={finalTitle} />
 <meta name="twitter:description" content={finalDescription} />
 <meta name="twitter:image" content={ogImageUrl} />
+<meta name="twitter:image:alt" content={ogImageAltText} />
+{twitterHandle && <meta name="twitter:site" content={twitterHandle} />}
+{twitterHandle && <meta name="twitter:creator" content={twitterHandle} />}
+
+<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} is:inline />

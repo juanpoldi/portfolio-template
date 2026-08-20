@@ -2,6 +2,22 @@ import { defineCollection } from 'astro:content';
 import { z } from 'zod';
 import { glob } from 'astro/loaders';
 
+/** Campos SEO comunes a todas las colecciones. */
+const seoFields = {
+  /** Título alternativo solo para buscadores y redes. */
+  seoTitle: z.string().optional(),
+  /** Descripción alternativa solo para buscadores y redes. */
+  seoDescription: z.string().optional(),
+  /** Imagen al compartir. Idealmente 1200×630. */
+  ogImage: z.string().optional(),
+  /** Excluye la página del índice y del sitemap. Es el campo preferente. */
+  noindex: z.boolean().default(false),
+  /** Impide que la página transmita autoridad a sus enlaces. */
+  nofollow: z.boolean().default(false),
+  /** Equivalente heredado de `noindex: true`. Se mantiene por compatibilidad. */
+  sitemap: z.boolean().default(true),
+};
+
 const projects = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
   schema: z.object({
@@ -9,14 +25,15 @@ const projects = defineCollection({
     description: z.string(),
     category: z.enum(['producto', 'investigacion', 'sistemas']),
     cover: z.string(),
+    /** Texto alternativo de la portada. Obligatorio por accesibilidad y SEO. */
+    coverAlt: z.string(),
     date: z.date(),
+    /** Fecha de la última revisión. Alimenta `article:modified_time`. */
+    updated: z.date().optional(),
     tags: z.array(z.string()).optional(),
     draft: z.boolean().default(false),
     order: z.number().optional(),
-    seoTitle: z.string().optional(),
-    seoDescription: z.string().optional(),
-    ogImage: z.string().optional(),
-    sitemap: z.boolean().default(true),
+    ...seoFields,
   }),
 });
 
@@ -26,10 +43,11 @@ const pages = defineCollection({
     title: z.string(),
     description: z.string(),
     updated: z.date().optional(),
-    seoTitle: z.string().optional(),
-    seoDescription: z.string().optional(),
-    ogImage: z.string().optional(),
-    sitemap: z.boolean().default(true),
+    /** Tipo de Schema.org de la página. */
+    pageType: z
+      .enum(['WebPage', 'AboutPage', 'ContactPage', 'ProfilePage', 'FAQPage'])
+      .default('WebPage'),
+    ...seoFields,
   }),
 });
 
