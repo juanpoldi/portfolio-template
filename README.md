@@ -2,78 +2,101 @@
 
 Portfolio personal de diseño UX construido con [Astro](https://astro.build). Sitio estático, accesible y orientado a contenido, con casos de estudio gestionados como colecciones de Markdown, modo claro/oscuro y SEO listo para producción.
 
+## 🚀 Empezar
+
+```bash
+npm install
+npm run dev
+```
+
+Para hacerlo tuyo, edita **`site.config.ts`** — es el único archivo con tus datos. O deja que lo haga un agente: rellena [PERSONALIZAR.md](PERSONALIZAR.md) y ejecuta `/personalizar`.
+
+## 📚 Guías
+
+| Guía | Para qué |
+|---|---|
+| [PERSONALIZAR.md](PERSONALIZAR.md) | Poner tu dominio, tu nombre y tus datos tras clonar. |
+| [docs/proyectos.md](docs/proyectos.md) | Publicar un caso de estudio. |
+| [docs/paginas.md](docs/paginas.md) | Crear o editar páginas estáticas. |
+| [docs/seo.md](docs/seo.md) | Cómo funciona el SEO de cada URL. |
+
 ## ✨ Características
 
-- **Astro 6** con salida estática (`output: 'static'`).
-- **Casos de estudio** como contenido Markdown tipado (colección `projects`) organizados en tres categorías: producto, investigación y sistemas.
+- **Astro 7** con salida estática (`output: 'static'`).
+- **Configuración en un solo archivo**: dominio, identidad, navegación, textos del hero y ajustes SEO.
+- **Casos de estudio** como Markdown tipado, en tres categorías con página propia e indexable.
 - **Páginas de contenido** (acerca de, servicios y legales) también en Markdown.
-- **Modo claro/oscuro** mediante un sistema de design tokens (`src/styles/tokens.css`).
-- **SEO y compartido social**: metadatos, imágenes Open Graph y sitemap automático.
-- **RSS** (`/rss.xml`) y **robots.txt** generados dinámicamente.
+- **Modo claro/oscuro** mediante design tokens (`src/styles/tokens.css`).
+- **SEO y GEO**: Open Graph completo, Twitter Cards y datos estructurados (`Person`, `CreativeWork`, `BreadcrumbList`).
+- **RSS**, **sitemap** y **robots.txt** generados a partir del dominio configurado.
 - **Iconos** vía `astro-icon` + Phosphor Icons.
-- **Tipografía** Inter Variable autoalojada (`@fontsource-variable/inter`).
+- **Tipografía** Inter Variable autoalojada.
 
-## 🗂️ Estructura del proyecto
+## 🗂️ Estructura
 
 ```text
 /
-├── public/                 # Assets estáticos (fuentes, imágenes OG, favicon)
-├── src/
-│   ├── components/         # Componentes de UI (Header, Hero, ProjectCard, etc.)
-│   ├── config/
-│   │   └── site.ts         # Configuración global del sitio (nombre, descripción, OG)
-│   ├── content/
-│   │   ├── projects/       # Casos de estudio en Markdown
-│   │   └── pages/          # Páginas de contenido (acerca de, servicios, legal)
-│   ├── content.config.ts   # Esquemas de las colecciones de contenido
-│   ├── layouts/
-│   │   └── BaseLayout.astro
-│   ├── pages/              # Rutas del sitio
-│   │   ├── proyectos/[slug].astro
-│   │   ├── legal/
-│   │   ├── rss.xml.js
-│   │   └── robots.txt.ts
-│   └── styles/             # tokens.css, global.css, prose.css
-├── astro.config.mjs
-└── package.json
+├── site.config.ts          # ← El archivo que editas al clonar
+├── astro.config.ts         # Lee el dominio de site.config.ts
+├── PERSONALIZAR.md         # Formulario de personalización
+├── docs/                   # Guías de contenido y SEO
+├── public/                 # Fuentes, favicon, imagen OG
+└── src/
+    ├── components/         # Header, Hero, ProjectCard, Seo, SocialLinks…
+    ├── content/
+    │   ├── projects/       # Casos de estudio
+    │   └── pages/          # Acerca de, servicios, legales
+    ├── content.config.ts   # Esquemas del frontmatter
+    ├── layouts/
+    ├── pages/
+    │   ├── index.astro
+    │   ├── proyectos/
+    │   │   ├── [slug].astro       # Detalle de proyecto
+    │   │   └── [categoria].astro  # Listado por categoría
+    │   ├── legal/
+    │   ├── componentes.astro      # Galería de componentes (oculta)
+    │   ├── rss.xml.js
+    │   └── robots.txt.ts
+    └── styles/
 ```
 
 ## 📝 Añadir un caso de estudio
 
-Crea un archivo Markdown en `src/content/projects/` con el frontmatter requerido:
+Crea un Markdown en `src/content/projects/`. El nombre del archivo es la URL.
 
 ```markdown
 ---
-title: 'Título del proyecto'
-description: 'Resumen breve del caso de estudio.'
-category: 'producto' # producto | investigacion | sistemas
-cover: '/ruta/a/la/portada.png'
+title: Rediseño del checkout
+description: Cómo redujimos el abandono del carrito un 23 %.
+category: producto          # producto | investigacion | sistemas
+cover: /images/portada.jpg
+coverAlt: Persona comprando desde el móvil
 date: 2026-01-15
-tags: ['UX', 'Research']
-draft: false
+tags: [checkout, ecommerce]
 ---
 
 Contenido del caso de estudio…
 ```
 
-Campos opcionales: `order`, `seoTitle`, `seoDescription`, `ogImage`, `sitemap`.
+Los detalles —campos opcionales, imágenes, borradores— están en [docs/proyectos.md](docs/proyectos.md).
 
 ## 🧞 Comandos
 
-Todos los comandos se ejecutan desde la raíz del proyecto:
-
-| Comando             | Acción                                              |
-| :------------------ | :-------------------------------------------------- |
-| `npm install`       | Instala las dependencias                            |
-| `npm run dev`       | Inicia el servidor de desarrollo en `localhost:4321`|
-| `npm run build`     | Compila el sitio de producción en `./dist/`         |
-| `npm run preview`   | Previsualiza la build localmente                    |
-| `npm run astro ...` | Ejecuta comandos del CLI de Astro                   |
+| Comando | Acción |
+| :--- | :--- |
+| `npm install` | Instala las dependencias |
+| `npm run dev` | Servidor de desarrollo en `localhost:4321` |
+| `npm run build` | Compila el sitio en `./dist/` |
+| `npm run preview` | Previsualiza la build |
+| `npx astro check` | Comprueba los tipos |
 
 ## ⚙️ Configuración
 
-- Edita los datos globales del sitio (nombre, tagline, descripción, avatar, OG) en `src/config/site.ts`.
-- Ajusta la URL de producción en `astro.config.mjs` (`site`).
+Todo vive en **`site.config.ts`**: dominio, idioma, identidad, contacto, imágenes, navegación, redes sociales, textos del hero, categorías y ajustes SEO.
+
+Al publicar, cambia `url` por tu dominio real. De ahí se derivan el canonical, el Open Graph, el sitemap, el RSS y el `robots.txt`.
+
+> Si cambias el dominio, los hosts de imagen o las exclusiones del sitemap, reinicia `npm run dev`: esos valores se leen al arrancar.
 
 ## 📦 Requisitos
 
