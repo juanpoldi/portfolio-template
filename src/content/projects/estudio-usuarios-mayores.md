@@ -34,7 +34,7 @@ La investigación combinó métodos presenciales y remotos durante seis semanas:
 
 ## Hallazgos clave
 
-Los participantes valoraban la autonomía, pero necesitaban **seguridad y apoyo visible** en cada paso. Los errores más frecuentes surgían de terminología técnica y botiones poco diferenciados.
+Los participantes valoraban la autonomía, pero necesitaban **seguridad y apoyo visible** en cada paso. Los errores más frecuentes surgían de terminología técnica y botones poco diferenciados.
 
 ```markdown
 Perfil 1: Ana, 68 años, usuario principiante

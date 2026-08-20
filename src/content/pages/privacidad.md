@@ -26,7 +26,7 @@ Los datos técnicos mencionados se utilizan únicamente para:
 
 ## Tus derechos
 
-Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad escribiendo a [holo@marialopez.ux](mailto:hola@marialopez.ux).
+Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad escribiendo a [hola@marialopez.ux](mailto:hola@marialopez.ux).
 
 > "La privacidad no es un lujo, es un derecho."
 

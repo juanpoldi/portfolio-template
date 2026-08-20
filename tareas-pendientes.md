@@ -6,15 +6,12 @@
 
 ## Críticas / antes de producción
 
-- [ ] **Definir el dominio real** en `astro.config.mjs` (`site`).
-  - Actual: `https://portfolio-ux.example.com` (placeholder). Ya no está hardcodeado en ningún otro sitio; canonical, OG, sitemap, RSS y `robots.txt` lo derivan de `Astro.site`.
-- [x] **`robots.txt`** ahora es un endpoint dinámico que usa `Astro.site` (domain-agnostic).
-- [ ] **Corregir typos en contenido Markdown:**
-  - `src/content/pages/privacidad.md`: `[holo@marialopez.ux]` → `[hola@marialopez.ux]`.
-  - `src/content/projects/estudio-usuarios-mayores.md`: "botiones" → "botones".
-- [ ] **Actualizar `README.md`** para reflejar el proyecto real (actualmente es el template por defecto de Astro).
-- [ ] **Hacer commit del trabajo realizado** en Git.
-  - Actualmente solo existe el commit inicial del template y todo el desarrollo está sin trackear.
+- [x] **Dominio configurable en un solo lugar**: `url` de `site.config.ts` (raíz). `astro.config.ts` lo lee y de ahí derivan canonical, OG, sitemap, RSS y `robots.txt`. Verificado con un dominio ficticio: cero restos en `dist/`.
+  - [ ] **Pendiente al publicar**: sustituir el placeholder `https://portfolio-ux.example.com` por el dominio real.
+- [x] **`robots.txt`** es un endpoint dinámico que usa `Astro.site` (domain-agnostic), más las reglas `Disallow` de la configuración.
+- [x] **Typos corregidos** en `privacidad.md` (`holo@` → `hola@`) y `estudio-usuarios-mayores.md` ("botiones" → "botones").
+- [x] **`README.md` reescrito** como índice del proyecto, enlazando `PERSONALIZAR.md` y las tres guías de `docs/`.
+- [x] **Trabajo commiteado** en la rama `feat/config-central-seo`.
 
 ---
 
@@ -54,8 +51,8 @@
   - `src/components/Seo.astro` → `og:site_name` y sufijo del `<title>`.
   - `src/pages/index.astro` → título de la home.
   - `src/pages/rss.xml.js` → título y descripción del feed.
-- [ ] **Ampliar la configuración con:** email, redes sociales, descripción SEO por defecto de la home.
-- [ ] **El dominio del sitio** se define en un único lugar: `site` de `astro.config.mjs` (lo lee `Astro.site`). Sustituir el placeholder por el dominio real al publicar.
+- [x] **Configuración ampliada y movida a `site.config.ts` (raíz)**, con: dominio, idioma y locale, email, teléfono, ubicación, redes sociales, `homeDescription`, `themeColor`, `remoteImageHosts`, navegación, enlaces legales, textos e imagen del hero, categorías y ajustes SEO. `src/config/site.ts` eliminado; se accede vía el alias `@config`.
+- [x] **El dominio se define en un único lugar**: `url` de `site.config.ts`. `PUBLIC_SITE_URL` lo sobrescribe en despliegues de previsualización.
 
 ---
 
@@ -85,11 +82,27 @@ Implementación domain-agnostic y name-agnostic: ni el dominio ni el nombre del 
 - [x] **`rss.xml.js`** usa `context.site` y la config central para título/descripción.
 - [x] **Config central del perfil** (`src/config/site.ts`): `name`, `tagline`, `description`, `avatar`, `ogImage`. Consumida por `Seo.astro`, `Header`, `Footer`, `Hero`, `index`, `rss`.
 
+### SEO y GEO avanzado ✅
+
+Adaptación de las reglas SEO/GEO al proyecto (ver `docs/seo.md`).
+
+- [x] **JSON-LD** con `@graph`: `WebSite` + `Person` (con `jobTitle` y `sameAs`) en todas las páginas, más `CreativeWork` en proyectos, `ProfilePage` en `/acerca-de`, `CollectionPage` en categorías y `BreadcrumbList` donde hay migas.
+  - Adaptado: `Person` en lugar de `Organization` por ser un portfolio personal. Sin `SearchAction`: no hay buscador.
+- [x] **Open Graph completo**: `og:locale`, `og:image:secure_url`, `og:image:alt` y dimensiones **solo cuando se conocen** (las portadas son 4:3 y el estándar OG es 1200×630; declararlas sería falso).
+- [x] **`article:published_time` / `modified_time` / `section` / `tag`** en proyectos.
+- [x] **`meta author` y `theme-color`**, este último sincronizado con el tema activo.
+- [x] **Recorte de títulos (60) y descripciones (160)** por palabra completa, configurable en `seo.titleMaxLength` / `descriptionMaxLength`.
+- [x] **`noindex` y `nofollow`** como campos propios del frontmatter, separados de `sitemap`.
+- [x] **Categorías indexables**: nuevas páginas `/proyectos/{producto,investigacion,sistemas}`. El breadcrumb deja de apuntar a `/#categoria=…` (un fragment que no se indexa). El build falla si un proyecto usa un nombre de categoría.
+- [x] **Coherencia `noindex` ↔ sitemap corregida**: el filtro del sitemap lee los frontmatter, así que `noindex: true` ya excluye de verdad. Antes la página llevaba la etiqueta robots pero seguía en el sitemap.
+- [x] **`coverAlt` obligatorio** en proyectos, con descripciones reales de cada portada.
+- [x] **Trailing slash**: se mantiene `'never'`, coherente en canonical, sitemap y RSS.
+- [x] **Redirecciones 301**: descartadas (sitio nuevo, sin URLs antiguas). Documentadas en `docs/seo.md` por si se migra.
+
 ### Pendiente dentro de SEO
-- [ ] **Definir dominio real de publicación** en `astro.config.mjs` (`site`). Actualmente placeholder `https://portfolio-ux.example.com`.
-- [ ] **Sustituir `public/og/default.png`** por la imagen OG real del sitio.
+- [ ] **Sustituir `public/og/default.png`** por la imagen OG real del sitio (1200×630).
 - [ ] **Manejo de 404 en `/proyectos/[slug].astro`**: si el slug no existe, devolver `Astro.redirect('/404')` en lugar de lanzar `Error`.
-- [ ] **Discrepancia menor**: las reglas mencionan Prism, pero el proyecto usa Shiki (default Astro 6). Mantenido Shiki salvo preferencia contraria.
+- [ ] **Discrepancia menor**: las reglas mencionan Prism, pero el proyecto usa Shiki (default de Astro). Mantenido Shiki salvo preferencia contraria.
 
 ---
 
@@ -103,19 +116,13 @@ Implementación domain-agnostic y name-agnostic: ni el dominio ni el nombre del 
 
 ---
 
-## Documentación de publicación de proyectos
+## Documentación ✅
 
-- [ ] **Crear una guía de pasos para crear y publicar un proyecto**.
-  - Puede ser un archivo `docs/como-publicar-un-proyecto.md` o una sección en `README.md`.
-  - Incluir:
-    1. Crear archivo Markdown en `src/content/projects/`.
-    2. Estructura del frontmatter obligatorio (`title`, `description`, `category`, `cover`, `date`).
-    3. Campos opcionales (`tags`, `draft`, `order`).
-    4. Cómo añadir imágenes (Unsplash o locales).
-    5. Cómo marcar como borrador (`draft: true`).
-    6. Cómo ordenar / fechas.
-    7. Cómo verificar el build (`npm run build`).
-    8. Cómo desplegar el sitio estático (`dist/`).
+- [x] **`docs/proyectos.md`** — publicar un caso de estudio: frontmatter obligatorio y opcional, el nombre del archivo como slug, nombres reservados por las categorías, imágenes remotas y locales, `coverAlt`, borradores, dónde aparece cada proyecto y checklist de publicación.
+- [x] **`docs/paginas.md`** — páginas estáticas: el patrón de **dos archivos** (`.md` + envoltorio `.astro`), los dos valores que hay que ajustar a mano en el envoltorio (`getEntry` y `currentPath`), y el tercer paso de enlazarla desde `site.config.ts`.
+- [x] **`docs/seo.md`** — adaptación completa de las reglas SEO/GEO: arquitectura de URLs, cascada de resolución de cada etiqueta, mapa de todas las URLs con su schema, sitemap y robots, GEO, checklist de publicación y notas de despliegue.
+- [x] **`PERSONALIZAR.md` + `.claude/commands/personalizar.md`** — formulario y slash command para personalizar el portfolio tras clonar.
+- [x] **`README.md`** reescrito como índice.
 
 ---
 
@@ -131,9 +138,8 @@ Implementación domain-agnostic y name-agnostic: ni el dominio ni el nombre del 
   - [ ] Theme toggle: añadir `aria-pressed` o texto descriptivo del estado.
   - [ ] `CategoryTabs`: usar solo `aria-selected`, quitar `aria-pressed`.
   - [ ] Avatar del header: cambiar `loading="lazy"` a `loading="eager"`.
-- [ ] **Mejorar consistencia del filtro de categorías:**
-  - Actualmente `Breadcrumb` enlaza a `/#categoria=...` pero `CategoryTabs` no actualiza el hash al hacer clic.
-  - Sincronizar ambos comportamientos.
+- [x] **Consistencia del filtro de categorías**: resuelto creando páginas reales `/proyectos/<categoria>`. El `Breadcrumb` ya no enlaza a un fragment. `CategoryTabs` mantiene el filtro en cliente en la home y sigue aceptando `#categoria=…`, ahora validando el identificador contra los tabs del DOM en vez de contra una lista fija.
+- [ ] **Badge de categoría**: `ProjectCard` y `ContentHeader` muestran el identificador crudo (`producto`) en lugar de la etiqueta (`Diseño de Producto`), que sí usan el breadcrumb y los tabs. Decidir si unificarlo.
 - [ ] **Evaluar campo `order` del schema de proyectos**:
   - Actualmente no se usa; se ordena por `date`. Eliminar del schema o implementar ordenación personalizada.
 - [ ] **Evaluar campo `tags`**:
@@ -143,25 +149,27 @@ Implementación domain-agnostic y name-agnostic: ni el dominio ni el nombre del 
 
 ## Notas
 
-- Prioridad inmediata: dominio real, typos, commit, README.
-- Segunda tanda: rediseño del Hero/Header home, configuración central del perfil.
-- Tercera tanda: SEO completo, página de componentes, guía de publicación.
-- Cuarta tanda: deuda técnica, accesibilidad y dependencias.
+- Hecho: rediseño Hero/Header, detalle de proyecto, configuración central, SEO/GEO completo, categorías indexables, galería de componentes y documentación.
+- Queda: deuda técnica, accesibilidad y dependencias, más los ajustes previos a publicar.
+
+---
+
+## Antes de publicar
+
+1. **Poner el dominio real** en `url` de `site.config.ts`.
+2. **Sustituir las imágenes de marca**: `public/og/default.png` (1200×630), `favicon.svg`, `favicon.ico`, el avatar y la imagen del hero.
+3. **Decidir qué hacer con los 13 proyectos de ejemplo**: son ficticios y varias portadas no representan su contenido (ver abajo).
+4. **Poner `showComponentsLink: false`** para quitar del pie el enlace a la galería.
+5. Ejecutar `/personalizar` hace los pasos 1 y 4, y sustituye nombre y correo en las páginas legales.
 
 ---
 
 ## Próximas 3 tareas propuestas
 
-> Candidatas a abordar a continuación, ordenadas por impacto y dependencia.
+1. **Revisar las portadas de los proyectos de ejemplo.**
+   - Dos no corresponden a su caso: `libreria-figma-startup.md` usa el logotipo de una marca registrada y `estudio-usuarios-mayores.md` una escena de cocina.
+   - Si los proyectos se van a sustituir por casos reales, esto se resuelve solo.
 
-1. **Mover el nombre debajo del avatar en la home** + **reubicar el ThemeToggle**.
-   - Cierra el rediseño del Hero/Header de la home (solo quedan estos dos puntos pendientes).
-   - Cambiar `.hero__avatar` a columna y decidir la nueva posición del toggle dentro del `<header class="hero">`.
+2. **Accesibilidad**: `aria-pressed` del ThemeToggle, quitar `aria-pressed` de `CategoryTabs` (con `role="tab"` basta `aria-selected`) y avatar del header a `loading="eager"`.
 
-2. **Agrandar el gap entre el badge y el breadcrumb** en el detalle de proyecto.
-   - Ajuste puntual en `src/components/ContentHeader.astro` (gap del flexbox).
-   - Cierra por completo la sección "Detalle de proyecto".
-
-3. **Corregir los typos en contenido Markdown** (`privacidad.md` y `estudio-usuarios-mayores.md`).
-   - Tarea crítica rápida que faltaba antes de producción.
-   - Sin dependencias, se puede hacer de inmediato.
+3. **Limpiar dependencias**: `@fontsource-variable/inter` y `remark-gfm` están instaladas sin usarse, y `@phosphor-icons/web` genera avisos de fuentes no resueltas en cada build.
