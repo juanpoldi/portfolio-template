@@ -1,9 +1,9 @@
 ---
+import { site } from '@config';
+
 const categories = [
   { id: 'all', label: 'Todo' },
-  { id: 'producto', label: 'Diseño de Producto' },
-  { id: 'investigacion', label: 'Investigación UX' },
-  { id: 'sistemas', label: 'Sistemas de Diseño' },
+  ...site.categories.map(({ id, label }) => ({ id, label })),
 ];
 ---
 
@@ -80,9 +80,9 @@ const categories = [
       updateSelection(initial);
     }
 
-    // Activar categoría desde hash (#categoria=producto)
-    const hash = window.location.hash;
-    const match = hash.match(/categoria=(producto|investigacion|sistemas)/);
+    // Activar categoría desde hash (#categoria=producto). El identificador se
+    // valida contra los tabs presentes en el DOM, no contra una lista fija.
+    const match = window.location.hash.match(/categoria=([\w-]+)/);
     if (match) {
       const target = document.querySelector<HTMLButtonElement>(
         `.category-tabs__button[data-category="${match[1]}"]`

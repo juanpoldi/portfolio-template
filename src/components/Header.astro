@@ -5,7 +5,7 @@ import ButtonSecondary from './ButtonSecondary.astro';
 import IconButton from './IconButton.astro';
 import IconButtonPrimary from './IconButtonPrimary.astro';
 import ThemeToggle from './ThemeToggle.astro';
-import { site } from '../config/site';
+import { site } from '@config';
 
 interface Props {
   homeLink?: boolean;
@@ -36,12 +36,26 @@ const name = site.name;
     </div>
     <nav class="site-header__nav" aria-label="Navegación principal">
       <div class="site-header__nav-desktop">
-        <ButtonPrimary href="/acerca-de" label="Acerca de" icon="ph:user" />
-        <ButtonSecondary href="/servicios" label="Servicios" icon="ph:briefcase" />
+        {
+          site.nav.map((item) =>
+            item.variant === 'primary' ? (
+              <ButtonPrimary href={item.href} label={item.label} icon={item.icon} />
+            ) : (
+              <ButtonSecondary href={item.href} label={item.label} icon={item.icon} />
+            )
+          )
+        }
       </div>
       <div class="site-header__nav-mobile">
-        <IconButtonPrimary href="/acerca-de" icon="ph:user" label="Acerca de" />
-        <IconButton href="/servicios" icon="ph:briefcase" label="Servicios" />
+        {
+          site.nav.map((item) =>
+            item.variant === 'primary' ? (
+              <IconButtonPrimary href={item.href} icon={item.icon} label={item.label} />
+            ) : (
+              <IconButton href={item.href} icon={item.icon} label={item.label} />
+            )
+          )
+        }
       </div>
       <ThemeToggle />
     </nav>

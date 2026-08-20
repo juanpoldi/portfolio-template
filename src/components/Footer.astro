@@ -1,6 +1,6 @@
 ---
 import Avatar from './Avatar.astro';
-import { site } from '../config/site';
+import { site } from '@config';
 
 interface Props {
   currentPath?: string;
@@ -12,12 +12,9 @@ const avatarSrc = site.avatar;
 const name = site.name;
 const description = site.description;
 
-const legalLinks = [
-  { href: '/legal/aviso-legal', label: 'Aviso legal' },
-  { href: '/legal/privacidad', label: 'Privacidad' },
-  { href: '/legal/cookies', label: 'Cookies' },
-  { href: '/legal/terminos', label: 'Términos' },
-];
+const links = site.showComponentsLink
+  ? [...site.legalLinks, { href: '/componentes', label: 'Componentes' }]
+  : site.legalLinks;
 ---
 
 <footer class="site-footer">
@@ -31,10 +28,7 @@ const legalLinks = [
     </p>
     <nav class="site-footer__legal" aria-label="Información legal">
       {
-        [
-          ...legalLinks,
-          { href: '/componentes', label: 'Componentes' },
-        ].map((link) => {
+        links.map((link) => {
           const isCurrent = currentPath === link.href;
           return isCurrent ? (
             <span class="site-footer__current" aria-current="page">

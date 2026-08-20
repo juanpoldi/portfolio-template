@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CategoryTabs from '../components/CategoryTabs.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import { site } from '../config/site';
+import { site } from '@config';
 
 const projects = await getCollection('projects', ({ data }) => !data.draft);
 projects.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
@@ -11,7 +11,7 @@ projects.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 
 <BaseLayout
   title={site.tagline}
-  description="Diseñadora UX especializada en productos digitales, investigación cualitativa y sistemas de diseño."
+  description={site.homeDescription}
   variant="home"
 >
   <section class="container section project-section" aria-labelledby="proyectos-titulo">

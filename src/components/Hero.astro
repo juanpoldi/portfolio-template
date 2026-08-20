@@ -4,11 +4,11 @@ import Avatar from './Avatar.astro';
 import ButtonPrimary from './ButtonPrimary.astro';
 import ButtonSecondary from './ButtonSecondary.astro';
 import ThemeToggle from './ThemeToggle.astro';
-import { site } from '../config/site';
+import { site } from '@config';
 
 const avatarSrc = site.avatar;
-const heroImage = 'https://images.unsplash.com/photo-1497215728101-856f4ea42174?w=1200&q=80&fit=crop';
 const name = site.name;
+const { hero } = site;
 ---
 
 <header class="hero">
@@ -22,21 +22,28 @@ const name = site.name;
         <span class="hero__name">{name}</span>
       </div>
       <h1 class="hero__title text-hero">
-        Diseño experiencias digitales centradas en las personas
+        {hero.title}
       </h1>
       <p class="hero__info text-body">
-        Especializada en diseño de producto, investigación cualitativa y sistemas de diseño. Ayudo a equipos a construir interfaces claras, coherentes y escalables.
+        {hero.intro}
       </p>
       <div class="hero__actions">
-        <ButtonPrimary href="/acerca-de" label="Acerca de" icon="ph:arrow-right" />
-        <ButtonSecondary href="/servicios" label="Servicios" icon="ph:briefcase" />
+        {
+          hero.ctas.map((cta) =>
+            cta.variant === 'primary' ? (
+              <ButtonPrimary href={cta.href} label={cta.label} icon={cta.icon} />
+            ) : (
+              <ButtonSecondary href={cta.href} label={cta.label} icon={cta.icon} />
+            )
+          )
+        }
       </div>
     </div>
     <div class="hero__media">
       <Image
         class="hero__image"
-        src={heroImage}
-        alt="Espacio de trabajo minimalista con ordenador y plantas"
+        src={hero.image}
+        alt={hero.imageAlt}
         width={1200}
         height={900}
         loading="eager"

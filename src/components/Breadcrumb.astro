@@ -1,5 +1,6 @@
 ---
 import { Icon } from 'astro-icon/components';
+import { categoryLabel } from '@config';
 
 interface Props {
   category: string;
@@ -8,12 +9,7 @@ interface Props {
 
 const { category, title } = Astro.props;
 
-const categoryLabels: Record<string, string> = {
-  producto: 'Diseño de Producto',
-  investigacion: 'Investigación UX',
-  sistemas: 'Sistemas de Diseño',
-};
-
+const label = categoryLabel(category);
 const categoryHref = `/#categoria=${category}`;
 ---
 
@@ -26,7 +22,7 @@ const categoryHref = `/#categoria=${category}`;
       <Icon name="ph:caret-right" class="breadcrumb__separator" />
     </li>
     <li class="breadcrumb__item">
-      <a class="breadcrumb__link" href={categoryHref}>{categoryLabels[category] ?? category}</a>
+      <a class="breadcrumb__link" href={categoryHref}>{label}</a>
     </li>
     <li class="breadcrumb__item" aria-hidden="true">
       <Icon name="ph:caret-right" class="breadcrumb__separator" />

@@ -1,6 +1,6 @@
 import rss from '@astrojs/rss';
 import { getCollection } from 'astro:content';
-import { site } from '../config/site';
+import { site } from '@config';
 
 export async function GET(context) {
   const projects = await getCollection('projects', ({ data }) => !data.draft);
@@ -18,6 +18,6 @@ export async function GET(context) {
       pubDate: project.data.date,
       categories: project.data.tags ?? [project.data.category],
     })),
-    customData: `<language>es</language>`,
+    customData: `<language>${site.lang}</language>`,
   });
 }

@@ -13,7 +13,7 @@ import ContentHeader from '../components/ContentHeader.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import ProseContent from '../components/ProseContent.astro';
 import ThemeToggle from '../components/ThemeToggle.astro';
-import { site } from '../config/site';
+import { site } from '@config';
 
 const sampleAvatar = site.avatar;
 const sampleCover =
@@ -94,7 +94,7 @@ const sections = [
 
           <CodeBlock filename="ejemplo de uso" code={`import Avatar from './components/Avatar.astro';
 
-<Avatar size={80} src={avatarSrc} alt="María López" />`} />
+<Avatar size={80} src={avatarSrc} alt={site.name} />`} />
 
           <div class="gallery__preview">
             <div class="gallery__row gallery__row--align-center">
@@ -577,7 +577,7 @@ import Breadcrumb from './components/Breadcrumb.astro';
           <h3 class="text-h3 gallery__sub">Hero</h3>
           <p class="text-body">
             Hero de la home con avatar, nombre, título, descripción, CTAs e imagen. Sin props; lee la
-            configuración de <code>src/config/site.ts</code>.
+            configuración de <code>site.config.ts</code>.
           </p>
 
           <h3 class="text-h3 gallery__sub">BaseLayout</h3>
