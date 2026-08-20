@@ -13,6 +13,7 @@ import ContentHeader from '../components/ContentHeader.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import ProseContent from '../components/ProseContent.astro';
 import ThemeToggle from '../components/ThemeToggle.astro';
+import SocialLinks from '../components/SocialLinks.astro';
 import { site } from '@config';
 
 const sampleAvatar = site.avatar;
@@ -32,6 +33,7 @@ const sections = [
   { id: 'projectcard', label: 'ProjectCard' },
   { id: 'prosecontent', label: 'ProseContent' },
   { id: 'themetoggle', label: 'ThemeToggle' },
+  { id: 'sociallinks', label: 'SocialLinks' },
   { id: 'structural', label: 'Estructurales' },
 ];
 ---
@@ -236,14 +238,18 @@ const sections = [
         </header>
         <div class="gallery__panel-body">
           <p class="text-body">
-            Enlace circular con solo icono, usado en la navegación móvil del <code>Header</code>.
-            El prop <code>label</code> se usa como <code>aria-label</code>.
+            Enlace circular con solo icono, usado en la navegación móvil del <code>Header</code> y
+            en <code>SocialLinks</code>. El prop <code>label</code> se usa como
+            <code>aria-label</code>. Con <code>external</code> el enlace se abre en una pestaña
+            nueva con <code>rel="me noopener noreferrer"</code>.
           </p>
 
           <CodeBlock filename="src/components/IconButton.astro" code={`interface Props {
   href: string;
   icon: string;
   label: string;
+  external?: boolean;
+  rel?: string;
 }`} />
 
           <CodeBlock filename="ejemplo de uso" code={`import IconButton from './components/IconButton.astro';
@@ -538,6 +544,47 @@ import Breadcrumb from './components/Breadcrumb.astro';
               <div class="gallery__item">
                 <span class="gallery__label">toggle</span>
                 <ThemeToggle />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ──────────────────────────── SocialLinks ────────────────────────────── */}
+      <section class="gallery__panel" id="sociallinks" aria-labelledby="h-sociallinks">
+        <header class="gallery__panel-head">
+          <span class="gallery__index">14</span>
+          <h2 id="h-sociallinks" class="text-h2">SocialLinks</h2>
+          <a class="gallery__anchor" href="#sociallinks" aria-label="Enlace a SocialLinks">#</a>
+        </header>
+        <div class="gallery__panel-body">
+          <p class="text-body">
+            Fila de enlaces a perfiles sociales, construida sobre <code>IconButton</code>. Se genera
+            desde <code>socials</code> de <code>site.config.ts</code>; el correo y el teléfono se
+            derivan de <code>email</code> y <code>phone</code>, así que no hay que repetirlos.
+          </p>
+
+          <div class="gallery__note">
+            <strong>Nota:</strong> si no hay ningún enlace que mostrar, el componente no renderiza
+            nada — ni el contenedor. Así un clon sin redes configuradas no deja un hueco vacío.
+          </div>
+
+          <CodeBlock filename="src/components/SocialLinks.astro" code={`interface Props {
+  includeEmail?: boolean;  // por defecto true
+  includePhone?: boolean;  // por defecto false
+  class?: string;
+}`} />
+
+          <CodeBlock filename="ejemplo de uso" code={`import SocialLinks from './components/SocialLinks.astro';
+
+<SocialLinks />
+<SocialLinks includePhone={true} />`} />
+
+          <div class="gallery__preview">
+            <div class="gallery__row gallery__row--align-center">
+              <div class="gallery__item">
+                <span class="gallery__label">configurado</span>
+                <SocialLinks />
               </div>
             </div>
           </div>

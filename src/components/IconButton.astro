@@ -5,12 +5,26 @@ interface Props {
   href: string;
   icon: string;
   label: string;
+  /** Abre el enlace en una pestaña nueva. Para perfiles y sitios externos. */
+  external?: boolean;
+  /** Sobrescribe el `rel` por defecto de los enlaces externos. */
+  rel?: string;
 }
 
-const { href, icon, label } = Astro.props;
+const { href, icon, label, external = false, rel } = Astro.props;
+
+// `me` identifica perfiles propios: habilita la verificación de Mastodon
+// y refuerza la señal `sameAs` de los datos estructurados.
+const relValue = external ? (rel ?? 'me noopener noreferrer') : rel;
 ---
 
-<a class="icon-button" href={href} aria-label={label}>
+<a
+  class="icon-button"
+  href={href}
+  aria-label={label}
+  target={external ? '_blank' : undefined}
+  rel={relValue}
+>
   <Icon name={icon} class="icon-button__icon" aria-hidden="true" />
 </a>
 

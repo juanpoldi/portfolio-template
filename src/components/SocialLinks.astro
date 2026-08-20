@@ -1,0 +1,70 @@
+---
+import IconButton from './IconButton.astro';
+import { site, mailto } from '@config';
+
+interface Props {
+  /** Añade el correo electrónico al final de la lista. */
+  includeEmail?: boolean;
+  /** Añade el teléfono, si está definido en la configuración. */
+  includePhone?: boolean;
+  class?: string;
+}
+
+const { includeEmail = true, includePhone = false, class: className } = Astro.props;
+
+interface Link {
+  href: string;
+  label: string;
+  icon: string;
+  external: boolean;
+}
+
+// El correo y el teléfono se derivan de la configuración: no hace falta
+// repetirlos dentro de `socials`.
+const links: Link[] = [
+  ...site.socials.map((s) => ({
+    href: s.href,
+    label: s.label,
+    icon: s.icon,
+    external: true,
+  })),
+  ...(includeEmail && site.email
+    ? [{ href: mailto, label: 'Correo electrónico', icon: 'ph:envelope-simple', external: false }]
+    : []),
+  ...(includePhone && site.phone
+    ? [
+        {
+          href: `tel:${site.phone.replace(/\s+/g, '')}`,
+          label: 'Teléfono',
+          icon: 'ph:phone',
+          external: false,
+        },
+      ]
+    : []),
+];
+---
+
+{
+  links.length > 0 && (
+    <nav class:list={['social-links', className]} aria-label="Redes sociales y contacto">
+      {links.map((link) => (
+        <IconButton
+          href={link.href}
+          icon={link.icon}
+          label={link.label}
+          external={link.external}
+        />
+      ))}
+    </nav>
+  )
+}
+
+<style>
+  .social-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3);
+  }
+</style>

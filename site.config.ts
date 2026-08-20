@@ -128,7 +128,7 @@ export interface SiteConfig {
   legal?: { holder?: string; taxId?: string; hostingProvider?: string };
 }
 
-export const site = {
+export const site: SiteConfig = {
   url: 'https://portfolio-ux.example.com',
   lang: 'es',
   locale: 'es_ES',
@@ -163,6 +163,19 @@ export const site = {
 
   showComponentsLink: true,
 
+  /**
+   * Añade aquí tus perfiles. Se muestran en el pie de página junto al correo
+   * y alimentan el `sameAs` de los datos estructurados.
+   *
+   * Los logos de Phosphor llevan sufijo `-logo`; un icono inexistente rompe
+   * el build. Válidos: ph:linkedin-logo, ph:github-logo, ph:x-logo,
+   * ph:dribbble-logo, ph:behance-logo, ph:instagram-logo, ph:medium-logo,
+   * ph:mastodon-logo, ph:figma-logo, ph:read-cv-logo, ph:youtube-logo.
+   *
+   * Ejemplo:
+   *   { id: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/tu-perfil',
+   *     icon: 'ph:linkedin-logo', handle: '@tu-usuario' },
+   */
   socials: [],
 
   hero: {
@@ -205,7 +218,7 @@ export const site = {
     excludeFromSitemap: ['/404', '/componentes'],
     robotsDisallow: ['/componentes'],
   },
-} satisfies SiteConfig;
+};
 
 /** Dominio normalizado, sin barras finales. Úsalo en vez de `site.url`. */
 export const siteUrl = site.url.replace(/\/+$/, '');
