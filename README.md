@@ -24,7 +24,7 @@ Para hacerlo tuyo, edita **`site.config.ts`** — es el único archivo con tus d
 
 - **Astro 7** con salida estática (`output: 'static'`).
 - **Configuración en un solo archivo**: dominio, identidad, navegación, textos del hero y ajustes SEO.
-- **Casos de estudio** como Markdown tipado, en tres categorías con página propia e indexable.
+- **Casos de estudio** como Markdown tipado, filtrables por categoría desde la portada.
 - **Páginas de contenido** (acerca de, servicios y legales) también en Markdown.
 - **Modo claro/oscuro** mediante design tokens (`src/styles/tokens.css`).
 - **SEO y GEO**: Open Graph completo, Twitter Cards y datos estructurados (`Person`, `CreativeWork`, `BreadcrumbList`).
@@ -48,11 +48,11 @@ Para hacerlo tuyo, edita **`site.config.ts`** — es el único archivo con tus d
     │   └── pages/          # Acerca de, servicios, legales
     ├── content.config.ts   # Esquemas del frontmatter
     ├── layouts/
+    ├── lib/                # Resolución de slugs y URLs de proyecto
     ├── pages/
-    │   ├── index.astro
+    │   ├── index.astro            # Portada y filtro por categoría
     │   ├── proyectos/
-    │   │   ├── [slug].astro       # Detalle de proyecto
-    │   │   └── [categoria].astro  # Listado por categoría
+    │   │   └── [slug].astro       # Detalle de proyecto
     │   ├── legal/
     │   ├── componentes.astro      # Galería de componentes (oculta)
     │   ├── rss.xml.js
@@ -62,7 +62,7 @@ Para hacerlo tuyo, edita **`site.config.ts`** — es el único archivo con tus d
 
 ## 📝 Añadir un caso de estudio
 
-Crea un Markdown en `src/content/projects/`. El nombre del archivo es la URL.
+Crea un Markdown en `src/content/projects/`. El nombre del archivo es la URL, salvo que declares un `slug` propio.
 
 ```markdown
 ---

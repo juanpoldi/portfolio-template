@@ -2,13 +2,17 @@
 interface Props {
   label: string;
   variant?: 'solid' | 'transparent';
+  /** Si se indica, la etiqueta se convierte en enlace. */
+  href?: string;
   class?: string;
 }
 
-const { label, variant = 'solid', class: className } = Astro.props;
+const { label, variant = 'solid', href, class: className } = Astro.props;
+
+const Tag = href ? 'a' : 'span';
 ---
 
-<span class:list={['badge', className]} data-variant={variant}>{label}</span>
+<Tag class:list={['badge', className]} data-variant={variant} href={href}>{label}</Tag>
 
 <style>
   .badge {
@@ -21,16 +25,33 @@ const { label, variant = 'solid', class: className } = Astro.props;
     line-height: 1.66;
     font-weight: 500;
     color: var(--badge-fg);
-    text-transform: capitalize;
+    /*
+     * Sin `text-transform`: la etiqueta llega ya escrita desde `categories`
+     * de site.config.ts, y `capitalize` la estropearía («Sistemas De Diseño»).
+     */
     white-space: nowrap;
+  }
+
+  a.badge {
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+  }
+
+  a.badge:hover,
+  a.badge:focus-visible {
+    opacity: 0.85;
   }
 
   .badge[data-variant='solid'] {
     background-color: var(--badge-solid-surface);
   }
 
+  /*
+   * Sin `backdrop-filter`: en la portada hay un badge por tarjeta y cada uno
+   * obliga al navegador a recomponer su capa en cada fotograma del scroll.
+   * El fondo semitransparente ya aporta el contraste necesario sobre la foto.
+   */
   .badge[data-variant='transparent'] {
     background-color: var(--badge-transparent-surface);
-    backdrop-filter: blur(4px);
   }
 </style>

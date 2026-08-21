@@ -3,8 +3,13 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Hero from '../components/Hero.astro';
 import Seo from '../components/Seo.astro';
-import type { BreadcrumbItem, Props as SeoProps } from '../components/Seo.astro';
+import type { BreadcrumbItem, ItemListEntry, Props as SeoProps } from '../components/Seo.astro';
 import { site } from '@config';
+// Importadas desde el frontmatter (y no vía `@import` en un `<style is:global>`)
+// para que Vite las emita como hoja compartida en lugar de reprocesarlas como
+// CSS de este componente en cada compilación.
+import '../styles/global.css';
+import '../styles/prose.css';
 
 interface Props {
   title: string;
@@ -22,6 +27,7 @@ interface Props {
   section?: string;
   tags?: string[];
   breadcrumbs?: BreadcrumbItem[];
+  itemList?: ItemListEntry[];
   currentPath?: string;
   variant?: 'home' | 'internal';
 }
@@ -42,6 +48,7 @@ const {
   section,
   tags,
   breadcrumbs,
+  itemList,
   currentPath,
   variant = 'internal',
 } = Astro.props;
@@ -95,6 +102,7 @@ const {
       section={section}
       tags={tags}
       breadcrumbs={breadcrumbs}
+      itemList={itemList}
     />
 
     {
@@ -116,8 +124,3 @@ const {
     <Footer currentPath={currentPath} />
   </body>
 </html>
-
-<style is:global>
-  @import '../styles/global.css';
-  @import '../styles/prose.css';
-</style>

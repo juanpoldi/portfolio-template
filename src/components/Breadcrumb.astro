@@ -1,18 +1,12 @@
 ---
 import { Icon } from 'astro-icon/components';
-import { categoryLabel } from '@config';
 
 interface Props {
-  category: string;
-  /** Título del proyecto. Si se omite, la categoría es el nivel actual. */
-  title?: string;
+  /** Título de la página actual. Es el último nivel, sin enlace. */
+  title: string;
 }
 
-const { category, title } = Astro.props;
-
-const label = categoryLabel(category);
-const categoryHref = `/proyectos/${category}`;
-const categoryIsCurrent = !title;
+const { title } = Astro.props;
 ---
 
 <nav class="breadcrumb" aria-label="Breadcrumb">
@@ -24,32 +18,10 @@ const categoryIsCurrent = !title;
       <Icon name="ph:caret-right" class="breadcrumb__separator" />
     </li>
     <li class="breadcrumb__item">
-      {
-        categoryIsCurrent ? (
-          <span class="breadcrumb__text breadcrumb__text--current" aria-current="page">
-            {label}
-          </span>
-        ) : (
-          <a class="breadcrumb__link" href={categoryHref}>
-            {label}
-          </a>
-        )
-      }
+      <span class="breadcrumb__text breadcrumb__text--current" aria-current="page">
+        {title}
+      </span>
     </li>
-    {
-      title && (
-        <>
-          <li class="breadcrumb__item" aria-hidden="true">
-            <Icon name="ph:caret-right" class="breadcrumb__separator" />
-          </li>
-          <li class="breadcrumb__item">
-            <span class="breadcrumb__text breadcrumb__text--current" aria-current="page">
-              {title}
-            </span>
-          </li>
-        </>
-      )
-    }
   </ol>
 </nav>
 

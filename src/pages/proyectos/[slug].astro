@@ -1,31 +1,32 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
 import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ContentHeader from '../../components/ContentHeader.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import ProseContent from '../../components/ProseContent.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
+import { getPublishedProjects } from '../../lib/projects';
 import { categoryLabel } from '@config';
 
 export async function getStaticPaths() {
-  const projects = await getCollection('projects', ({ data }) => !data.draft);
-  return projects.map((entry) => ({ params: { slug: entry.id } }));
+  const projects = await getPublishedProjects();
+
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+    // La lista completa viaja en las props para calcular los relacionados sin
+    // volver a leer la colección una vez por página.
+    props: { project, projects },
+  }));
 }
 
-const { slug } = Astro.params;
-const projects = await getCollection('projects', ({ data }) => !data.draft);
-const entry = projects.find((p) => p.id === slug);
-
-if (!entry) {
-  throw new Error(`Proyecto no encontrado: ${slug}`);
-}
+const { project, projects } = Astro.props;
+const { entry } = project;
 
 const { Content } = await render(entry);
 
 const related = projects
-  .filter((p) => p.data.category === entry.data.category && p.id !== entry.id)
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .filter((p) => p.entry.data.category === entry.data.category && p.slug !== project.slug)
   .slice(0, 3);
 
 const label = categoryLabel(entry.data.category);
@@ -46,15 +47,11 @@ const label = categoryLabel(entry.data.category);
   modifiedTime={entry.data.updated}
   section={label}
   tags={entry.data.tags}
-  breadcrumbs={[
-    { label: 'Inicio', href: '/' },
-    { label, href: `/proyectos/${entry.data.category}` },
-    { label: entry.data.title },
-  ]}
+  breadcrumbs={[{ label: 'Inicio', href: '/' }, { label: entry.data.title }]}
 >
   <article class="container section project-detail">
-    <ContentHeader title={entry.data.title} badgeLabel={entry.data.category}>
-      <Breadcrumb slot="breadcrumb" category={entry.data.category} title={entry.data.title} />
+    <ContentHeader title={entry.data.title} badgeLabel={label} badgeHref={`/#${entry.data.category}`}>
+      <Breadcrumb slot="breadcrumb" title={entry.data.title} />
     </ContentHeader>
 
     <figure class="featured-image">
@@ -80,12 +77,12 @@ const label = categoryLabel(entry.data.category);
           <div class="related__grid">
             {related.map((p) => (
               <ProjectCard
-                title={p.data.title}
-                description={p.data.description}
-                category={p.data.category}
-                cover={p.data.cover}
-                coverAlt={p.data.coverAlt}
-                href={`/proyectos/${p.id}`}
+                title={p.entry.data.title}
+                description={p.entry.data.description}
+                category={p.entry.data.category}
+                cover={p.entry.data.cover}
+                coverAlt={p.entry.data.coverAlt}
+                href={p.href}
               />
             ))}
           </div>

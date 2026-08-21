@@ -1,10 +1,12 @@
 ---
 import { Image } from 'astro:assets';
 import Badge from './Badge.astro';
+import { categoryLabel } from '@config';
 
 interface Props {
   title: string;
   description: string;
+  /** Identificador de la categoría: 'investigacion'. La etiqueta se deriva. */
   category: string;
   cover: string;
   /** Texto alternativo de la portada. Si falta, se describe por el título. */
@@ -13,6 +15,10 @@ interface Props {
 }
 
 const { title, description, category, cover, coverAlt, href } = Astro.props;
+
+// `data-category` conserva el identificador porque es lo que filtra
+// `CategoryTabs`; el badge muestra la etiqueta legible, igual que en la ficha.
+const label = categoryLabel(category);
 ---
 
 <a class="project-card" href={href} data-category={category}>
@@ -22,10 +28,13 @@ const { title, description, category, cover, coverAlt, href } = Astro.props;
     alt={coverAlt ?? `Portada de ${title}`}
     width={800}
     height={600}
+    widths={[320, 480, 640, 800]}
+    sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"
     loading="lazy"
+    decoding="async"
   />
   <span class="project-card__overlay" aria-hidden="true"></span>
-  <Badge class="project-card__badge" label={category} variant="transparent" />
+  <Badge class="project-card__badge" label={label} variant="transparent" />
   <div class="project-card__content">
     <h3 class="project-card__title">{title}</h3>
     <p class="project-card__description">{description}</p>

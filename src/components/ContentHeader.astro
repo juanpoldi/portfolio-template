@@ -4,9 +4,11 @@ import Badge from './Badge.astro';
 interface Props {
   title: string;
   badgeLabel?: string;
+  /** Convierte la etiqueta en enlace: en los proyectos apunta al filtro. */
+  badgeHref?: string;
 }
 
-const { title, badgeLabel } = Astro.props;
+const { title, badgeLabel, badgeHref } = Astro.props;
 ---
 
 <header class="content-header">
@@ -14,7 +16,7 @@ const { title, badgeLabel } = Astro.props;
     <div class="content-header__breadcrumb">
       <slot name="breadcrumb" />
     </div>
-    {badgeLabel && <Badge label={badgeLabel} variant="solid" />}
+    {badgeLabel && <Badge label={badgeLabel} href={badgeHref} variant="solid" />}
     <h1 class="content-header__title text-page-title">{title}</h1>
   </div>
 </header>

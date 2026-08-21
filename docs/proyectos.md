@@ -14,7 +14,27 @@ src/content/projects/mi-caso.md
 
 Usa minúsculas, guiones y sin acentos: `rediseno-checkout.md`, no `Rediseño Checkout.md`.
 
-> **Nombres reservados:** `producto.md`, `investigacion.md` y `sistemas.md` no se pueden usar. Esas rutas ya son las páginas de categoría, y el build se detiene con un aviso si hay colisión.
+### Subcarpetas
+
+Puedes organizar los casos por año o por cliente sin que cambie la URL:
+
+```
+src/content/projects/2026/mi-caso.md   →  /proyectos/mi-caso
+```
+
+La URL es siempre plana. La carpeta es solo para tu orden interno.
+
+### Si dos casos coinciden en el slug
+
+El build no genera dos veces la misma URL: el segundo recibe un sufijo y avisa por consola.
+
+```
+[slug] "2026/mi-caso" resuelve al slug "mi-caso", que ya usa "mi-caso". Se publica como "mi-caso-2".
+```
+
+El que gana el slug base es el menos anidado, así que archivar un caso viejo en una subcarpeta nunca le quita la URL a uno que ya está publicado en la raíz.
+
+> Es una red de seguridad, no una forma de nombrar. Una URL acabada en `-2` no le dice nada a nadie, y si más tarde renombras el archivo que se quedó con el slug base, el sufijo salta a otro caso y su URL cambia. Cuando veas el aviso, elige un nombre distinto o declara un `slug` propio.
 
 ---
 
@@ -47,6 +67,7 @@ date: 2025-03-14
 ```yaml
 updated: 2025-06-01          # fecha de la última revisión
 tags: [checkout, ecommerce]  # temas del caso; aparecen en el RSS
+slug: rediseno-checkout      # URL propia, distinta del nombre del archivo
 draft: true                  # ver más abajo
 seoTitle: Título alternativo solo para Google
 seoDescription: Descripción alternativa solo para buscadores y redes
@@ -117,8 +138,9 @@ npm run dev
 Abre `http://localhost:4321/proyectos/mi-caso`. Antes de dar por bueno el caso:
 
 - [ ] La portada se ve bien recortada a 4:3.
-- [ ] El breadcrumb muestra la categoría correcta.
-- [ ] Aparece en la home y en `/proyectos/<categoria>`.
+- [ ] La etiqueta de categoría muestra el nombre correcto y lleva a la home ya filtrada.
+- [ ] Aparece en la home, y al filtrar por su categoría sigue apareciendo.
+- [ ] El build no ha avisado de ninguna colisión de slug.
 - [ ] La descripción no pasa de 160 caracteres (si se pasa, se recorta sola, pero es mejor escribirla a medida).
 
 Y antes de desplegar:
@@ -136,7 +158,7 @@ Si el build pasa, se ha generado `dist/proyectos/mi-caso/index.html`.
 | Sitio | Nota |
 |---|---|
 | Home | Ordenado por `date`, del más reciente al más antiguo. |
-| `/proyectos/<categoria>` | En la categoría que le corresponda. |
+| Filtro de la home | Al pulsar su categoría (`/#investigacion`). |
 | «Más proyectos» | Al pie de los casos de su misma categoría, máximo 3. |
 | `/rss.xml` | Con su título, descripción, fecha y tags. |
 | `sitemap-0.xml` | Salvo que lleve `noindex: true`. |

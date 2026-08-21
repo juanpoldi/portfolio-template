@@ -12,6 +12,7 @@
 - [x] **Typos corregidos** en `privacidad.md` (`holo@` → `hola@`) y `estudio-usuarios-mayores.md` ("botiones" → "botones").
 - [x] **`README.md` reescrito** como índice del proyecto, enlazando `PERSONALIZAR.md` y las tres guías de `docs/`.
 - [x] **Trabajo commiteado** en la rama `feat/config-central-seo`.
+  - [ ] **Pendiente**: el aplanado de URLs y la desambiguación de slugs están **sin commitear**. `src/lib/` es carpeta nueva sin seguimiento, así que `git commit -am` la dejaría fuera y el build rompería en otra máquina: hace falta `git add src/lib/`.
 
 ---
 
@@ -38,6 +39,19 @@
   - Breadcrumb envuelto en `.content-header__breadcrumb` con `margin-bottom: var(--space-3)` en `src/components/ContentHeader.astro`.
 - [x] **Imagen predeterminada del detalle de proyecto en proporción 4:3**.
   - `width=1200 height=900` + `aspect-ratio: 4 / 3` con `object-fit: cover` en `.featured-image img` (`src/pages/proyectos/[slug].astro:97`).
+
+---
+
+## Arquitectura de URLs ✅
+
+Las categorías dejan de tener URL propia y pasan a ser un filtro de la home.
+
+- [x] **URLs aplanadas** a `/`, `/acerca-de`, `/servicios` y `/proyectos/<slug>`, más legales, `/404`, `/componentes`, `/rss.xml` y `/robots.txt`. Eliminado `src/pages/proyectos/[categoria].astro`.
+- [x] **Filtro por hash simple** (`/#investigacion`) en `CategoryTabs`, que ahora lee **y escribe** la URL: la vista filtrada es compartible y enlazable desde la ficha de un proyecto.
+- [x] **Categoría movida del breadcrumb a la etiqueta**. El breadcrumb queda en `Inicio > Proyecto` y coincide con el `BreadcrumbList`, que es lo que pide Google; un nivel intermedio a `/#investigacion` habría dejado dos ítems resolviendo a `/`, porque Google normaliza los fragmentos.
+- [x] **`ItemList` en la home** con los 13 proyectos, su URL y su tema, dentro del `@graph` existente. Compensa la señal temática que aportaban las páginas de categoría.
+- [x] **URL de proyecto centralizada** en `src/lib/projects.ts`. Antes se construía a mano en cinco sitios (`index`, `[slug]` ×2, `[categoria]`, `rss`).
+- [x] **Verificado**: `/proyectos/{producto,investigacion,sistemas}` devuelven 404 y salen del sitemap; el filtro funciona al pulsar, al cargar por URL y al llegar desde una ficha; `#contenido` (enlace de salto) se ignora y conserva el anclaje nativo.
 
 ---
 
@@ -86,22 +100,23 @@ Implementación domain-agnostic y name-agnostic: ni el dominio ni el nombre del 
 
 Adaptación de las reglas SEO/GEO al proyecto (ver `docs/seo.md`).
 
-- [x] **JSON-LD** con `@graph`: `WebSite` + `Person` (con `jobTitle` y `sameAs`) en todas las páginas, más `CreativeWork` en proyectos, `ProfilePage` en `/acerca-de`, `CollectionPage` en categorías y `BreadcrumbList` donde hay migas.
+- [x] **JSON-LD** con `@graph`: `WebSite` + `Person` (con `jobTitle` y `sameAs`) en todas las páginas, más `CreativeWork` en proyectos, `ProfilePage` en `/acerca-de`, `CollectionPage` + `ItemList` en la home y `BreadcrumbList` donde hay migas.
   - Adaptado: `Person` en lugar de `Organization` por ser un portfolio personal. Sin `SearchAction`: no hay buscador.
 - [x] **Open Graph completo**: `og:locale`, `og:image:secure_url`, `og:image:alt` y dimensiones **solo cuando se conocen** (las portadas son 4:3 y el estándar OG es 1200×630; declararlas sería falso).
 - [x] **`article:published_time` / `modified_time` / `section` / `tag`** en proyectos.
 - [x] **`meta author` y `theme-color`**, este último sincronizado con el tema activo.
 - [x] **Recorte de títulos (60) y descripciones (160)** por palabra completa, configurable en `seo.titleMaxLength` / `descriptionMaxLength`.
 - [x] **`noindex` y `nofollow`** como campos propios del frontmatter, separados de `sitemap`.
-- [x] **Categorías indexables**: nuevas páginas `/proyectos/{producto,investigacion,sistemas}`. El breadcrumb deja de apuntar a `/#categoria=…` (un fragment que no se indexa). El build falla si un proyecto usa un nombre de categoría.
+- [x] ~~**Categorías indexables**: nuevas páginas `/proyectos/{producto,investigacion,sistemas}`.~~ **Revertido**: la arquitectura de URLs se aplanó a `/`, `/acerca-de`, `/servicios` y `/proyectos/<slug>`. Las categorías vuelven a ser un filtro de la home, ahora con hash simple (`/#investigacion`). A cambio, la home declara un `ItemList` con los 13 proyectos y su tema, que es una señal más fuerte para los motores generativos que cuatro páginas con poco contenido cada una. Al desaparecer `/proyectos/<categoria>` ya no hay nombres reservados.
 - [x] **Coherencia `noindex` ↔ sitemap corregida**: el filtro del sitemap lee los frontmatter, así que `noindex: true` ya excluye de verdad. Antes la página llevaba la etiqueta robots pero seguía en el sitemap.
 - [x] **`coverAlt` obligatorio** en proyectos, con descripciones reales de cada portada.
 - [x] **Trailing slash**: se mantiene `'never'`, coherente en canonical, sitemap y RSS.
-- [x] **Redirecciones 301**: descartadas (sitio nuevo, sin URLs antiguas). Documentadas en `docs/seo.md` por si se migra.
+- [x] **Redirecciones 301**: descartadas (sitio nuevo, sin URLs antiguas). Documentadas en `docs/seo.md` por si se migra. Tampoco se añadieron al retirar `/proyectos/<categoria>`: nunca llegaron a publicarse fuera de localhost.
+- [x] **Desambiguación de slugs**: si dos proyectos resuelven a la misma URL, el build publica el segundo con sufijo (`-2`) y avisa. Admite además `slug` en el frontmatter y subcarpetas en `src/content/projects/`. La lógica vive en `src/lib/slug.ts`, compartida con `astro.config.ts` para que el filtro del sitemap use exactamente las mismas URLs.
 
 ### Pendiente dentro de SEO
 - [ ] **Sustituir `public/og/default.png`** por la imagen OG real del sitio (1200×630).
-- [ ] **Manejo de 404 en `/proyectos/[slug].astro`**: si el slug no existe, devolver `Astro.redirect('/404')` en lugar de lanzar `Error`.
+- [x] **Manejo de 404 en `/proyectos/[slug].astro`**: resuelto por construcción. La entrada llega por `props` desde `getStaticPaths`, así que ya no hay búsqueda que pueda fallar ni `throw` en el cuerpo del componente; un slug inexistente es simplemente una ruta que no se generó.
 - [ ] **Discrepancia menor**: las reglas mencionan Prism, pero el proyecto usa Shiki (default de Astro). Mantenido Shiki salvo preferencia contraria.
 
 ---
@@ -118,7 +133,7 @@ Adaptación de las reglas SEO/GEO al proyecto (ver `docs/seo.md`).
 
 ## Documentación ✅
 
-- [x] **`docs/proyectos.md`** — publicar un caso de estudio: frontmatter obligatorio y opcional, el nombre del archivo como slug, nombres reservados por las categorías, imágenes remotas y locales, `coverAlt`, borradores, dónde aparece cada proyecto y checklist de publicación.
+- [x] **`docs/proyectos.md`** — publicar un caso de estudio: frontmatter obligatorio y opcional, el nombre del archivo como slug, el campo `slug` y las subcarpetas, qué pasa si dos casos colisionan, imágenes remotas y locales, `coverAlt`, borradores, dónde aparece cada proyecto y checklist de publicación.
 - [x] **`docs/paginas.md`** — páginas estáticas: el patrón de **dos archivos** (`.md` + envoltorio `.astro`), los dos valores que hay que ajustar a mano en el envoltorio (`getEntry` y `currentPath`), y el tercer paso de enlazarla desde `site.config.ts`.
 - [x] **`docs/seo.md`** — adaptación completa de las reglas SEO/GEO: arquitectura de URLs, cascada de resolución de cada etiqueta, mapa de todas las URLs con su schema, sitemap y robots, GEO, checklist de publicación y notas de despliegue.
 - [x] **`PERSONALIZAR.md` + `.claude/commands/personalizar.md`** — formulario y slash command para personalizar el portfolio tras clonar.
@@ -128,18 +143,23 @@ Adaptación de las reglas SEO/GEO al proyecto (ver `docs/seo.md`).
 
 ## Deuda técnica y mejoras
 
-- [ ] **Eliminar o usar dependencias instaladas en desuso:**
-  - [ ] `@fontsource-variable/inter` → eliminar si se usa la fuente local.
-  - [ ] `remark-gfm` → configurar en `astro.config.mjs` o eliminar.
-- [ ] **Revisar versión de TypeScript** (`^6.0.3`). Considerar bajar a `^5.0.0` para mayor estabilidad con Astro.
-- [ ] **Revisar vulnerabilidades de seguridad** reportadas por `npm audit` (`esbuild`, `yaml`).
-- [ ] **Eliminar `public/images/`** si finalmente no se usa, o mover ahí las imágenes locales.
+- [x] **Eliminar o usar dependencias instaladas en desuso:**
+  - [x] `@fontsource-variable/inter` → eliminada (se usa la fuente local de `public/fonts`).
+  - [x] `remark-gfm` → eliminada (nunca llegó a configurarse en `astro.config.ts`).
+  - [x] `@phosphor-icons/web` → eliminada. `global.css` importaba su hoja completa sin que
+        el proyecto usara ninguna clase `.ph-*`: 1530 reglas y ~62 kB de CSS bloqueante en
+        las 25 páginas. Los iconos ya venían de `astro-icon` + `@iconify-json/ph` como SVG
+        en línea, así que era un segundo sistema de iconos cargado en vano.
+- [x] **Versión de TypeScript revisada**: se mantiene `^6.0.3`. `npx astro check` da 0 errores sobre 37 archivos con Astro 7.2, así que la sospecha de inestabilidad no se confirma y bajar a `^5` sería un cambio sin motivo.
+- [ ] **Vulnerabilidades de `npm audit`**: 13 (1 crítica en `tar`, 8 altas, 4 moderadas), todas en la cadena de build — `astro-icon` → `@iconify/tools` → `extract-zip`/`tar`, más `sharp`, `svgo`, `undici` y el `yaml` del language server. **Ninguna llega a `dist/`**: el único JS que se sirve son 2,4 kB del prefetch de Astro. Riesgo real bajo mientras compiles en tu máquina; `npm audit fix` es barato pero conviene revisar si arrastra cambios de major.
+- [x] **`public/images/` ya no existe**: la carpeta se eliminó y todas las imágenes son remotas (Unsplash) salvo la fuente y la OG por defecto. Tarea sin objeto.
 - [ ] **Mejorar accesibilidad:**
   - [ ] Theme toggle: añadir `aria-pressed` o texto descriptivo del estado.
-  - [ ] `CategoryTabs`: usar solo `aria-selected`, quitar `aria-pressed`.
+  - [ ] `CategoryTabs`: usar solo `aria-selected`, quitar `aria-pressed`. Sigue pendiente: al reescribir el filtro por hash se conservó el patrón existente a propósito, para no mezclar un cambio de accesibilidad con uno de arquitectura de URLs.
   - [ ] Avatar del header: cambiar `loading="lazy"` a `loading="eager"`.
-- [x] **Consistencia del filtro de categorías**: resuelto creando páginas reales `/proyectos/<categoria>`. El `Breadcrumb` ya no enlaza a un fragment. `CategoryTabs` mantiene el filtro en cliente en la home y sigue aceptando `#categoria=…`, ahora validando el identificador contra los tabs del DOM en vez de contra una lista fija.
-- [ ] **Badge de categoría**: `ProjectCard` y `ContentHeader` muestran el identificador crudo (`producto`) en lugar de la etiqueta (`Diseño de Producto`), que sí usan el breadcrumb y los tabs. Decidir si unificarlo.
+- [x] **Consistencia del filtro de categorías**: el filtro vive solo en la home. `CategoryTabs` lee y **escribe** el hash (`/#investigacion`), así que la vista filtrada es compartible, y escucha `hashchange` para responder a los enlaces internos. Un hash que no es una categoría (`#contenido`) se ignora y conserva el anclaje nativo. El `Breadcrumb` pasa a dos niveles (`Inicio > Proyecto`) para que coincida con el `BreadcrumbList`, y la categoría se muestra como etiqueta enlazada al filtro.
+- [x] **Badge de categoría unificado**: `ProjectCard` y `ContentHeader` muestran ya la etiqueta de `site.config.ts` (`Investigación UX`), no el identificador crudo. `data-category` conserva el id porque es lo que filtra `CategoryTabs`. Medido en la tarjeta más estrecha (375 px): el badge ocupa 141 px de 343 y no provoca scroll horizontal.
+- [x] **`text-transform: capitalize` retirado del `Badge`**: existía para maquillar el id (`producto` → `Producto`), pero con etiquetas escritas a mano estropeaba el resultado (`Sistemas De Diseño`). El texto se muestra tal cual llega.
 - [ ] **Evaluar campo `order` del schema de proyectos**:
   - Actualmente no se usa; se ordena por `date`. Eliminar del schema o implementar ordenación personalizada.
 - [ ] **Evaluar campo `tags`**:
@@ -149,8 +169,9 @@ Adaptación de las reglas SEO/GEO al proyecto (ver `docs/seo.md`).
 
 ## Notas
 
-- Hecho: rediseño Hero/Header, detalle de proyecto, configuración central, SEO/GEO completo, categorías indexables, galería de componentes y documentación.
-- Queda: deuda técnica, accesibilidad y dependencias, más los ajustes previos a publicar.
+- Hecho: rediseño Hero/Header, detalle de proyecto, configuración central, SEO/GEO completo, arquitectura de URLs aplanada con filtro por hash, desambiguación de slugs, galería de componentes y documentación.
+- Queda: contenido real (proyectos e imágenes de marca), accesibilidad, dependencias y los ajustes previos a publicar.
+- **Nada de lo pendiente bloquea un despliegue funcional**: el sitio compila, valida y se sirve correctamente tal cual.
 
 ---
 
@@ -172,4 +193,10 @@ Adaptación de las reglas SEO/GEO al proyecto (ver `docs/seo.md`).
 
 2. **Accesibilidad**: `aria-pressed` del ThemeToggle, quitar `aria-pressed` de `CategoryTabs` (con `role="tab"` basta `aria-selected`) y avatar del header a `loading="eager"`.
 
-3. **Limpiar dependencias**: `@fontsource-variable/inter` y `remark-gfm` están instaladas sin usarse, y `@phosphor-icons/web` genera avisos de fuentes no resueltas en cada build.
+3. **Commitear el trabajo pendiente**, sin olvidar `git add src/lib/`. El árbol mezcla el
+   aplanado de URLs con ediciones anteriores (`package.json`, `tokens.css`, `Avatar.astro`,
+   `Hero.astro`), así que conviene separarlo en dos commits.
+
+~~**Limpiar dependencias**~~: hecho. Las tres se han desinstalado y el CSS de producción
+pasó de 75,9 kB a 13,6 kB por página. Junto con esto se activó `prefetch` en
+`astro.config.ts` y se añadió `srcset`/`sizes` al hero y a las portadas de proyecto.

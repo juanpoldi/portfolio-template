@@ -1,6 +1,15 @@
 ---
 import { site, siteUrl } from '@config';
 
+/** Elemento del `ItemList`: un contenido enlazado desde una página índice. */
+export interface ItemListEntry {
+  name: string;
+  /** Ruta absoluta del sitio: `/proyectos/<slug>`. */
+  url: string;
+  /** Tema del elemento. Alimenta su `about`. */
+  category?: string;
+}
+
 export interface BreadcrumbItem {
   label: string;
   /** Ruta absoluta del sitio. Se omite en el último nivel. */
@@ -35,6 +44,11 @@ export interface Props {
   section?: string;
   tags?: string[];
   breadcrumbs?: BreadcrumbItem[];
+  /**
+   * Índice de contenidos de la página, para el `ItemList` del JSON-LD.
+   * Lo usa la home, que es el único listado de proyectos del sitio.
+   */
+  itemList?: ItemListEntry[];
 }
 
 const {
@@ -53,6 +67,7 @@ const {
   section,
   tags,
   breadcrumbs,
+  itemList,
 } = Astro.props;
 
 const base = Astro.site ?? new URL(siteUrl);
@@ -175,9 +190,35 @@ const breadcrumbSchema =
       }
     : null;
 
+// Un índice legible por máquina de lo que contiene la página. Sustituye a las
+// antiguas páginas de categoría como señal temática: la home declara de una vez
+// todo el portfolio y de qué trata cada pieza.
+const itemListSchema =
+  itemList && itemList.length > 0
+    ? {
+        '@type': 'ItemList',
+        '@id': `${pageUrl}#projects`,
+        numberOfItems: itemList.length,
+        itemListOrder: 'https://schema.org/ItemListOrderDescending',
+        itemListElement: itemList.map((item, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          name: item.name,
+          url: new URL(item.url, base).toString(),
+          ...(item.category ? { about: item.category } : {}),
+        })),
+      }
+    : null;
+
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@graph': [website, person, pageSchema, ...(breadcrumbSchema ? [breadcrumbSchema] : [])],
+  '@graph': [
+    website,
+    person,
+    pageSchema,
+    ...(breadcrumbSchema ? [breadcrumbSchema] : []),
+    ...(itemListSchema ? [itemListSchema] : []),
+  ],
 };
 ---
 

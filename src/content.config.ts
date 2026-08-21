@@ -23,6 +23,8 @@ const projects = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
+    /** Slug de la URL. Si se omite, se usa el nombre del archivo. */
+    slug: z.string().optional(),
     category: z.enum(['producto', 'investigacion', 'sistemas']),
     cover: z.string(),
     /** Texto alternativo de la portada. Obligatorio por accesibilidad y SEO. */

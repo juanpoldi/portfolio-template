@@ -1,31 +1,76 @@
 import { readdirSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, posix, sep } from 'node:path';
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import icon from 'astro-icon';
 import { site as siteConfig } from './site.config';
+import { resolveSlugs } from './src/lib/slug';
+
+/** Devuelve el bloque de frontmatter de un archivo Markdown. */
+function frontmatterOf(path: string): string {
+  return readFileSync(path, 'utf8').split(/^---\s*$/m)[1] ?? '';
+}
+
+/**
+ * Indica si un frontmatter pide que su página quede fuera del índice.
+ *
+ * Se usa una expresión regular en lugar de un analizador YAML porque solo
+ * interesan unas pocas claves, y así no se añade ninguna dependencia.
+ */
+function isHidden(frontmatter: string): boolean {
+  return (
+    /^\s*noindex:\s*true\s*$/m.test(frontmatter) ||
+    /^\s*sitemap:\s*false\s*$/m.test(frontmatter) ||
+    /^\s*draft:\s*true\s*$/m.test(frontmatter)
+  );
+}
+
+/** Lista los `.md` de un directorio y sus subcarpetas, con separadores POSIX. */
+function markdownFilesIn(dir: string): string[] {
+  try {
+    return readdirSync(dir, { recursive: true })
+      .map(String)
+      .filter((file) => file.endsWith('.md'))
+      .map((file) => file.split(sep).join(posix.sep));
+  } catch {
+    return []; // La colección puede estar vacía en un clon recién creado.
+  }
+}
 
 /**
  * Rutas que deben quedar fuera del sitemap.
  *
- * `@astrojs/sitemap` filtra por URL y no puede leer `astro:content`, así que
- * el frontmatter se inspecciona directamente. Sin esto, marcar `noindex: true`
- * en un contenido lo dejaría con la etiqueta robots correcta pero seguiría
+ * `@astrojs/sitemap` filtra por URL y no puede leer `astro:content`, así que el
+ * frontmatter se inspecciona directamente. Sin esto, marcar `noindex: true` en
+ * un contenido lo dejaría con la etiqueta robots correcta pero seguiría
  * apareciendo en el sitemap, que es justo la contradicción que evitamos.
  *
- * Se usa una expresión regular en lugar de un analizador YAML porque solo
- * interesan dos claves booleanas, y así no se añade ninguna dependencia.
+ * Los proyectos se resuelven con el mismo `resolveSlugs` que usan las páginas,
+ * porque su URL puede no coincidir con el nombre del archivo: admite un campo
+ * `slug` en el frontmatter y desambigua las colisiones con un sufijo.
  */
 function collectNoindexRoutes(): Set<string> {
   const routes = new Set(siteConfig.seo.excludeFromSitemap);
 
-  const collections = [
-    { dir: 'src/content/projects', prefix: '/proyectos' },
-    { dir: 'src/content/pages', prefix: '' },
-  ];
+  // ── Proyectos ────────────────────────────────────────────────────────
+  const projectsDir = 'src/content/projects';
+  const projects = markdownFilesIn(projectsDir).map((file) => {
+    const frontmatter = frontmatterOf(join(projectsDir, file));
+    return {
+      id: file.replace(/\.md$/, ''),
+      slug: /^\s*slug:\s*["']?([^"'\s]+)["']?\s*$/m.exec(frontmatter)?.[1],
+      hidden: isHidden(frontmatter),
+    };
+  });
 
-  // Las páginas de contenido se sirven desde rutas propias, no derivables
-  // del nombre del archivo: se declaran aquí junto a su wrapper .astro.
+  const slugs = resolveSlugs(projects);
+  for (const project of projects) {
+    if (project.hidden) routes.add(`/proyectos/${slugs.get(project.id)}`);
+  }
+
+  // ── Páginas ──────────────────────────────────────────────────────────
+  // Se sirven desde rutas propias, no derivables del nombre del archivo: se
+  // declaran aquí junto a su wrapper .astro.
   const pageRoutes: Record<string, string> = {
     'acerca-de': '/acerca-de',
     servicios: '/servicios',
@@ -35,26 +80,11 @@ function collectNoindexRoutes(): Set<string> {
     terminos: '/legal/terminos',
   };
 
-  for (const { dir, prefix } of collections) {
-    let files: string[];
-    try {
-      files = readdirSync(dir).filter((f) => f.endsWith('.md'));
-    } catch {
-      continue; // La colección puede estar vacía en un clon recién creado.
-    }
-
-    for (const file of files) {
-      const frontmatter = readFileSync(join(dir, file), 'utf8').split(/^---\s*$/m)[1] ?? '';
-      const hidden =
-        /^\s*noindex:\s*true\s*$/m.test(frontmatter) ||
-        /^\s*sitemap:\s*false\s*$/m.test(frontmatter) ||
-        /^\s*draft:\s*true\s*$/m.test(frontmatter);
-
-      if (!hidden) continue;
-
-      const slug = file.replace(/\.md$/, '');
-      routes.add(prefix ? `${prefix}/${slug}` : (pageRoutes[slug] ?? `/${slug}`));
-    }
+  const pagesDir = 'src/content/pages';
+  for (const file of markdownFilesIn(pagesDir)) {
+    if (!isHidden(frontmatterOf(join(pagesDir, file)))) continue;
+    const slug = file.replace(/\.md$/, '');
+    routes.add(pageRoutes[slug] ?? `/${slug}`);
   }
 
   return routes;
@@ -69,6 +99,12 @@ export default defineConfig({
   // sobrescribirlo en despliegues de previsualización sin tocar el repositorio.
   site: process.env.PUBLIC_SITE_URL ?? siteConfig.url,
   trailingSlash: 'never',
+  // Descarga el HTML del destino al pasar el ratón por encima de un enlace, así
+  // la navegación entre páginas es inmediata en lugar de esperar al servidor.
+  prefetch: {
+    prefetchAll: true,
+    defaultStrategy: 'hover',
+  },
   integrations: [
     sitemap({
       filter: (page) => !noindexRoutes.has(new URL(page).pathname),

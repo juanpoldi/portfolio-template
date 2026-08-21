@@ -1,17 +1,27 @@
 ---
-import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CategoryTabs from '../components/CategoryTabs.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import { site } from '@config';
+import { getPublishedProjects } from '../lib/projects';
+import { categoryLabel, site } from '@config';
 
-const projects = await getCollection('projects', ({ data }) => !data.draft);
-projects.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const projects = await getPublishedProjects();
+
+// La home es el único índice del portfolio: los filtros por categoría son un
+// fragmento (`/#investigacion`) y no una URL propia, así que esta lista es lo
+// que declara a los buscadores qué contiene el sitio y de qué trata cada pieza.
+const itemList = projects.map(({ entry, href }) => ({
+  name: entry.data.title,
+  url: href,
+  category: categoryLabel(entry.data.category),
+}));
 ---
 
 <BaseLayout
   title={site.tagline}
   description={site.homeDescription}
+  pageType="CollectionPage"
+  itemList={itemList}
   variant="home"
 >
   <section class="container section project-section" aria-labelledby="proyectos-titulo">
@@ -21,12 +31,12 @@ projects.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
       {
         projects.map((p) => (
           <ProjectCard
-            title={p.data.title}
-            description={p.data.description}
-            category={p.data.category}
-            cover={p.data.cover}
-            coverAlt={p.data.coverAlt}
-            href={`/proyectos/${p.id}`}
+            title={p.entry.data.title}
+            description={p.entry.data.description}
+            category={p.entry.data.category}
+            cover={p.entry.data.cover}
+            coverAlt={p.entry.data.coverAlt}
+            href={p.href}
           />
         ))
       }

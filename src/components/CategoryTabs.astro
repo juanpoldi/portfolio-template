@@ -30,6 +30,14 @@ const categories = [
     const tabs = document.querySelectorAll<HTMLButtonElement>('.category-tabs__button');
     const cards = document.querySelectorAll<HTMLElement>('.project-card');
 
+    /** Devuelve el tab de una categoría, o null si el identificador no existe. */
+    function tabFor(category: string | null | undefined) {
+      if (!category) return null;
+      return document.querySelector<HTMLButtonElement>(
+        `.category-tabs__button[data-category="${CSS.escape(category)}"]`
+      );
+    }
+
     function updateSelection(selected: HTMLButtonElement) {
       tabs.forEach((tab) => {
         const isSelected = tab === selected;
@@ -49,8 +57,36 @@ const categories = [
       });
     }
 
+    /**
+     * Refleja el filtro activo en la URL (`/#investigacion`) para que se pueda
+     * compartir y enlazar desde la ficha de un proyecto.
+     *
+     * Se usa `replaceState` en lugar de `pushState`: probar filtros no debería
+     * obligar a pulsar «atrás» una vez por cada categoría visitada.
+     */
+    function syncHash(category: string | undefined) {
+      const { pathname, search } = window.location;
+      const url = category && category !== 'all' ? `${pathname}${search}#${category}` : `${pathname}${search}`;
+      history.replaceState(null, '', url);
+    }
+
+    /**
+     * Aplica el filtro que indica el hash. Un hash que no corresponde a ninguna
+     * categoría —`#contenido`, el destino del enlace de salto— se ignora, y el
+     * navegador conserva su comportamiento nativo de anclaje.
+     */
+    function applyHash(scroll: boolean) {
+      const target = tabFor(window.location.hash.replace(/^#/, ''));
+      if (!target) return;
+      updateSelection(target);
+      if (scroll) target.scrollIntoView({ inline: 'center', behavior: 'smooth' });
+    }
+
     tabs.forEach((tab) => {
-      tab.addEventListener('click', () => updateSelection(tab));
+      tab.addEventListener('click', () => {
+        updateSelection(tab);
+        syncHash(tab.dataset.category);
+      });
 
       tab.addEventListener('keydown', (event) => {
         const items = Array.from(tabs);
@@ -72,26 +108,17 @@ const categories = [
         event.preventDefault();
         items[nextIndex].focus();
         updateSelection(items[nextIndex]);
+        syncHash(items[nextIndex].dataset.category);
       });
     });
 
-    const initial = document.querySelector<HTMLButtonElement>('.category-tabs__button[data-category="all"]');
-    if (initial) {
-      updateSelection(initial);
-    }
+    const initial = tabFor('all');
+    if (initial) updateSelection(initial);
 
-    // Activar categoría desde hash (#categoria=producto). El identificador se
-    // valida contra los tabs presentes en el DOM, no contra una lista fija.
-    const match = window.location.hash.match(/categoria=([\w-]+)/);
-    if (match) {
-      const target = document.querySelector<HTMLButtonElement>(
-        `.category-tabs__button[data-category="${match[1]}"]`
-      );
-      if (target) {
-        updateSelection(target);
-        target.scrollIntoView({ inline: 'center', behavior: 'smooth' });
-      }
-    }
+    applyHash(true);
+    // Al volver a la home desde la etiqueta de un proyecto el documento ya está
+    // cargado y solo cambia el hash, así que hace falta escuchar el evento.
+    window.addEventListener('hashchange', () => applyHash(false));
   })();
 </script>
 

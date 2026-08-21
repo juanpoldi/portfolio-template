@@ -2,7 +2,7 @@
 
 Cómo funcionan el SEO, el Open Graph y los datos estructurados en este portfolio, y qué mantener al añadir contenido. Cubre tanto el SEO clásico como GEO (*Generative Engine Optimization*): que Google AI Overviews, ChatGPT o Perplexity entiendan de quién es el sitio y de qué habla.
 
-**En una frase:** todas las páginas pasan por `Seo.astro`, que genera título, descripción, canonical, Open Graph, Twitter y Schema.org a partir del frontmatter y de `site.config.ts`; las URLs van **sin barra final**, las categorías son páginas reales, y el sitemap y el `robots.txt` se generan solos desde el dominio configurado.
+**En una frase:** todas las páginas pasan por `Seo.astro`, que genera título, descripción, canonical, Open Graph, Twitter y Schema.org a partir del frontmatter y de `site.config.ts`; las URLs van **sin barra final** y son planas, y el sitemap y el `robots.txt` se generan solos desde el dominio configurado.
 
 ---
 
@@ -15,15 +15,16 @@ El sitio es estático y se sirve **sin barra final** (`trailingSlash: 'never'`).
 | Home | `/` | `src/pages/index.astro` |
 | Páginas | `/acerca-de`, `/servicios` | `src/content/pages/*.md` + envoltorio |
 | Legales | `/legal/privacidad`, … | `src/content/pages/*.md` + envoltorio |
-| Categorías | `/proyectos/producto` | `src/pages/proyectos/[categoria].astro` |
 | Proyectos | `/proyectos/<slug>` | `src/content/projects/*.md` |
 | Galería | `/componentes` | `src/pages/componentes.astro` (oculta) |
+
+Las categorías **no** tienen URL propia: son un filtro de la home, expresado como fragmento (`/#investigacion`). Los fragmentos no se indexan por separado, así que la señal temática la llevan el `ItemList` de la home y el `about` de cada proyecto (ver §6).
 
 ### Reglas
 
 - **Nunca con barra final.** El canonical, el sitemap, el RSS y los enlaces internos coinciden en esto. Ninguna de las dos formas es mejor para Google; lo que penaliza es mezclarlas.
-- El nombre del `.md` de un proyecto **es** su slug. Renombrarlo rompe la URL publicada.
-- Las categorías viven bajo `/proyectos/` y sus identificadores son **nombres reservados** para los proyectos.
+- El nombre del `.md` de un proyecto es su slug, salvo que declare uno propio con `slug:` en el frontmatter. Cambiar cualquiera de los dos rompe la URL publicada.
+- Los proyectos pueden organizarse en subcarpetas (`2026/mi-caso.md`), pero la URL sigue siendo plana: `/proyectos/mi-caso`. Si dos casos resuelven al mismo slug, el build desambigua el segundo con un sufijo (`-2`) y avisa por consola.
 - El dominio se define en un único sitio: `url` de `site.config.ts`.
 
 > **Limitación:** `url` debe ser un origen, sin subcarpeta. `https://midominio.com` sirve; `https://midominio.com/portfolio` no, porque las URLs se construyen desde la raíz del dominio y la subcarpeta se perdería.
@@ -47,6 +48,7 @@ Todo se genera en `src/components/Seo.astro`. `BaseLayout.astro` solo le pasa la
 | `updated` | No | Frontmatter | `article:modified_time` y `dateModified`. |
 | `category` | Sí (proyectos) | Frontmatter | `article:section` y breadcrumb. |
 | `tags` | No | Frontmatter | `article:tag` y `keywords`. |
+| `slug` | No | Frontmatter | Slug de la URL. Por defecto, el nombre del archivo. |
 | `pageType` | No | Frontmatter | Tipo de Schema.org de la página. |
 | `noindex` | No | Frontmatter | Saca la página del índice **y** del sitemap. |
 | `nofollow` | No | Frontmatter | Impide que transmita autoridad a sus enlaces. |
@@ -93,7 +95,8 @@ Lo que no depende de la página (nombre, rol, correo, redes, idioma, colores) sa
 | `Person` | Todas | Nombre, `jobTitle`, correo, avatar, ubicación y `sameAs` a tus redes |
 | `CreativeWork` | Proyectos | Autor, fechas, categoría, keywords, imagen |
 | `ProfilePage` | `/acerca-de` | Apunta a la `Person` |
-| `CollectionPage` | Categorías | — |
+| `CollectionPage` | Home | Es el índice del portfolio |
+| `ItemList` | Home | Los proyectos publicados, con su URL y su tema |
 | `WebPage` | Resto | O el `pageType` que declare la página |
 | `BreadcrumbList` | Donde hay migas | Ruta completa hasta la página |
 
@@ -136,7 +139,9 @@ Los borradores (`draft: true`) también quedan fuera del sitemap, y además no g
 
 Para que funcione, rellena `socials` en `site.config.ts`: sin `sameAs` no hay nada que enlazar.
 
-**Entidades y semántica.** Las categorías son URLs reales con descripción propia, no filtros de JavaScript, así que pueden indexarse y citarse. Los breadcrumbs declaran la jerarquía en cada página. Los proyectos aportan `about` (categoría) y `keywords` (tags).
+**Entidades y semántica.** La home declara un `ItemList` con todos los proyectos publicados: su título, su URL y su tema (`about`). Es un índice legible por máquina de todo el portfolio, y hace el trabajo que antes repartían las páginas de categoría — con la ventaja de que un motor generativo lo lee de una sola pasada. Cada proyecto aporta además su propio `about` (categoría) y `keywords` (tags), y los breadcrumbs declaran la jerarquía `Inicio > Proyecto`.
+
+> Los filtros de la home son fragmentos (`/#investigacion`) y Google los normaliza: no son URLs indexables ni deben declararse como tales. Por eso el breadcrumb tiene dos niveles y no tres — el visible y el del `BreadcrumbList` coinciden, que es lo que pide Google.
 
 **Calidad.** HTML semántico (`<header>`, `<main>`, `<nav>`, `<article>`), un solo `<h1>` por página, `alt` descriptivo en todas las imágenes y contraste accesible en ambos temas.
 
@@ -150,6 +155,8 @@ Para que funcione, rellena `socials` en `site.config.ts`: sin `sameAs` no hay na
 | `src/components/Seo.astro` | Genera todas las etiquetas y el JSON-LD. |
 | `src/layouts/BaseLayout.astro` | Incluye `<Seo>`, el idioma y el tema. |
 | `src/content.config.ts` | Campos SEO admitidos en el frontmatter. |
+| `src/lib/slug.ts` | Resuelve el slug de cada contenido y desambigua colisiones. |
+| `src/lib/projects.ts` | Única fuente de la URL de un proyecto. |
 | `astro.config.ts` | Dominio efectivo, `trailingSlash` y filtro del sitemap. |
 | `src/pages/robots.txt.ts` | Genera el `robots.txt`. |
 | `src/pages/rss.xml.js` | Genera el feed. |

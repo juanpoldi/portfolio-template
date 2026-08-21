@@ -122,33 +122,41 @@ const sections = [
         </header>
         <div class="gallery__panel-body">
           <p class="text-body">
-            Etiqueta inline con variantes visuales. Aplica <code>text-transform: capitalize</code> al texto.
+            Etiqueta inline con variantes visuales. El texto se muestra tal cual se pasa, así que
+            escríbelo ya capitalizado. Con <code>href</code> se renderiza como enlace en lugar de
+            <code>span</code>.
           </p>
 
           <CodeBlock filename="src/components/Badge.astro" code={`interface Props {
   label: string;
   variant?: 'solid' | 'transparent';
+  href?: string;
   class?: string;
 }`} />
 
           <CodeBlock filename="ejemplo de uso" code={`import Badge from './components/Badge.astro';
 
-<Badge label="producto" variant="solid" />
-<Badge label="investigacion" variant="transparent" />`} />
+<Badge label="Diseño de Producto" variant="solid" />
+<Badge label="Investigación UX" variant="transparent" />
+<Badge label="Investigación UX" href="/#investigacion" />`} />
 
           <div class="gallery__preview">
             <div class="gallery__row gallery__row--align-center">
               <div class="gallery__item">
                 <span class="gallery__label">solid</span>
-                <Badge label="producto" variant="solid" />
+                <Badge label="Diseño de Producto" variant="solid" />
               </div>
               <div class="gallery__item">
                 <span class="gallery__label">transparent</span>
-                <Badge label="investigacion" variant="transparent" />
+                <Badge label="Investigación UX" variant="transparent" />
               </div>
               <div class="gallery__item">
                 <span class="gallery__label">solid (texto largo)</span>
                 <Badge label="Sistemas de Diseño" variant="solid" />
+              </div>
+              <div class="gallery__item">
+                <span class="gallery__label">enlace</span>
+                <Badge label="Investigación UX" variant="solid" href="/#investigacion" />
               </div>
             </div>
           </div>
@@ -326,21 +334,20 @@ const sections = [
         </header>
         <div class="gallery__panel-body">
           <p class="text-body">
-            Migas de pan para el detalle de proyecto. Genera la ruta Inicio &gt; Categoría &gt; Proyecto
-            con enlaces a la home y al filtro de categoría correspondiente.
+            Migas de pan para el detalle de proyecto. Genera la ruta Inicio &gt; Proyecto,
+            con la home enlazada y la página actual marcada con <code>aria-current</code>.
           </p>
 
           <CodeBlock filename="src/components/Breadcrumb.astro" code={`interface Props {
-  category: string;
   title: string;
 }`} />
 
           <CodeBlock filename="ejemplo de uso" code={`import Breadcrumb from './components/Breadcrumb.astro';
 
-<Breadcrumb category="producto" title="Rediseño App de Banca" />`} />
+<Breadcrumb title="Rediseño App de Banca" />`} />
 
           <div class="gallery__preview">
-            <Breadcrumb category="producto" title="Rediseño App de Banca" />
+            <Breadcrumb title="Rediseño App de Banca" />
           </div>
         </div>
       </section>
@@ -359,8 +366,9 @@ const sections = [
           </p>
 
           <div class="gallery__note">
-            <strong>Nota:</strong> Incluye navegación por teclado (flechas, Home, End) y soporte para
-            activar categoría vía hash URL (<code>/#categoria=producto</code>).
+            <strong>Nota:</strong> Incluye navegación por teclado (flechas, Home, End). Lee y escribe el
+            hash de la URL (<code>/#producto</code>), así que la vista filtrada se puede compartir y
+            enlazar. Un hash que no corresponde a ninguna categoría se ignora.
           </div>
 
           <CodeBlock filename="ejemplo de uso" code={`import CategoryTabs from './components/CategoryTabs.astro';
@@ -389,20 +397,21 @@ const sections = [
           <CodeBlock filename="src/components/ContentHeader.astro" code={`interface Props {
   title: string;
   badgeLabel?: string;
+  badgeHref?: string;
 }`} />
 
           <CodeBlock filename="ejemplo de uso" code={`import ContentHeader from './components/ContentHeader.astro';
 import Breadcrumb from './components/Breadcrumb.astro';
 
-<ContentHeader title="Rediseño App de Banca" badgeLabel="producto">
-  <Breadcrumb slot="breadcrumb" category="producto" title="Rediseño App de Banca" />
+<ContentHeader title="Rediseño App de Banca" badgeLabel="Diseño de Producto" badgeHref="/#producto">
+  <Breadcrumb slot="breadcrumb" title="Rediseño App de Banca" />
 </ContentHeader>`} />
 
           <div class="gallery__preview">
             <h3 class="text-h3 gallery__sub">Con badge y breadcrumb</h3>
             <div class="gallery__frame">
-              <ContentHeader title="Rediseño App de Banca" badgeLabel="producto">
-                <Breadcrumb slot="breadcrumb" category="producto" title="Rediseño App de Banca" />
+              <ContentHeader title="Rediseño App de Banca" badgeLabel="Diseño de Producto" badgeHref="/#producto">
+                <Breadcrumb slot="breadcrumb" title="Rediseño App de Banca" />
               </ContentHeader>
             </div>
 
