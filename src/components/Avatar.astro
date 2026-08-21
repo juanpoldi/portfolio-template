@@ -16,7 +16,9 @@ const { size, src, alt } = Astro.props;
   alt={alt}
   width={size}
   height={size}
+  densities={[1, 2]}
   loading="lazy"
+  decoding="async"
 />
 
 <style define:vars={{ size: `${size}px` }}>

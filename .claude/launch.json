@@ -6,6 +6,12 @@
       "runtimeExecutable": "npx",
       "runtimeArgs": ["astro", "preview", "--port", "4330"],
       "port": 4330
+    },
+    {
+      "name": "portfolio-ux-dev",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["astro", "dev", "--port", "4331"],
+      "port": 4331
     }
   ]
 }

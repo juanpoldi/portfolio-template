@@ -59,7 +59,7 @@
 
   /* Badges */
   --badge-solid-surface: var(--neutral-500);
-  --badge-transparent-surface: rgb(10 10 10 / 0.7);
+  --badge-transparent-surface: rgb(10 10 10 / 0.78);
   --badge-fg: var(--white);
 
   /* Overlay */
