@@ -101,7 +101,15 @@ const finalDescription = truncate(
 const isNoindex = noindex || sitemap === false;
 const robots = [isNoindex ? 'noindex' : 'index', nofollow ? 'nofollow' : 'follow'].join(', ');
 
-const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+// Con `build.format: 'file'` el pathname compilado acaba en `.html`, que no es
+// la URL que se publica: los enlaces internos y el sitemap la declaran sin
+// extensión. Se recorta aquí para que el canónico y `og:url` no apunten a una
+// dirección distinta de la que se enlaza.
+const path =
+  Astro.url.pathname
+    .replace(/\/index\.html$/, '')
+    .replace(/\.html$/, '')
+    .replace(/\/$/, '') || '/';
 const pageUrl = new URL(path, base).toString();
 
 // ── Imagen social ──────────────────────────────────────────────────────
