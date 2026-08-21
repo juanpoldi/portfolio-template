@@ -151,7 +151,9 @@ Adaptación de las reglas SEO/GEO al proyecto (ver `docs/seo.md`).
         las 25 páginas. Los iconos ya venían de `astro-icon` + `@iconify-json/ph` como SVG
         en línea, así que era un segundo sistema de iconos cargado en vano.
 - [x] **Versión de TypeScript revisada**: se mantiene `^6.0.3`. `npx astro check` da 0 errores sobre 37 archivos con Astro 7.2, así que la sospecha de inestabilidad no se confirma y bajar a `^5` sería un cambio sin motivo.
-- [ ] **Vulnerabilidades de `npm audit`**: 13 (1 crítica en `tar`, 8 altas, 4 moderadas), todas en la cadena de build — `astro-icon` → `@iconify/tools` → `extract-zip`/`tar`, más `sharp`, `svgo`, `undici` y el `yaml` del language server. **Ninguna llega a `dist/`**: el único JS que se sirve son 2,4 kB del prefetch de Astro. Riesgo real bajo mientras compiles en tu máquina; `npm audit fix` es barato pero conviene revisar si arrastra cambios de major.
+- [x] **Vulnerabilidades de `npm audit` resueltas**: de 13 (1 crítica, 8 altas, 4 moderadas) a **0**, con `npm audit fix`. Todas estaban en la cadena de build y ninguna llegaba a `dist/`, así que no había riesgo en el sitio publicado, pero el arreglo salió gratis: `package.json` no cambia, solo dependencias transitivas dentro de los rangos ya declarados.
+  - El salto de `@iconify/tools` 4→5 mueve el `viewBox` del `<symbol>` al `<svg>`. Comparado el `dist` completo antes y después: las 22 páginas son idénticas salvo esa reubicación, y los iconos miden exactamente lo mismo en el navegador.
+- [x] **Carpeta `src/icons/` creada**: el nuevo `astro-icon` avisaba en cada build de que no existía. No era cosmético — el `catch` que emite ese aviso envuelve también `generateIconTypeDefinitions`, así que `.astro/icon.d.ts` había dejado de generarse y con él la validación de nombres de icono. Verificado: con la carpeta presente, un `ph:` inexistente vuelve a detener el build.
 - [x] **`public/images/` ya no existe**: la carpeta se eliminó y todas las imágenes son remotas (Unsplash) salvo la fuente y la OG por defecto. Tarea sin objeto.
 - [ ] **Mejorar accesibilidad:**
   - [ ] Theme toggle: añadir `aria-pressed` o texto descriptivo del estado.
