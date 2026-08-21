@@ -1,13 +1,5 @@
 @import './tokens.css';
 
-@font-face {
-  font-family: 'Geist Variable';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 100 900;
-  src: url('/fonts/geist-variable.woff2') format('woff2-variations');
-}
-
 :root {
   --font-body: 'Geist Variable', 'Geist', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }

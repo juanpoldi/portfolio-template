@@ -5,6 +5,17 @@ import Hero from '../components/Hero.astro';
 import Seo from '../components/Seo.astro';
 import type { BreadcrumbItem, ItemListEntry, Props as SeoProps } from '../components/Seo.astro';
 import { site } from '@config';
+import { withBase } from '../lib/url';
+
+// La tipografía vive en public/, así que su URL necesita el `base` del sitio.
+// Vite solo lo añade a las rutas absolutas del CSS al compilar, no en
+// desarrollo, así que la regla se declara aquí en vez de en global.css: de
+// este modo el precargado y la @font-face piden el mismo archivo en ambos.
+const fontHref = withBase('/fonts/geist-variable.woff2');
+const fontFace =
+  "@font-face{font-family:'Geist Variable';font-style:normal;font-display:swap;" +
+  'font-weight:100 900;' +
+  `src:url('${fontHref}') format('woff2-variations');}`;
 // Importadas desde el frontmatter (y no vía `@import` en un `<style is:global>`)
 // para que Vite las emita como hoja compartida en lugar de reprocesarlas como
 // CSS de este componente en cada compilación.
@@ -114,7 +125,8 @@ const {
         <link rel="preconnect" href={`https://${host}`} crossorigin />
       ))
     }
-    <link rel="preload" as="font" type="font/woff2" href="/fonts/geist-variable.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={fontHref} crossorigin />
+    <style is:inline set:html={fontFace} />
 
     <slot name="head" />
   </head>
