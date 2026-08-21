@@ -1,0 +1,15 @@
+---
+/**
+ * Iconos del sitio, derivados del avatar (o de `site.icon`) en
+ * `src/lib/brand.ts`. No hay archivos que sustituir a mano en `public/`.
+ *
+ * Con estos enlaces declarados el navegador ya no pide `/favicon.ico` a
+ * ciegas: eso solo ocurre cuando la página no declara ningún icono.
+ */
+import { icons } from '../lib/brand';
+import { withBase } from '../lib/url';
+---
+
+<link rel="icon" type="image/png" sizes="32x32" href={icons.png32} />
+<link rel="apple-touch-icon" sizes="180x180" href={icons.png180} />
+<link rel="manifest" href={withBase('/site.webmanifest')} />

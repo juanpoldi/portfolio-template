@@ -2,22 +2,49 @@
 import { Icon } from 'astro-icon/components';
 ---
 
-<button class="theme-toggle" type="button" aria-label="Cambiar entre modo claro y oscuro" data-theme-toggle>
+<!--
+  `aria-pressed` en lugar de un `aria-label` fijo: con la etiqueta anterior el
+  lector de pantalla decía «Cambiar entre modo claro y oscuro» sin revelar cuál
+  está activo, así que no había forma de saber el estado sin verlo. Ahora se
+  anuncia «Modo oscuro, botón, activado» o «desactivado».
+
+  El valor inicial lo fija el script en línea de BaseLayout, que resuelve el
+  tema antes del primer pintado; aquí se parte de `false` y se corrige nada más
+  cargar para no anunciar un estado equivocado en el HTML estático.
+-->
+<button
+  class="theme-toggle"
+  type="button"
+  aria-label="Modo oscuro"
+  aria-pressed="false"
+  data-theme-toggle
+>
   <Icon name="ph:sun" class="theme-toggle__icon theme-toggle__icon--light" aria-hidden="true" />
   <Icon name="ph:moon" class="theme-toggle__icon theme-toggle__icon--dark" aria-hidden="true" />
 </button>
 
 <script>
   (function () {
-    const btn = document.querySelector('[data-theme-toggle]');
+    const btn = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
     if (!btn) return;
 
+    const root = document.documentElement;
+
+    // El botón se pasa como argumento en vez de capturarlo del ámbito: dentro de
+    // una función anidada TypeScript no puede dar por buena la comprobación de
+    // nulidad de arriba, porque no sabe cuándo se llamará.
+    function syncPressed(button: HTMLButtonElement) {
+      button.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
+    }
+
+    syncPressed(btn);
+
     btn.addEventListener('click', () => {
-      const root = document.documentElement;
       const current = root.dataset.theme || 'dark';
       const next = current === 'light' ? 'dark' : 'light';
       root.dataset.theme = next;
       localStorage.setItem('theme', next);
+      syncPressed(btn);
     });
   })();
 </script>

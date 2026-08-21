@@ -5,10 +5,13 @@ import ButtonPrimary from './ButtonPrimary.astro';
 import ButtonSecondary from './ButtonSecondary.astro';
 import ThemeToggle from './ThemeToggle.astro';
 import { site } from '@config';
+import { avatarImage } from '../lib/brand';
+import { withBase } from '../lib/url';
 
-const avatarSrc = site.avatar;
+const avatarSrc = avatarImage;
 const name = site.name;
 const { hero } = site;
+const heroCtas = hero.ctas.map((cta) => ({ ...cta, href: withBase(cta.href) }));
 ---
 
 <header class="hero">
@@ -18,7 +21,7 @@ const { hero } = site;
     </div>
     <div class="hero__content">
       <div class="hero__avatar">
-        <Avatar size={80} src={avatarSrc} alt={name} />
+        <Avatar size={80} src={avatarSrc} alt={name} loading="eager" />
         <span class="hero__name">{name}</span>
       </div>
       <h1 class="hero__title text-hero">
@@ -29,7 +32,7 @@ const { hero } = site;
       </p>
       <div class="hero__actions">
         {
-          hero.ctas.map((cta) =>
+          heroCtas.map((cta) =>
             cta.variant === 'primary' ? (
               <ButtonPrimary href={cta.href} label={cta.label} icon={cta.icon} />
             ) : (

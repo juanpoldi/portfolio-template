@@ -1,6 +1,6 @@
 ---
 title: Servicios
-description: Descubre los servicios de diseño UX, investigación y sistemas de diseño que ofrece María López.
+description: Descubre los servicios de diseño UX, investigación y sistemas de diseño que ofrece Elena Fomo.
 updated: 2024-12-01
 ---
 

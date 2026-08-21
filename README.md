@@ -19,6 +19,7 @@ Para hacerlo tuyo, edita **`site.config.ts`** — es el único archivo con tus d
 | [docs/proyectos.md](docs/proyectos.md) | Publicar un caso de estudio. |
 | [docs/paginas.md](docs/paginas.md) | Crear o editar páginas estáticas. |
 | [docs/seo.md](docs/seo.md) | Cómo funciona el SEO de cada URL. |
+| [guia-componentes.html](guia-componentes.html) | Guía visual del sistema de diseño: ábrela con doble clic. |
 
 ## ✨ Características
 
@@ -29,32 +30,35 @@ Para hacerlo tuyo, edita **`site.config.ts`** — es el único archivo con tus d
 - **Modo claro/oscuro** mediante design tokens (`src/styles/tokens.css`).
 - **SEO y GEO**: Open Graph completo, Twitter Cards y datos estructurados (`Person`, `CreativeWork`, `BreadcrumbList`).
 - **RSS**, **sitemap** y **robots.txt** generados a partir del dominio configurado.
+- **Guía visual** de los componentes en un HTML autónomo, generada en cada compilación.
 - **Iconos** vía `astro-icon` + Phosphor Icons.
-- **Tipografía** Inter Variable autoalojada.
+- **Tipografía** Geist Variable autoalojada.
 
 ## 🗂️ Estructura
 
 ```text
 /
 ├── site.config.ts          # ← El archivo que editas al clonar
+├── guia-componentes.html   # Guía visual del sistema de diseño (ábrela en el navegador)
 ├── astro.config.ts         # Lee el dominio de site.config.ts
 ├── PERSONALIZAR.md         # Formulario de personalización
 ├── docs/                   # Guías de contenido y SEO
-├── public/                 # Fuentes, favicon, imagen OG
+├── public/                 # Fuentes e imagen OG
 └── src/
+    ├── assets/             # Tus imágenes: avatar, hero, portadas
     ├── components/         # Header, Hero, ProjectCard, Seo, SocialLinks…
     ├── content/
     │   ├── projects/       # Casos de estudio
     │   └── pages/          # Acerca de, servicios, legales
     ├── content.config.ts   # Esquemas del frontmatter
     ├── layouts/
-    ├── lib/                # Resolución de slugs y URLs de proyecto
+    ├── lib/                # Slugs, URLs de proyecto e iconos del sitio
     ├── pages/
     │   ├── index.astro            # Portada y filtro por categoría
     │   ├── proyectos/
     │   │   └── [slug].astro       # Detalle de proyecto
     │   ├── legal/
-    │   ├── componentes.astro      # Galería de componentes (oculta)
+    │   ├── componentes.astro      # Fuente de guia-componentes.html
     │   ├── rss.xml.js
     │   └── robots.txt.ts
     └── styles/
@@ -86,15 +90,21 @@ Los detalles —campos opcionales, imágenes, borradores— están en [docs/proy
 | :--- | :--- |
 | `npm install` | Instala las dependencias |
 | `npm run dev` | Servidor de desarrollo en `localhost:4321` |
-| `npm run build` | Compila el sitio en `./dist/` |
+| `npm run build` | Compila el sitio en `./dist/` y regenera `guia-componentes.html` |
 | `npm run preview` | Previsualiza la build |
 | `npx astro check` | Comprueba los tipos |
+
+## 🎨 Guía de componentes
+
+`guia-componentes.html` es el catálogo del sistema de diseño: cada componente con sus props, un ejemplo de uso y una previsualización en vivo. Es un archivo suelto —estilos, fuente e imágenes van dentro— así que se abre con doble clic, sin servidor ni conexión.
+
+Se genera a partir de `src/pages/componentes.astro` al final de cada `npm run build`, de modo que no se queda atrás cuando cambias un componente. **No lo edites a mano.** Esa página no se publica: el empaquetador la borra de `dist/` al terminar.
 
 ## ⚙️ Configuración
 
 Todo vive en **`site.config.ts`**: dominio, idioma, identidad, contacto, imágenes, navegación, redes sociales, textos del hero, categorías y ajustes SEO.
 
-Al publicar, cambia `url` por tu dominio real. De ahí se derivan el canonical, el Open Graph, el sitemap, el RSS y el `robots.txt`.
+El proyecto no está atado a ningún dominio. Pon el tuyo en `url` y de ahí se derivan el canonical, el Open Graph, el sitemap, el RSS y el `robots.txt`; no hay URLs escritas a mano en el código. Los formatos admitidos, qué hacer si aún no lo tienes y `PUBLIC_SITE_URL` para previsualizaciones están en [PERSONALIZAR.md](PERSONALIZAR.md#tu-dominio).
 
 > Si cambias el dominio, los hosts de imagen o las exclusiones del sitemap, reinicia `npm run dev`: esos valores se leen al arrancar.
 

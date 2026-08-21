@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ButtonPrimary from '../components/ButtonPrimary.astro';
+import { withBase } from '../lib/url';
 ---
 
 <BaseLayout
@@ -15,7 +16,7 @@ import ButtonPrimary from '../components/ButtonPrimary.astro';
       <p class="not-found__text text-body">
         La página que buscas no existe o ha sido movida. Puedes volver al inicio para seguir explorando.
       </p>
-      <ButtonPrimary href="/" label="Volver al inicio" icon="ph:arrow-left" />
+      <ButtonPrimary href={withBase('/')} label="Volver al inicio" icon="ph:arrow-left" />
     </div>
   </section>
 </BaseLayout>

@@ -1,6 +1,6 @@
 ---
 title: Términos y Condiciones
-description: Términos y condiciones de uso del portfolio de María López.
+description: Términos y condiciones de uso del portfolio de Elena Fomo.
 updated: 2024-12-01
 ---
 

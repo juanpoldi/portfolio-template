@@ -1,12 +1,12 @@
 ---
 title: Política de Privacidad
-description: Política de privacidad del portfolio de María López.
+description: Política de privacidad del portfolio de Elena Fomo.
 updated: 2024-12-01
 ---
 
 ## Responsable del tratamiento
 
-El responsable del tratamiento de los datos personales es María López, con correo electrónico [hola@marialopez.ux](mailto:hola@marialopez.ux).
+El responsable del tratamiento de los datos personales es Elena Fomo, con correo electrónico [hola@marialopez.ux](mailto:hola@marialopez.ux).
 
 ## Datos que recopilamos
 

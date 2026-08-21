@@ -1,6 +1,6 @@
 ---
 title: Aviso Legal
-description: Aviso legal del portfolio de María López.
+description: Aviso legal del portfolio de Elena Fomo.
 updated: 2024-12-01
 ---
 
@@ -10,13 +10,13 @@ Este sitio web es un portfolio personal con fines profesionales y de exhibición
 
 ### Titular
 
-- **Nombre**: María López
+- **Nombre**: Elena Fomo
 - **Correo electrónico**: [hola@marialopez.ux](mailto:hola@marialopez.ux)
 - **Finalidad del sitio**: mostrar proyectos, servicios e información profesional.
 
 ## Propiedad intelectual
 
-Todos los contenidos de este sitio, incluyendo textos, imágenes, logotipos y código, son propiedad de María López o se utilizan con licencia. Queda prohibida su reproducción total o parcial sin autorización expresa.
+Todos los contenidos de este sitio, incluyendo textos, imágenes, logotipos y código, son propiedad de Elena Fomo o se utilizan con licencia. Queda prohibida su reproducción total o parcial sin autorización expresa.
 
 ## Enlaces externos
 

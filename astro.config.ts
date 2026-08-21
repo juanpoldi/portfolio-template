@@ -98,7 +98,14 @@ export default defineConfig({
   // El dominio se define en site.config.ts. La variable de entorno permite
   // sobrescribirlo en despliegues de previsualización sin tocar el repositorio.
   site: process.env.PUBLIC_SITE_URL ?? siteConfig.url,
+  // Despliegue provisional en subruta. Quitar o comentar para publicar en raíz.
+  base: '/proyectos/portfolio-ux',
   trailingSlash: 'never',
+  // Genera archivos .html planos en lugar de carpetas con index.html.
+  // Esto evita que el servidor tenga que adivinar index.html en subrutas.
+  build: {
+    format: 'file',
+  },
   // Descarga el HTML del destino al pasar el ratón por encima de un enlace, así
   // la navegación entre páginas es inmediata en lugar de esperar al servidor.
   prefetch: {

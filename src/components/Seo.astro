@@ -1,5 +1,8 @@
 ---
+import Favicon from './Favicon.astro';
+import { avatarImage } from '../lib/brand';
 import { site, siteUrl } from '@config';
+import { withBase } from '../lib/url';
 
 /** Elemento del `ItemList`: un contenido enlazado desde una página índice. */
 export interface ItemListEntry {
@@ -71,6 +74,7 @@ const {
 } = Astro.props;
 
 const base = Astro.site ?? new URL(siteUrl);
+const siteBaseUrl = new URL(withBase('/'), siteUrl).toString().replace(/\/+$/, '');
 
 /**
  * Recorta un texto sin partir palabras. Cortar a mitad de palabra produce
@@ -102,7 +106,7 @@ const pageUrl = new URL(path, base).toString();
 
 // ── Imagen social ──────────────────────────────────────────────────────
 const toAbsolute = (input: string) =>
-  /^https?:\/\//.test(input) ? input : new URL(input, base).toString();
+  /^https?:\/\//.test(input) ? input : new URL(withBase(input), base).toString();
 
 const usesDefaultImage = !ogImage;
 const ogImageUrl = toAbsolute(ogImage ?? site.ogImage);
@@ -120,7 +124,7 @@ const ogSiteName = `${site.tagline} — ${site.name}`;
 const twitterHandle = site.socials.find((s) => s.handle)?.handle;
 
 // ── Datos estructurados ────────────────────────────────────────────────
-const personId = `${siteUrl}/#person`;
+const personId = `${siteBaseUrl}/#person`;
 
 const person = {
   '@type': 'Person',
@@ -128,8 +132,8 @@ const person = {
   name: site.name,
   jobTitle: site.role,
   description: site.description,
-  url: `${siteUrl}/`,
-  image: toAbsolute(site.avatar),
+  url: `${siteBaseUrl}/`,
+  image: toAbsolute(typeof avatarImage === 'string' ? avatarImage : avatarImage.src),
   email: site.email,
   ...(site.phone ? { telephone: site.phone } : {}),
   ...(site.location ? { address: { '@type': 'PostalAddress', name: site.location } } : {}),
@@ -138,8 +142,8 @@ const person = {
 
 const website = {
   '@type': 'WebSite',
-  '@id': `${siteUrl}/#website`,
-  url: `${siteUrl}/`,
+  '@id': `${siteBaseUrl}/#website`,
+  url: `${siteBaseUrl}/`,
   name: ogSiteName,
   description: site.description,
   inLanguage: site.lang,
@@ -162,7 +166,7 @@ const pageSchema = isArticle
       ...(modifiedTime ? { dateModified: modifiedTime.toISOString() } : {}),
       ...(section ? { about: section } : {}),
       ...(tags?.length ? { keywords: tags.join(', ') } : {}),
-      isPartOf: { '@id': `${siteUrl}/#website` },
+      isPartOf: { '@id': `${siteBaseUrl}/#website` },
     }
   : {
       '@type': pageType,
@@ -171,7 +175,7 @@ const pageSchema = isArticle
       description: finalDescription,
       url: pageUrl,
       inLanguage: site.lang,
-      isPartOf: { '@id': `${siteUrl}/#website` },
+      isPartOf: { '@id': `${siteBaseUrl}/#website` },
       ...(pageType === 'ProfilePage' ? { mainEntity: { '@id': personId } } : {}),
       ...(modifiedTime ? { dateModified: modifiedTime.toISOString() } : {}),
     };
@@ -232,8 +236,7 @@ const jsonLd = {
 <meta name="theme-color" content={site.themeColor.dark} media="(prefers-color-scheme: dark)" />
 <meta name="theme-color" content={site.themeColor.light} media="(prefers-color-scheme: light)" />
 
-<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-<link rel="icon" type="image/x-icon" href="/favicon.ico" />
+<Favicon />
 
 <meta property="og:type" content={ogType} />
 <meta property="og:locale" content={site.locale} />

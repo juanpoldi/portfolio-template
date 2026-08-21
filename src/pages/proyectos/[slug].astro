@@ -8,6 +8,7 @@ import ProseContent from '../../components/ProseContent.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import { getPublishedProjects } from '../../lib/projects';
 import { categoryLabel } from '@config';
+import { withBase } from '../../lib/url';
 
 export async function getStaticPaths() {
   const projects = await getPublishedProjects();
@@ -47,10 +48,10 @@ const label = categoryLabel(entry.data.category);
   modifiedTime={entry.data.updated}
   section={label}
   tags={entry.data.tags}
-  breadcrumbs={[{ label: 'Inicio', href: '/' }, { label: entry.data.title }]}
+  breadcrumbs={[{ label: 'Inicio', href: withBase('/') }, { label: entry.data.title }]}
 >
   <article class="container section project-detail">
-    <ContentHeader title={entry.data.title} badgeLabel={label} badgeHref={`/#${entry.data.category}`}>
+    <ContentHeader title={entry.data.title} badgeLabel={label} badgeHref={`${withBase('/')}#${entry.data.category}`}>
       <Breadcrumb slot="breadcrumb" title={entry.data.title} />
     </ContentHeader>
 

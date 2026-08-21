@@ -1,0 +1,19 @@
+# Configuración para servir URLs limpias (.html implícito) y 404 personalizado
+# cuando el sitio se despliega en un subdirectorio de Apache.
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /proyectos/portfolio-ux/
+
+  # Si el archivo o directorio solicitado existe realmente, no reescribir.
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Para URLs sin barra final, servir el archivo .html equivalente.
+  RewriteCond %{REQUEST_URI} !/$
+  RewriteRule ^(.*)$ $1.html [L]
+</IfModule>
+
+# Página de error 404 personalizada del sitio.
+ErrorDocument 404 /proyectos/portfolio-ux/404.html

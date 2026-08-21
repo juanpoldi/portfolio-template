@@ -14,9 +14,9 @@ import ProjectCard from '../components/ProjectCard.astro';
 import ProseContent from '../components/ProseContent.astro';
 import ThemeToggle from '../components/ThemeToggle.astro';
 import SocialLinks from '../components/SocialLinks.astro';
-import { site } from '@config';
+import { avatarImage } from '../lib/brand';
 
-const sampleAvatar = site.avatar;
+const sampleAvatar = avatarImage;
 const sampleCover =
   'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=600&fit=crop&q=80';
 
@@ -29,19 +29,26 @@ const sections = [
   { id: 'iconbuttonprimary', label: 'IconButtonPrimary' },
   { id: 'breadcrumb', label: 'Breadcrumb' },
   { id: 'categorytabs', label: 'CategoryTabs' },
+  { id: 'codeblock', label: 'CodeBlock' },
   { id: 'contentheader', label: 'ContentHeader' },
   { id: 'projectcard', label: 'ProjectCard' },
   { id: 'prosecontent', label: 'ProseContent' },
   { id: 'themetoggle', label: 'ThemeToggle' },
   { id: 'sociallinks', label: 'SocialLinks' },
+  { id: 'enlaces', label: 'Enlaces de navegación' },
   { id: 'structural', label: 'Estructurales' },
 ];
+
+// El número visible de cada panel se deriva del índice: así no se desincroniza
+// al añadir o quitar secciones.
+const num = (id: string) => String(sections.findIndex((s) => s.id === id) + 1).padStart(2, '0');
 ---
 
 <BaseLayout
   title="Galería de componentes"
   description="Catálogo de todos los componentes reutilizables del proyecto con sus variantes, props y ejemplos de uso."
   sitemap={false}
+  variant="guia"
 >
   <article class="container section gallery">
     <header class="gallery__intro">
@@ -49,7 +56,8 @@ const sections = [
       <h1 class="text-page-title">Galería de componentes</h1>
       <p class="text-body gallery__lede">
         Catálogo de los componentes reutilizables del proyecto. Cada sección incluye la interfaz de
-        Props, un ejemplo de uso y una previsualización en vivo. Página interna, no indexada.
+        Props, un ejemplo de uso y una previsualización en vivo. No se publica: al compilar se
+        empaqueta en <code>guia-componentes.html</code>, un archivo suelto que se abre sin servidor.
       </p>
     </header>
 
@@ -73,7 +81,7 @@ const sections = [
       {/* ──────────────────────────────── Avatar ──────────────────────────────── */}
       <section class="gallery__panel" id="avatar" aria-labelledby="h-avatar">
         <header class="gallery__panel-head">
-          <span class="gallery__index">01</span>
+          <span class="gallery__index">{num('avatar')}</span>
           <h2 id="h-avatar" class="text-h2">Avatar</h2>
           <a class="gallery__anchor" href="#avatar" aria-label="Enlace a Avatar">#</a>
         </header>
@@ -84,14 +92,16 @@ const sections = [
           </p>
 
           <div class="gallery__note">
-            <strong>Nota:</strong> El avatar del <code>Header</code> usa <code>loading="lazy"</code>; el del <code>Hero</code> usa
-            <code>loading="eager"</code> por ser contenido above-the-fold.
+            <strong>Nota:</strong> el <code>Header</code> y el <code>Hero</code> pasan{' '}
+            <code>loading="eager"</code> por estar sobre el pliegue; el <code>Footer</code> se queda
+            con el valor por defecto, <code>lazy</code>.
           </div>
 
           <CodeBlock filename="src/components/Avatar.astro" code={`interface Props {
   size: 48 | 80;
   src: string;
   alt: string;
+  loading?: 'eager' | 'lazy';  // por defecto 'lazy'
 }`} />
 
           <CodeBlock filename="ejemplo de uso" code={`import Avatar from './components/Avatar.astro';
@@ -116,14 +126,14 @@ const sections = [
       {/* ──────────────────────────────── Badge ──────────────────────────────── */}
       <section class="gallery__panel" id="badge" aria-labelledby="h-badge">
         <header class="gallery__panel-head">
-          <span class="gallery__index">02</span>
+          <span class="gallery__index">{num('badge')}</span>
           <h2 id="h-badge" class="text-h2">Badge</h2>
           <a class="gallery__anchor" href="#badge" aria-label="Enlace a Badge">#</a>
         </header>
         <div class="gallery__panel-body">
           <p class="text-body">
             Etiqueta inline con variantes visuales. El texto se muestra tal cual se pasa, así que
-            escríbelo ya capitalizado. Con <code>href</code> se renderiza como enlace en lugar de
+            escríbelo ya capitalizado. Con <code>href</code> se renderiza como enlace en lugar de{' '}
             <code>span</code>.
           </p>
 
@@ -166,7 +176,7 @@ const sections = [
       {/* ──────────────────────────── ButtonPrimary ──────────────────────────── */}
       <section class="gallery__panel" id="buttonprimary" aria-labelledby="h-buttonprimary">
         <header class="gallery__panel-head">
-          <span class="gallery__index">03</span>
+          <span class="gallery__index">{num('buttonprimary')}</span>
           <h2 id="h-buttonprimary" class="text-h2">ButtonPrimary</h2>
           <a class="gallery__anchor" href="#buttonprimary" aria-label="Enlace a ButtonPrimary">#</a>
         </header>
@@ -183,13 +193,13 @@ const sections = [
 
           <CodeBlock filename="ejemplo de uso" code={`import ButtonPrimary from './components/ButtonPrimary.astro';
 
-<ButtonPrimary href="/acerca-de" label="Acerca de" icon="ph:user" />`} />
+<ButtonPrimary href="/proyectos/redisenio-app-banca" label="Ver caso" icon="ph:arrow-right" />`} />
 
           <div class="gallery__preview">
             <div class="gallery__row gallery__row--wrap gallery__row--align-center">
               <div class="gallery__item">
                 <span class="gallery__label">icono user</span>
-                <ButtonPrimary href="/componentes" label="Acerca de" icon="ph:user" />
+                <ButtonPrimary href="/componentes" label="Ver perfil" icon="ph:user" />
               </div>
               <div class="gallery__item">
                 <span class="gallery__label">icono arrow-right</span>
@@ -203,7 +213,7 @@ const sections = [
       {/* ────────────────────────── ButtonSecondary ──────────────────────────── */}
       <section class="gallery__panel" id="buttonsecondary" aria-labelledby="h-buttonsecondary">
         <header class="gallery__panel-head">
-          <span class="gallery__index">04</span>
+          <span class="gallery__index">{num('buttonsecondary')}</span>
           <h2 id="h-buttonsecondary" class="text-h2">ButtonSecondary</h2>
           <a class="gallery__anchor" href="#buttonsecondary" aria-label="Enlace a ButtonSecondary">#</a>
         </header>
@@ -240,14 +250,14 @@ const sections = [
       {/* ────────────────────────────── IconButton ───────────────────────────── */}
       <section class="gallery__panel" id="iconbutton" aria-labelledby="h-iconbutton">
         <header class="gallery__panel-head">
-          <span class="gallery__index">05</span>
+          <span class="gallery__index">{num('iconbutton')}</span>
           <h2 id="h-iconbutton" class="text-h2">IconButton</h2>
           <a class="gallery__anchor" href="#iconbutton" aria-label="Enlace a IconButton">#</a>
         </header>
         <div class="gallery__panel-body">
           <p class="text-body">
             Enlace circular con solo icono, usado en la navegación móvil del <code>Header</code> y
-            en <code>SocialLinks</code>. El prop <code>label</code> se usa como
+            en <code>SocialLinks</code>. El prop <code>label</code> se usa como{' '}
             <code>aria-label</code>. Con <code>external</code> el enlace se abre en una pestaña
             nueva con <code>rel="me noopener noreferrer"</code>.
           </p>
@@ -286,14 +296,15 @@ const sections = [
       {/* ──────────────────────────── IconButtonPrimary ──────────────────────── */}
       <section class="gallery__panel" id="iconbuttonprimary" aria-labelledby="h-iconbuttonprimary">
         <header class="gallery__panel-head">
-          <span class="gallery__index">07</span>
+          <span class="gallery__index">{num('iconbuttonprimary')}</span>
           <h2 id="h-iconbuttonprimary" class="text-h2">IconButtonPrimary</h2>
           <a class="gallery__anchor" href="#iconbuttonprimary" aria-label="Enlace a IconButtonPrimary">#</a>
         </header>
         <div class="gallery__panel-body">
           <p class="text-body">
-            Variante primary del <code>IconButton</code>, con fondo claro y texto oscuro. Usado en la
-            navegación móvil del <code>Header</code> para la acción principal ("Acerca de").
+            Variante primary del <code>IconButton</code>, con fondo claro y texto oscuro. Es la que
+            renderiza la navegación móvil del <code>Header</code> para los elementos de{' '}
+            <code>site.config.ts</code> marcados con <code>variant: 'primary'</code>.
           </p>
 
           <CodeBlock filename="src/components/IconButtonPrimary.astro" code={`interface Props {
@@ -304,13 +315,13 @@ const sections = [
 
           <CodeBlock filename="ejemplo de uso" code={`import IconButtonPrimary from './components/IconButtonPrimary.astro';
 
-<IconButtonPrimary href="/acerca-de" icon="ph:user" label="Acerca de" />`} />
+<IconButtonPrimary href="/servicios" icon="ph:briefcase" label="Servicios" />`} />
 
           <div class="gallery__preview">
             <div class="gallery__row gallery__row--align-center">
               <div class="gallery__item">
                 <span class="gallery__label">user</span>
-                <IconButtonPrimary href="/componentes" icon="ph:user" label="Acerca de" />
+                <IconButtonPrimary href="/componentes" icon="ph:user" label="Ver perfil" />
               </div>
               <div class="gallery__item">
                 <span class="gallery__label">briefcase</span>
@@ -328,7 +339,7 @@ const sections = [
       {/* ────────────────────────────── Breadcrumb ───────────────────────────── */}
       <section class="gallery__panel" id="breadcrumb" aria-labelledby="h-breadcrumb">
         <header class="gallery__panel-head">
-          <span class="gallery__index">08</span>
+          <span class="gallery__index">{num('breadcrumb')}</span>
           <h2 id="h-breadcrumb" class="text-h2">Breadcrumb</h2>
           <a class="gallery__anchor" href="#breadcrumb" aria-label="Enlace a Breadcrumb">#</a>
         </header>
@@ -336,6 +347,7 @@ const sections = [
           <p class="text-body">
             Migas de pan para el detalle de proyecto. Genera la ruta Inicio &gt; Proyecto,
             con la home enlazada y la página actual marcada con <code>aria-current</code>.
+            El enlace sigue los <a class="gallery__ref" href="#enlaces">estados de navegación</a>.
           </p>
 
           <CodeBlock filename="src/components/Breadcrumb.astro" code={`interface Props {
@@ -355,13 +367,13 @@ const sections = [
       {/* ──────────────────────────── CategoryTabs ────────────────────────────── */}
       <section class="gallery__panel" id="categorytabs" aria-labelledby="h-categorytabs">
         <header class="gallery__panel-head">
-          <span class="gallery__index">09</span>
+          <span class="gallery__index">{num('categorytabs')}</span>
           <h2 id="h-categorytabs" class="text-h2">CategoryTabs</h2>
           <a class="gallery__anchor" href="#categorytabs" aria-label="Enlace a CategoryTabs">#</a>
         </header>
         <div class="gallery__panel-body">
           <p class="text-body">
-            Pestañas para filtrar proyectos por categoría. Sin props. Filtra los elementos
+            Pestañas para filtrar proyectos por categoría. Sin props. Filtra los elementos{' '}
             <code>.project-card</code> por <code>data-category</code> mediante JavaScript client-side.
           </p>
 
@@ -381,10 +393,51 @@ const sections = [
         </div>
       </section>
 
+      {/* ───────────────────────────── CodeBlock ─────────────────────────────── */}
+      <section class="gallery__panel" id="codeblock" aria-labelledby="h-codeblock">
+        <header class="gallery__panel-head">
+          <span class="gallery__index">{num('codeblock')}</span>
+          <h2 id="h-codeblock" class="text-h2">CodeBlock</h2>
+          <a class="gallery__anchor" href="#codeblock" aria-label="Enlace a CodeBlock">#</a>
+        </header>
+        <div class="gallery__panel-body">
+          <p class="text-body">
+            Bloque de código con cabecera opcional de nombre de archivo. Es el componente con el que
+            esta misma galería muestra cada interfaz de Props y cada ejemplo de uso.
+          </p>
+
+          <div class="gallery__note">
+            <strong>Nota:</strong> no aplica resaltado de sintaxis. <code>lang</code> solo escribe un
+            atributo <code>data-lang</code> en el <code>&lt;pre&gt;</code>, por si más adelante se le
+            engancha un resaltador. Sin <code>filename</code> se omite la barra de título.
+          </div>
+
+          <CodeBlock filename="src/components/CodeBlock.astro" code={`interface Props {
+  code: string;
+  filename?: string;
+  lang?: string;  // por defecto 'astro'
+}`} />
+
+          <CodeBlock filename="ejemplo de uso" code={`import CodeBlock from './components/CodeBlock.astro';
+
+<CodeBlock filename="src/lib/slug.ts" code={source} lang="ts" />`} />
+
+          <div class="gallery__preview">
+            <h3 class="text-h3 gallery__sub">Con nombre de archivo</h3>
+            <CodeBlock filename="src/lib/slug.ts" lang="ts" code={`export function slugify(value: string): string {
+  return value.trim().toLowerCase();
+}`} />
+
+            <h3 class="text-h3 gallery__sub">Sin nombre de archivo</h3>
+            <CodeBlock lang="bash" code={`npm run build`} />
+          </div>
+        </div>
+      </section>
+
       {/* ──────────────────────────── ContentHeader ──────────────────────────── */}
       <section class="gallery__panel" id="contentheader" aria-labelledby="h-contentheader">
         <header class="gallery__panel-head">
-          <span class="gallery__index">10</span>
+          <span class="gallery__index">{num('contentheader')}</span>
           <h2 id="h-contentheader" class="text-h2">ContentHeader</h2>
           <a class="gallery__anchor" href="#contentheader" aria-label="Enlace a ContentHeader">#</a>
         </header>
@@ -426,7 +479,7 @@ import Breadcrumb from './components/Breadcrumb.astro';
       {/* ──────────────────────────── ProjectCard ────────────────────────────── */}
       <section class="gallery__panel" id="projectcard" aria-labelledby="h-projectcard">
         <header class="gallery__panel-head">
-          <span class="gallery__index">11</span>
+          <span class="gallery__index">{num('projectcard')}</span>
           <h2 id="h-projectcard" class="text-h2">ProjectCard</h2>
           <a class="gallery__anchor" href="#projectcard" aria-label="Enlace a ProjectCard">#</a>
         </header>
@@ -439,8 +492,9 @@ import Breadcrumb from './components/Breadcrumb.astro';
           <CodeBlock filename="src/components/ProjectCard.astro" code={`interface Props {
   title: string;
   description: string;
-  category: string;
+  category: string;   // id: 'producto' | 'investigacion' | 'sistemas'
   cover: string;
+  coverAlt?: string;  // si falta, se describe por el título
   href: string;
 }`} />
 
@@ -485,13 +539,13 @@ import Breadcrumb from './components/Breadcrumb.astro';
       {/* ──────────────────────────── ProseContent ───────────────────────────── */}
       <section class="gallery__panel" id="prosecontent" aria-labelledby="h-prosecontent">
         <header class="gallery__panel-head">
-          <span class="gallery__index">12</span>
+          <span class="gallery__index">{num('prosecontent')}</span>
           <h2 id="h-prosecontent" class="text-h2">ProseContent</h2>
           <a class="gallery__anchor" href="#prosecontent" aria-label="Enlace a ProseContent">#</a>
         </header>
         <div class="gallery__panel-body">
           <p class="text-body">
-            Wrapper con clase <code>.prose</code> que aplica los estilos tipográficos definidos en
+            Wrapper con clase <code>.prose</code> que aplica los estilos tipográficos definidos en{' '}
             <code>src/styles/prose.css</code>. Sin props; usa un slot para recibir contenido Markdown renderizado.
           </p>
 
@@ -505,7 +559,7 @@ import Breadcrumb from './components/Breadcrumb.astro';
             <ProseContent>
               <h2>Encabezado de ejemplo</h2>
               <p>
-                Párrafo con <strong>negrita</strong>, <em>cursiva</em> y un
+                Párrafo con <strong>negrita</strong>, <em>cursiva</em> y un{' '}
                 <a href="/componentes">enlace</a>.
               </p>
               <ul>
@@ -528,19 +582,19 @@ import Breadcrumb from './components/Breadcrumb.astro';
       {/* ──────────────────────────── ThemeToggle ────────────────────────────── */}
       <section class="gallery__panel" id="themetoggle" aria-labelledby="h-themetoggle">
         <header class="gallery__panel-head">
-          <span class="gallery__index">13</span>
+          <span class="gallery__index">{num('themetoggle')}</span>
           <h2 id="h-themetoggle" class="text-h2">ThemeToggle</h2>
           <a class="gallery__anchor" href="#themetoggle" aria-label="Enlace a ThemeToggle">#</a>
         </header>
         <div class="gallery__panel-body">
           <p class="text-body">
-            Botón para alternar entre tema claro y oscuro. Persiste la preferencia en
+            Botón para alternar entre tema claro y oscuro. Persiste la preferencia en{' '}
             <code>localStorage</code> y evita el flash de tema incorrecto (FOUC) mediante un script
             inline en <code>BaseLayout.astro</code>.
           </p>
 
           <div class="gallery__note">
-            <strong>Nota:</strong> Sin props. El estado inicial se lee de <code>localStorage</code> o de
+            <strong>Nota:</strong> Sin props. El estado inicial se lee de <code>localStorage</code> o de{' '}
             <code>prefers-color-scheme</code>.
           </div>
 
@@ -562,7 +616,7 @@ import Breadcrumb from './components/Breadcrumb.astro';
       {/* ──────────────────────────── SocialLinks ────────────────────────────── */}
       <section class="gallery__panel" id="sociallinks" aria-labelledby="h-sociallinks">
         <header class="gallery__panel-head">
-          <span class="gallery__index">14</span>
+          <span class="gallery__index">{num('sociallinks')}</span>
           <h2 id="h-sociallinks" class="text-h2">SocialLinks</h2>
           <a class="gallery__anchor" href="#sociallinks" aria-label="Enlace a SocialLinks">#</a>
         </header>
@@ -575,7 +629,9 @@ import Breadcrumb from './components/Breadcrumb.astro';
 
           <div class="gallery__note">
             <strong>Nota:</strong> si no hay ningún enlace que mostrar, el componente no renderiza
-            nada — ni el contenedor. Así un clon sin redes configuradas no deja un hueco vacío.
+            nada — ni el contenedor. Así un clon sin redes configuradas no deja un hueco vacío. El{' '}
+            <code>Footer</code> lo usa con <code>includeEmail=&#123;false&#125;</code>: el correo se ofrece
+            desde las páginas de contacto, no desde el pie.
           </div>
 
           <CodeBlock filename="src/components/SocialLinks.astro" code={`interface Props {
@@ -601,16 +657,70 @@ import Breadcrumb from './components/Breadcrumb.astro';
       </section>
 
       {/* ──────────────────────────── Estructurales ──────────────────────────── */}
+      {/* ─────────────────────────── Enlaces de navegación ────────────────────────── */}
+      <section class="gallery__panel" id="enlaces" aria-labelledby="h-enlaces">
+        <header class="gallery__panel-head">
+          <span class="gallery__index">{num('enlaces')}</span>
+          <h2 id="h-enlaces" class="text-h2">Enlaces de navegación</h2>
+          <a class="gallery__anchor" href="#enlaces" aria-label="Enlace a Enlaces de navegación">#</a>
+        </header>
+        <div class="gallery__panel-body">
+          <p class="text-body">
+            Patrón compartido por los enlaces legales del <code>Footer</code> y por el
+            <code>Breadcrumb</code>. Sin subrayado en ningún estado: son filas de enlaces dentro de
+            un <code>&lt;nav&gt;</code>, no texto corrido, así que la posición ya dice que son
+            enlaces y la señal la lleva el color.
+          </p>
+
+          <div class="gallery__note">
+            <strong>Nota:</strong> el subrayado sí se mantiene en los enlaces dentro de texto corrido
+            (<code>src/styles/prose.css</code>), donde nada más los distingue del párrafo que los rodea.
+            El foco lo marca el <code>outline</code> global de <code>:focus-visible</code>, que no
+            depende del subrayado.
+          </div>
+
+          <div class="gallery__preview">
+            <div class="gallery__row gallery__row--wrap">
+              <div class="gallery__item">
+                <a class="link-nav" href="#enlaces">Aviso legal</a>
+                <span class="gallery__label">default — fg-2 (pasa el ratón)</span>
+              </div>
+              <div class="gallery__item">
+                <span class="link-nav link-nav--hover">Aviso legal</span>
+                <span class="gallery__label">hover y focus — fg-0</span>
+              </div>
+              <div class="gallery__item">
+                <span class="link-nav link-nav--current">Aviso legal</span>
+                <span class="gallery__label">página actual — fg-0, peso 500</span>
+              </div>
+            </div>
+          </div>
+
+          <CodeBlock filename="estados" code={`/* Footer: .site-footer__legal a — Breadcrumb: .breadcrumb__link */
+color: var(--fg-2);
+text-decoration: none;
+transition: color 0.2s ease;
+
+/* :hover y :focus-visible */
+color: var(--fg-0);
+
+/* Página actual: no es un enlace, se marca con peso y contraste */
+color: var(--fg-0);
+font-weight: 500;`} />
+        </div>
+      </section>
+
       <section class="gallery__panel" id="structural" aria-labelledby="h-structural">
         <header class="gallery__panel-head">
-          <span class="gallery__index">14</span>
+          <span class="gallery__index">{num('structural')}</span>
           <h2 id="h-structural" class="text-h2">Componentes estructurales</h2>
           <a class="gallery__anchor" href="#structural" aria-label="Enlace a Estructurales">#</a>
         </header>
         <div class="gallery__panel-body">
           <p class="text-body">
-            Componentes de layout que estructuran cada página. No se replican aquí para no duplicar
-            la cabecera y el pie. Se muestran en contexto en el resto del sitio.
+            Componentes de layout que estructuran cada página. Esta guía no los monta: usa la
+            variante <code>guia</code> del layout, que reduce la cabecera al cambio de tema y quita
+            el pie para no competir con el catálogo. Se ven en contexto en el sitio.
           </p>
 
           <div class="gallery__note">
@@ -619,16 +729,28 @@ import Breadcrumb from './components/Breadcrumb.astro';
           </div>
 
           <h3 class="text-h3 gallery__sub">Header</h3>
-          <p class="text-body">Cabecera sticky de páginas interiores con avatar, nombre y navegación.</p>
+          <p class="text-body">
+            Cabecera sticky de páginas interiores con avatar, nombre y navegación. Con
+            <code>nav={false}</code> se queda solo con el cambio de tema, que es como aparece
+            arriba en esta guía.
+          </p>
           <CodeBlock filename="src/components/Header.astro" code={`interface Props {
   homeLink?: boolean;
+  nav?: boolean;      // por defecto true
 }`} />
 
           <h3 class="text-h3 gallery__sub">Footer</h3>
-          <p class="text-body">Pie con marca, descripción y enlaces legales. Resalta el enlace activo.</p>
+          <p class="text-body">
+            Pie con marca, descripción, <code>SocialLinks</code> (sin correo) y enlaces legales.
+            Resalta el enlace activo.
+          </p>
           <CodeBlock filename="src/components/Footer.astro" code={`interface Props {
   currentPath?: string;
 }`} />
+
+          <p class="text-body">
+            Sus enlaces siguen los <a class="gallery__ref" href="#enlaces">estados de navegación</a>.
+          </p>
 
           <h3 class="text-h3 gallery__sub">Hero</h3>
           <p class="text-body">
@@ -646,7 +768,7 @@ import Breadcrumb from './components/Breadcrumb.astro';
   ogImage?: string;
   sitemap?: boolean;
   currentPath?: string;
-  variant?: 'home' | 'internal';
+  variant?: 'home' | 'internal' | 'guia';
 }`} />
 
           <h3 class="text-h3 gallery__sub">Seo</h3>
@@ -666,6 +788,13 @@ import Breadcrumb from './components/Breadcrumb.astro';
       </section>
     </div>
   </article>
+
+  <footer class="gallery-footer">
+    <p class="gallery-footer__credit">
+      Creado por <a href="https://www.juanpol.dev" target="_blank" rel="noopener noreferrer">Juanpol</a> y la{' '}
+      <a href="https://www.uxfomo.com" target="_blank" rel="noopener noreferrer">Comunidad UX Fomo</a>.
+    </p>
+  </footer>
 </BaseLayout>
 
 <script>
@@ -936,6 +1065,36 @@ import Breadcrumb from './components/Breadcrumb.astro';
     gap: var(--space-2);
   }
 
+  /*
+   * Copia de los estados de .site-footer__legal y .breadcrumb__link para poder
+   * mostrarlos congelados. Si allí cambian los tokens, cámbialos también aquí.
+   */
+  .link-nav {
+    font-size: 0.875rem;
+    line-height: 1.57;
+    color: var(--fg-2);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .link-nav:hover,
+  .link-nav:focus-visible,
+  .link-nav--hover {
+    color: var(--fg-0);
+  }
+
+  .link-nav--current {
+    color: var(--fg-0);
+    font-weight: 500;
+  }
+
+  /* Referencia cruzada a otra sección de la galería. */
+  .gallery__ref {
+    color: var(--fg-0);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+
   .gallery__label {
     font-size: 0.75rem;
     line-height: 1.66;
@@ -968,6 +1127,30 @@ import Breadcrumb from './components/Breadcrumb.astro';
     border-radius: var(--radius-sm);
     background-color: var(--surface);
     border: 1px solid var(--border);
+  }
+
+  .gallery-footer {
+    padding-block: var(--space-8) var(--space-10);
+    text-align: center;
+  }
+
+  .gallery-footer__credit {
+    margin: 0;
+    font-size: 0.75rem;
+    line-height: 1.66;
+    color: var(--fg-1);
+    opacity: 0.7;
+  }
+
+  .gallery-footer__credit a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .gallery-footer__credit a:hover,
+  .gallery-footer__credit a:focus-visible {
+    color: var(--fg-0);
   }
 
   /* Desktop: TOC lateral sticky */

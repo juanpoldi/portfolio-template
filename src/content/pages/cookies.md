@@ -1,6 +1,6 @@
 ---
 title: Política de Cookies
-description: Política de cookies del portfolio de María López.
+description: Política de cookies del portfolio de Elena Fomo.
 updated: 2024-12-01
 ---
 

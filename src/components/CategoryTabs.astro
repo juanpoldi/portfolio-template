@@ -7,17 +7,27 @@ const categories = [
 ];
 ---
 
-<div class="category-tabs" role="tablist" aria-label="Filtrar proyectos por categoría">
+<!--
+  Botones de alternar dentro de un grupo, no pestañas.
+
+  Antes esto declaraba `role="tablist"` y `role="tab"`, pero el patrón de
+  pestañas exige un `role="tabpanel"` asociado con `aria-controls`, y aquí no
+  hay paneles que intercambiar: se filtra una única rejilla que no se mueve.
+  Un lector de pantalla anunciaba «pestaña» y buscaba un panel inexistente.
+
+  Como filtros que se activan y desactivan, lo que corresponde es
+  `aria-pressed`. Y al no ser pestañas, cada botón entra en el orden de
+  tabulación en lugar de compartir un `tabindex` móvil: con cuatro filtros se
+  llega antes tabulando directamente al que interesa.
+-->
+<div class="category-tabs" role="group" aria-label="Filtrar proyectos por categoría">
   {
     categories.map((cat, index) => (
       <button
         class="category-tabs__button"
         type="button"
-        role="tab"
         data-category={cat.id}
-        aria-selected={index === 0 ? 'true' : 'false'}
         aria-pressed={index === 0 ? 'true' : 'false'}
-        tabindex={index === 0 ? 0 : -1}
       >
         {cat.label}
       </button>
@@ -25,36 +35,53 @@ const categories = [
   }
 </div>
 
+<!--
+  El filtro solo se percibía viendo desaparecer tarjetas. Esta región anuncia
+  el resultado para quien no lo ve.
+-->
+<p class="category-tabs__status" role="status" aria-live="polite"></p>
+
 <script>
   (function () {
     const tabs = document.querySelectorAll<HTMLButtonElement>('.category-tabs__button');
     const cards = document.querySelectorAll<HTMLElement>('.project-card');
+    const status = document.querySelector<HTMLElement>('.category-tabs__status');
 
-    /** Devuelve el tab de una categoría, o null si el identificador no existe. */
-    function tabFor(category: string | null | undefined) {
+    /** Devuelve el botón de una categoría, o null si el identificador no existe. */
+    function buttonFor(category: string | null | undefined) {
       if (!category) return null;
       return document.querySelector<HTMLButtonElement>(
         `.category-tabs__button[data-category="${CSS.escape(category)}"]`
       );
     }
 
-    function updateSelection(selected: HTMLButtonElement) {
+    function updateSelection(selected: HTMLButtonElement, announce: boolean) {
       tabs.forEach((tab) => {
         const isSelected = tab === selected;
-        tab.setAttribute('aria-selected', String(isSelected));
         tab.setAttribute('aria-pressed', String(isSelected));
-        tab.tabIndex = isSelected ? 0 : -1;
         tab.classList.toggle('is-selected', isSelected);
       });
 
       const category = selected.dataset.category;
+      let visible = 0;
       cards.forEach((card) => {
         const cardCategory = card.dataset.category;
         if (!cardCategory) return;
-        const visible = category === 'all' || cardCategory === category;
-        card.style.display = visible ? '' : 'none';
-        card.hidden = !visible;
+        const show = category === 'all' || cardCategory === category;
+        card.style.display = show ? '' : 'none';
+        card.hidden = !show;
+        if (show) visible++;
       });
+
+      // Al cargar la página no se anuncia nada: la región solo debe hablar
+      // cuando el filtro cambia por una acción de la persona.
+      if (announce && status) {
+        const label = selected.textContent?.trim();
+        status.textContent =
+          visible === 1
+            ? `1 proyecto en ${label}.`
+            : `${visible} proyectos en ${label}.`;
+      }
     }
 
     /**
@@ -66,7 +93,8 @@ const categories = [
      */
     function syncHash(category: string | undefined) {
       const { pathname, search } = window.location;
-      const url = category && category !== 'all' ? `${pathname}${search}#${category}` : `${pathname}${search}`;
+      const url =
+        category && category !== 'all' ? `${pathname}${search}#${category}` : `${pathname}${search}`;
       history.replaceState(null, '', url);
     }
 
@@ -75,50 +103,26 @@ const categories = [
      * categoría —`#contenido`, el destino del enlace de salto— se ignora, y el
      * navegador conserva su comportamiento nativo de anclaje.
      */
-    function applyHash(scroll: boolean) {
-      const target = tabFor(window.location.hash.replace(/^#/, ''));
+    function applyHash(announce: boolean) {
+      const target = buttonFor(window.location.hash.replace(/^#/, ''));
       if (!target) return;
-      updateSelection(target);
-      if (scroll) target.scrollIntoView({ inline: 'center', behavior: 'smooth' });
+      updateSelection(target, announce);
     }
 
     tabs.forEach((tab) => {
       tab.addEventListener('click', () => {
-        updateSelection(tab);
+        updateSelection(tab, true);
         syncHash(tab.dataset.category);
-      });
-
-      tab.addEventListener('keydown', (event) => {
-        const items = Array.from(tabs);
-        const index = items.indexOf(tab);
-        let nextIndex = index;
-
-        if (event.key === 'ArrowRight') {
-          nextIndex = (index + 1) % items.length;
-        } else if (event.key === 'ArrowLeft') {
-          nextIndex = (index - 1 + items.length) % items.length;
-        } else if (event.key === 'Home') {
-          nextIndex = 0;
-        } else if (event.key === 'End') {
-          nextIndex = items.length - 1;
-        } else {
-          return;
-        }
-
-        event.preventDefault();
-        items[nextIndex].focus();
-        updateSelection(items[nextIndex]);
-        syncHash(items[nextIndex].dataset.category);
       });
     });
 
-    const initial = tabFor('all');
-    if (initial) updateSelection(initial);
+    const initial = buttonFor('all');
+    if (initial) updateSelection(initial, false);
 
-    applyHash(true);
+    applyHash(false);
     // Al volver a la home desde la etiqueta de un proyecto el documento ya está
     // cargado y solo cambia el hash, así que hace falta escuchar el evento.
-    window.addEventListener('hashchange', () => applyHash(false));
+    window.addEventListener('hashchange', () => applyHash(true));
   })();
 </script>
 
@@ -160,8 +164,21 @@ const categories = [
     border-color: var(--fg-2);
   }
 
-  .category-tabs__button[aria-selected='true'],
+  .category-tabs__button[aria-pressed='true'],
   .category-tabs__button.is-selected {
     background-color: var(--tab-selected-surface);
+  }
+
+  /* Región de anuncios: perceptible por lector de pantalla, invisible en pantalla. */
+  .category-tabs__status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
   }
 </style>

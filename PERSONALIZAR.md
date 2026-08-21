@@ -9,15 +9,39 @@ Este portfolio viene con los datos de una diseñadora ficticia. Para hacerlo tuy
 
 ---
 
+## Tu dominio
+
+El proyecto no está atado a ningún dominio: funciona en el que sea. Lo declaras **en un solo sitio**, el campo `url` de `site.config.ts`, y de ahí salen solos el canonical de cada página, las etiquetas Open Graph, el `sitemap.xml`, el feed RSS y el `robots.txt`. No hay ninguna URL escrita a mano en el código.
+
+```ts
+// site.config.ts
+url: 'https://midominio.com',   // el tuyo, sin barra final
+```
+
+**Tiene que ser un origen, no una subcarpeta.** Sirven `https://midominio.com`, `https://www.midominio.com` y `https://portfolio.midominio.com`. No sirve `https://midominio.com/portfolio`: las rutas se construyen desde la raíz (`/proyectos/…`, `/legal/…`) y la subcarpeta se perdería por el camino. Si publicas en GitHub Pages, eso significa un repositorio `tuusuario.github.io`, no un proyecto servido bajo `/nombre-del-repo`.
+
+**Si todavía no sabes cuál será.** Deja el valor de ejemplo y sigue trabajando: el sitio compila y se ve igual en `npm run dev`. Lo único que queda mal hasta que lo pongas son las URLs absolutas —canonical, imágenes al compartir, sitemap—, así que basta con cambiarlo antes de publicar de verdad.
+
+**Si lo cambias más adelante**, es un único valor: edítalo y vuelve a compilar. Nada más hay que tocar.
+
+**En despliegues de previsualización** (Netlify, Vercel, ramas de prueba), define la variable de entorno `PUBLIC_SITE_URL` con la URL temporal: tiene prioridad sobre `site.config.ts`, así que las previews no ensucian el canonical del sitio real.
+
+> Después de cambiar el dominio, **reinicia `npm run dev`**: ese valor se lee al arrancar y no se recarga en caliente.
+
+---
+
 ## Formulario
 
 Copia este bloque, rellénalo y pásaselo al agente (o tenlo al lado mientras editas).
 
 ```yaml
 # ─── Obligatorio ────────────────────────────────────────────────
-dominio: https://tudominio.com    # sin barra final, sin subcarpeta
+dominio: https://tudominio.com    # dónde vas a publicarlo; sin barra final ni subcarpeta (ver «Tu dominio»)
 nombre: Tu Nombre
 email: hola@tudominio.com
+
+# ─── Opcional ───────────────────────────────────────────────────
+nombre_corto:                     # para el acceso directo del móvil; Android corta sobre los 12 caracteres
 
 # ─── Identidad ──────────────────────────────────────────────────
 rol: Diseñador UX                 # tu profesión; aparece en los datos estructurados
@@ -53,7 +77,10 @@ hero_cta_1: Acerca de | /acerca-de | ph:arrow-right | primary
 hero_cta_2: Servicios | /servicios | ph:briefcase   | secondary
 
 # ─── Imágenes ───────────────────────────────────────────────────
-avatar: https://…                 # tu foto, cuadrada
+avatar: src/assets/avatar.jpg     # tu foto: cuadrada y de 512 px o más.
+                                  # Un archivo en src/assets/ o una URL (https://…).
+                                  # De aquí sale también el favicon y los iconos de móvil.
+icono:                            # opcional: otra imagen para el favicon, si no quieres tu foto
 og_image: /og/default.png         # imagen al compartir, 1200×630
 color_claro: '#fafafa'            # color de la barra del navegador
 color_oscuro: '#0a0a0a'
@@ -84,7 +111,6 @@ analytics_dominio:
 
 # ─── Contenido de ejemplo ───────────────────────────────────────
 borrar_proyectos_ejemplo: no      # si | no — hay 13 casos ficticios
-mostrar_galeria_componentes: si   # si | no — el enlace a /componentes del pie
 ```
 
 ### Iconos disponibles para las redes
@@ -116,10 +142,8 @@ El correo y el teléfono se añaden solos desde `email` y `telefono`: no hace fa
 
 ## Después de personalizar
 
-1. **Sustituye las imágenes** de `public/`:
-   - `og/default.png` — 1200×630, la que se ve al compartir el sitio.
-   - `favicon.svg` y `favicon.ico`.
-2. **Cambia el avatar y la imagen del hero** por las tuyas. Si son de otro dominio, añádelo a `remoteImageHosts` o **el build fallará**.
+1. **Pon tu avatar.** Copia tu foto en `src/assets/` (cuadrada, 512 px o más) y apunta `avatar` a ella. De esa imagen salen también el favicon del navegador y los iconos de iOS y Android: no hay que preparar ningún tamaño a mano.
+2. **Sustituye `public/og/default.png`** (1200×630), que es lo que se ve al compartir el sitio, y **cambia la imagen del hero**. Si alguna imagen es una URL, añade su dominio a `remoteImageHosts` o **el build fallará**.
 3. **Revisa los proyectos de ejemplo**: son ficticios. Bórralos o sustitúyelos siguiendo [docs/proyectos.md](docs/proyectos.md).
 4. **Comprueba que todo va bien:**
 
@@ -127,16 +151,14 @@ El correo y el teléfono se añaden solos desde `email` y `telefono`: no hace fa
    npm run build
    ```
 
-5. **Publica** y apunta tu dominio al hosting.
+5. **Publica**: sube el contenido de `dist/` a tu hosting y apunta ahí el dominio que pusiste en `url`. Si acabas publicando en otro, cambia ese valor y vuelve a compilar.
 
 ---
 
 ## Cosas que conviene saber
 
-**El dominio debe ser un origen, sin subcarpeta.** `https://midominio.com` sirve; `https://midominio.com/portfolio` no, porque las URLs se construyen desde la raíz y la subcarpeta se perdería.
-
 **Tras cambiar `site.config.ts`, reinicia `npm run dev`** si has tocado el dominio, `remoteImageHosts` o las exclusiones del sitemap: esos valores se leen al arrancar y no se recargan en caliente.
 
-**Las imágenes remotas necesitan permiso.** Cualquier dominio del que cargues imágenes debe estar en `remoteImageHosts`, o el build falla. Las imágenes locales en `public/` funcionan siempre, pero no se optimizan.
+**Dónde va cada imagen.** Las tuyas, en `src/assets/`: Astro las optimiza y de ahí puede generar los iconos. Las de `public/` se sirven tal cual, sin optimizar, y no valen como avatar. Y cualquier dominio del que cargues imágenes por URL debe estar en `remoteImageHosts`, o el build falla.
 
-**Para publicar en un dominio de previsualización** (Netlify, Vercel), define la variable de entorno `PUBLIC_SITE_URL`: tiene prioridad sobre `site.config.ts`.
+**El dominio va todo en la sección [«Tu dominio»](#tu-dominio)**: qué formatos valen, qué hacer si aún no lo tienes y cómo usar `PUBLIC_SITE_URL` en las previsualizaciones.

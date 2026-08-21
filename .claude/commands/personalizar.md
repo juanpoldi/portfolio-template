@@ -25,7 +25,9 @@ Si faltan datos **obligatorios** (`dominio`, `nombre`, `email`), pregúntalos **
 
 Rellena todos los campos con los datos recibidos, respetando la interfaz `SiteConfig` y **conservando los comentarios explicativos** del archivo.
 
-Al poner `avatar`, `hero.image` u `ogImage`: si alguna es una URL remota, extrae su dominio y **añádelo a `remoteImageHosts`** si no está. Olvidarlo rompe el build.
+Al poner `avatar`, `icon`, `hero.image` u `ogImage`: si alguna es una URL remota, extrae su dominio y **añádelo a `remoteImageHosts`** si no está. Olvidarlo rompe el build.
+
+`avatar` e `icon` admiten también un archivo de `src/assets/` (`'src/assets/avatar.jpg'`), que es lo recomendable: de ahí salen el favicon y los iconos de móvil, y una ruta local no depende de un servidor ajeno. Si el formulario da una ruta de `public/`, avisa: el build falla a propósito, porque de `public/` no se pueden generar los tamaños del icono.
 
 Si el formulario no trae redes, deja `socials: []` — el componente no renderiza nada y no queda un hueco vacío.
 
@@ -79,7 +81,7 @@ No debería quedar ninguno. Si alguno persiste, corrígelo y repite.
 Termina con:
 
 - Los archivos que has modificado.
-- Lo que queda **por hacer a mano**: sustituir `public/og/default.png` (1200×630), `favicon.svg` y `favicon.ico`, subir el avatar y la imagen del hero propios, apuntar el dominio en el hosting y validar el JSON-LD en validator.schema.org.
+- Lo que queda **por hacer a mano**: copiar el avatar en `src/assets/` (de él salen el favicon y los iconos de móvil, no hay nada más que preparar), sustituir `public/og/default.png` (1200×630), subir la imagen del hero, apuntar el dominio en el hosting y validar el JSON-LD en validator.schema.org.
 - Si dejaste texto de ejemplo en `acerca-de.md`, dilo claramente.
 
 ## Reglas

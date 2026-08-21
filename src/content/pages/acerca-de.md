@@ -1,13 +1,13 @@
 ---
 title: Acerca de
-description: Conoce a María López, diseñadora UX especializada en productos digitales centradas en las personas.
+description: Conoce a Elena Fomo, diseñadora UX especializada en productos digitales centradas en las personas.
 updated: 2024-12-01
 pageType: ProfilePage
 ---
 
 ## Quién soy
 
-Soy **María López**, diseñadora UX con más de ocho años de experiencia ayudando a equipos a construir productos digitales claros, coherentes y centrados en las personas.
+Soy **Elena Fomo**, diseñadora UX con más de ocho años de experiencia ayudando a equipos a construir productos digitales claros, coherentes y centrados en las personas.
 
 Me especializo en tres áreas:
 

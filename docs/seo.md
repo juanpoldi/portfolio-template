@@ -16,7 +16,7 @@ El sitio es estático y se sirve **sin barra final** (`trailingSlash: 'never'`).
 | Páginas | `/acerca-de`, `/servicios` | `src/content/pages/*.md` + envoltorio |
 | Legales | `/legal/privacidad`, … | `src/content/pages/*.md` + envoltorio |
 | Proyectos | `/proyectos/<slug>` | `src/content/projects/*.md` |
-| Galería | `/componentes` | `src/pages/componentes.astro` (oculta) |
+| Galería | — | `src/pages/componentes.astro`, empaquetada en `guia-componentes.html` y borrada del sitio al terminar el build |
 
 Las categorías **no** tienen URL propia: son un filtro de la home, expresado como fragmento (`/#investigacion`). Los fragmentos no se indexan por separado, así que la señal temática la llevan el `ItemList` de la home y el `about` de cada proyecto (ver §6).
 
@@ -70,6 +70,8 @@ Lo que no depende de la página (nombre, rol, correo, redes, idioma, colores) sa
 | `og:image:alt` | `coverAlt` en proyectos; si no, la descripción. |
 | `og:type` | `article` en proyectos, `website` en el resto. |
 | `theme-color` | `themeColor` de la configuración, sincronizado con el tema activo. |
+| favicon e iconos | Generados en cada compilación a partir de `avatar` (o de `icon`, si lo defines): PNG de 32 px para la pestaña, 180 px para iOS, y 192 y 512 px para el manifiesto. No hay archivos que sustituir en `public/`. |
+| `manifest` | `/site.webmanifest`, generado por `src/pages/site.webmanifest.ts`: nombre, descripción, colores del tema e iconos. Es lo que lee Android al añadir el sitio a la pantalla de inicio. |
 
 **Sobre el recorte.** Los límites viven en `seo.titleMaxLength` y `seo.descriptionMaxLength`. El recorte respeta las palabras: corta en el último espacio y añade `…`. Aun así es **silencioso**, así que no lo uses como red: escribe los textos a medida.
 
@@ -79,7 +81,7 @@ Lo que no depende de la página (nombre, rol, correo, redes, idioma, colores) sa
 
 ## 4. Etiquetas que se generan
 
-**Básicas:** `<title>`, `description`, `author`, `robots`, `theme-color` (claro y oscuro), `canonical`, favicon.
+**Básicas:** `<title>`, `description`, `author`, `robots`, `theme-color` (claro y oscuro), `canonical`, `icon` (32 px), `apple-touch-icon` (180 px) y `manifest`.
 
 **Open Graph:** `og:type`, `og:locale`, `og:site_name`, `og:url`, `og:title`, `og:description`, `og:image`, `og:image:secure_url`, `og:image:alt` y, cuando procede, `og:image:type` y sus dimensiones.
 
@@ -118,14 +120,16 @@ noindex: true
 
 La página se sigue generando y es accesible por su URL, pero lleva `noindex, follow`, pierde el canonical y desaparece del sitemap.
 
-**Si no tiene frontmatter** (`/componentes`, `/404`), añádela a la configuración:
+**Si no tiene frontmatter** (`/404`, `/componentes`), añádela a la configuración:
 
 ```ts
 seo: {
   excludeFromSitemap: ['/404', '/componentes'],
-  robotsDisallow: ['/componentes'],
+  robotsDisallow: [],
 }
 ```
+
+> `/componentes` sigue en la lista aunque la página no llegue a publicarse: se compila para generar `guia-componentes.html` y el sitemap se escribe antes de que el empaquetador la borre. En `robotsDisallow` no hace falta — desaconsejar el rastreo de una URL que no existe es ruido.
 
 > Es una sola regla y hace las dos cosas a la vez. El filtro del sitemap lee los frontmatter al construir, así que marcar `noindex` no puede quedar a medias — antes ocurría justo eso: la etiqueta se ponía, pero la URL seguía apareciendo en el sitemap.
 
@@ -157,6 +161,9 @@ Para que funcione, rellena `socials` en `site.config.ts`: sin `sameAs` no hay na
 | `src/content.config.ts` | Campos SEO admitidos en el frontmatter. |
 | `src/lib/slug.ts` | Resuelve el slug de cada contenido y desambigua colisiones. |
 | `src/lib/projects.ts` | Única fuente de la URL de un proyecto. |
+| `src/lib/brand.ts` | Resuelve el avatar y genera los tamaños del icono. |
+| `src/components/Favicon.astro` | Enlaces al favicon, al icono de iOS y al manifiesto. |
+| `src/pages/site.webmanifest.ts` | Genera el manifiesto. |
 | `astro.config.ts` | Dominio efectivo, `trailingSlash` y filtro del sitemap. |
 | `src/pages/robots.txt.ts` | Genera el `robots.txt`. |
 | `src/pages/rss.xml.js` | Genera el feed. |

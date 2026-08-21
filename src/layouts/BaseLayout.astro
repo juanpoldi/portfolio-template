@@ -29,7 +29,11 @@ interface Props {
   breadcrumbs?: BreadcrumbItem[];
   itemList?: ItemListEntry[];
   currentPath?: string;
-  variant?: 'home' | 'internal';
+  /**
+   * `guia` es la de `componentes.astro`: cabecera reducida al cambio de tema y
+   * sin pie, porque ese HTML se lee como catálogo, no como página del sitio.
+   */
+  variant?: 'home' | 'internal' | 'guia';
 }
 
 const {
@@ -110,17 +114,23 @@ const {
         <link rel="preconnect" href={`https://${host}`} crossorigin />
       ))
     }
-    <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-variable.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/geist-variable.woff2" crossorigin />
 
     <slot name="head" />
   </head>
   <body>
-    {variant === 'home' ? <Hero /> : <Header homeLink={true} />}
+    {
+      variant === 'home' ? (
+        <Hero />
+      ) : (
+        <Header homeLink={variant !== 'guia'} nav={variant !== 'guia'} />
+      )
+    }
 
     <main id="contenido">
       <slot />
     </main>
 
-    <Footer currentPath={currentPath} />
+    {variant !== 'guia' && <Footer currentPath={currentPath} />}
   </body>
 </html>

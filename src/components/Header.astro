@@ -6,15 +6,20 @@ import IconButton from './IconButton.astro';
 import IconButtonPrimary from './IconButtonPrimary.astro';
 import ThemeToggle from './ThemeToggle.astro';
 import { site } from '@config';
+import { avatarImage } from '../lib/brand';
+import { withBase } from '../lib/url';
 
 interface Props {
   homeLink?: boolean;
+  /** Muestra los enlaces de `site.nav`. La guía de componentes los oculta. */
+  nav?: boolean;
 }
 
-const { homeLink = true } = Astro.props;
+const { homeLink = true, nav = true } = Astro.props;
 
-const avatarSrc = site.avatar;
+const avatarSrc = avatarImage;
 const name = site.name;
+const navItems = site.nav.map((item) => ({ ...item, href: withBase(item.href) }));
 ---
 
 <header class="site-header">
@@ -22,41 +27,43 @@ const name = site.name;
     <div class="site-header__brand">
       {
         homeLink ? (
-          <a href="/" class="site-header__brand-link" aria-label={`Inicio — ${name}`}>
-            <Avatar size={48} src={avatarSrc} alt={name} />
+          <a href={withBase('/')} class="site-header__brand-link" aria-label={`Inicio — ${name}`}>
+            <Avatar size={48} src={avatarSrc} alt={name} loading="eager" />
             <span class="site-header__name">{name}</span>
           </a>
         ) : (
           <div class="site-header__brand-link">
-            <Avatar size={48} src={avatarSrc} alt={name} />
+            <Avatar size={48} src={avatarSrc} alt={name} loading="eager" />
             <span class="site-header__name">{name}</span>
           </div>
         )
       }
     </div>
     <nav class="site-header__nav" aria-label="Navegación principal">
-      <div class="site-header__nav-desktop">
-        {
-          site.nav.map((item) =>
-            item.variant === 'primary' ? (
-              <ButtonPrimary href={item.href} label={item.label} icon={item.icon} />
-            ) : (
-              <ButtonSecondary href={item.href} label={item.label} icon={item.icon} />
-            )
-          )
-        }
-      </div>
-      <div class="site-header__nav-mobile">
-        {
-          site.nav.map((item) =>
-            item.variant === 'primary' ? (
-              <IconButtonPrimary href={item.href} icon={item.icon} label={item.label} />
-            ) : (
-              <IconButton href={item.href} icon={item.icon} label={item.label} />
-            )
-          )
-        }
-      </div>
+      {
+        nav && (
+          <>
+            <div class="site-header__nav-desktop">
+              {navItems.map((item) =>
+                item.variant === 'primary' ? (
+                  <ButtonPrimary href={item.href} label={item.label} icon={item.icon} />
+                ) : (
+                  <ButtonSecondary href={item.href} label={item.label} icon={item.icon} />
+                )
+              )}
+            </div>
+            <div class="site-header__nav-mobile">
+              {navItems.map((item) =>
+                item.variant === 'primary' ? (
+                  <IconButtonPrimary href={item.href} icon={item.icon} label={item.label} />
+                ) : (
+                  <IconButton href={item.href} icon={item.icon} label={item.label} />
+                )
+              )}
+            </div>
+          </>
+        )
+      }
       <ThemeToggle />
     </nav>
   </div>

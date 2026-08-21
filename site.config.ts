@@ -43,7 +43,7 @@ export interface LinkItem {
   label: string;
 }
 
-/** Categoría de proyectos. Cada una genera una página en /proyectos/<id>. */
+/** Categoría de proyectos. Alimenta las pestañas de filtro de la home. */
 export interface Category {
   /** Debe coincidir con el enum `category` de `src/content.config.ts`. */
   id: 'producto' | 'investigacion' | 'sistemas';
@@ -72,6 +72,8 @@ export interface SiteConfig {
   description: string;
   /** Meta description específica de la home. */
   homeDescription: string;
+  /** Nombre corto para el acceso directo del móvil. Por defecto, `name`. Android corta sobre los 12 caracteres. */
+  shortName?: string;
 
   // ─── Contacto ───────────────────────────────────────────────────────
   email: string;
@@ -80,7 +82,20 @@ export interface SiteConfig {
   location?: string;
 
   // ─── Imágenes ───────────────────────────────────────────────────────
+  /**
+   * Tu foto o logotipo. Aparece en la cabecera, el hero y el pie, alimenta los
+   * datos estructurados y —salvo que definas `icon`— también el favicon y los
+   * iconos de móvil.
+   *
+   * Admite dos formatos:
+   *   - Un archivo tuyo: 'src/assets/avatar.jpg' (recomendado)
+   *   - Una URL remota: 'https://…' (su dominio debe estar en `remoteImageHosts`)
+   *
+   * Cuadrada y de 512 px o más: de ahí salen todos los tamaños del icono.
+   */
   avatar: string;
+  /** Marca alternativa para el favicon, si no quieres que sea tu foto. Mismo formato que `avatar`. */
+  icon?: string;
   /** Imagen por defecto al compartir en redes. Debe medir 1200×630. */
   ogImage: string;
   /** Color de la barra del navegador en cada tema. */
@@ -94,8 +109,6 @@ export interface SiteConfig {
   // ─── Navegación ─────────────────────────────────────────────────────
   nav: NavItem[];
   legalLinks: LinkItem[];
-  /** Muestra el enlace a /componentes en el pie. Desactívalo en producción. */
-  showComponentsLink: boolean;
   socials: SocialLink[];
 
   // ─── Home ───────────────────────────────────────────────────────────
@@ -116,7 +129,11 @@ export interface SiteConfig {
     titleMaxLength: number;
     /** Las descripciones más largas se recortan por palabra. */
     descriptionMaxLength: number;
-    /** Rutas sin frontmatter que deben quedar fuera del sitemap. */
+    /**
+     * Rutas sin frontmatter que deben quedar fuera del sitemap.
+     * `/componentes` se compila para generar `guia-componentes.html` y se
+     * borra al terminar el build, así que nunca debe entrar en el índice.
+     */
     excludeFromSitemap: string[];
     /** Rutas que robots.txt desaconseja rastrear. */
     robotsDisallow: string[];
@@ -129,11 +146,11 @@ export interface SiteConfig {
 }
 
 export const site: SiteConfig = {
-  url: 'https://portfolio-ux.example.com',
+  url: 'https://juanpol.dev',
   lang: 'es',
   locale: 'es_ES',
 
-  name: 'María López',
+  name: 'Elena Fomo',
   role: 'Diseñadora UX',
   tagline: 'Portfolio UX',
   description:
@@ -143,14 +160,13 @@ export const site: SiteConfig = {
 
   email: 'hola@marialopez.ux',
 
-  avatar:
-    'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=320&h=320&fit=crop&q=80',
+  avatar: 'src/assets/elena-avatar.webp',
   ogImage: '/og/default.png',
   themeColor: { light: '#fafafa', dark: '#0a0a0a' },
   remoteImageHosts: ['images.unsplash.com'],
 
   nav: [
-    { href: '/acerca-de', label: 'Acerca de', icon: 'ph:user', variant: 'primary' },
+    { href: '/acerca-de', label: 'Acerca de', icon: 'ph:user', variant: 'secondary' },
     { href: '/servicios', label: 'Servicios', icon: 'ph:briefcase', variant: 'secondary' },
   ],
 
@@ -160,8 +176,6 @@ export const site: SiteConfig = {
     { href: '/legal/cookies', label: 'Cookies' },
     { href: '/legal/terminos', label: 'Términos' },
   ],
-
-  showComponentsLink: true,
 
   /**
    * Añade aquí tus perfiles. Se muestran en el pie de página junto al correo
@@ -186,7 +200,7 @@ export const site: SiteConfig = {
       'https://images.unsplash.com/photo-1497215728101-856f4ea42174?w=1200&q=80&fit=crop',
     imageAlt: 'Espacio de trabajo minimalista con ordenador y plantas',
     ctas: [
-      { href: '/acerca-de', label: 'Acerca de', icon: 'ph:arrow-right', variant: 'primary' },
+      { href: '/acerca-de', label: 'Acerca de', icon: 'ph:user', variant: 'secondary' },
       { href: '/servicios', label: 'Servicios', icon: 'ph:briefcase', variant: 'secondary' },
     ],
   },
@@ -216,7 +230,7 @@ export const site: SiteConfig = {
     titleMaxLength: 60,
     descriptionMaxLength: 160,
     excludeFromSitemap: ['/404', '/componentes'],
-    robotsDisallow: ['/componentes'],
+    robotsDisallow: [],
   },
 };
 

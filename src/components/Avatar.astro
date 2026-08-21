@@ -1,25 +1,43 @@
 ---
+import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
 
 interface Props {
   size: 48 | 80;
-  src: string;
+  /** URL remota o imagen importada de `src/assets/`. Resuélvela con `avatarImage`. */
+  src: ImageMetadata | string;
   alt: string;
+  /**
+   * `eager` en las apariciones sobre el pliegue (cabecera y hero); `lazy` en el
+   * pie, que casi nunca se llega a ver. Diferir una imagen visible de entrada
+   * solo retrasa el LCP.
+   */
+  loading?: 'eager' | 'lazy';
 }
 
-const { size, src, alt } = Astro.props;
+const { size, src, alt, loading = 'lazy' } = Astro.props;
+
+// `<Image>` tiene una firma para imágenes importadas y otra para URLs remotas,
+// y no acepta la unión sin resolver. De ahí las dos ramas: el resto de atributos
+// es el mismo para ambas.
+const attrs = {
+  class: 'avatar',
+  alt,
+  width: size,
+  height: size,
+  densities: [1, 2],
+  loading,
+  decoding: 'async' as const,
+};
 ---
 
-<Image
-  class="avatar"
-  src={src}
-  alt={alt}
-  width={size}
-  height={size}
-  densities={[1, 2]}
-  loading="lazy"
-  decoding="async"
-/>
+{
+  typeof src === 'string' ? (
+    <Image src={src} {...attrs} />
+  ) : (
+    <Image src={src} {...attrs} />
+  )
+}
 
 <style define:vars={{ size: `${size}px` }}>
   .avatar {

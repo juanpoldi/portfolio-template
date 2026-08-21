@@ -7,7 +7,7 @@
 ## Críticas / antes de producción
 
 - [x] **Dominio configurable en un solo lugar**: `url` de `site.config.ts` (raíz). `astro.config.ts` lo lee y de ahí derivan canonical, OG, sitemap, RSS y `robots.txt`. Verificado con un dominio ficticio: cero restos en `dist/`.
-  - [ ] **Pendiente al publicar**: sustituir el placeholder `https://portfolio-ux.example.com` por el dominio real.
+  - El proyecto es **agnóstico del dominio**: funciona en el que sea y no hay URLs escritas a mano. `https://portfolio-ux.example.com` es el valor de ejemplo, no una tarea abierta — quien instale el proyecto pone el suyo siguiendo la sección «Tu dominio» de `PERSONALIZAR.md`, que cubre qué formatos valen, qué hacer si aún no lo tiene y `PUBLIC_SITE_URL` para previsualizaciones.
 - [x] **`robots.txt`** es un endpoint dinámico que usa `Astro.site` (domain-agnostic), más las reglas `Disallow` de la configuración.
 - [x] **Typos corregidos** en `privacidad.md` (`holo@` → `hola@`) y `estudio-usuarios-mayores.md` ("botiones" → "botones").
 - [x] **`README.md` reescrito** como índice del proyecto, enlazando `PERSONALIZAR.md` y las tres guías de `docs/`.
@@ -67,6 +67,8 @@ Las categorías dejan de tener URL propia y pasan a ser un filtro de la home.
   - `src/pages/rss.xml.js` → título y descripción del feed.
 - [x] **Configuración ampliada y movida a `site.config.ts` (raíz)**, con: dominio, idioma y locale, email, teléfono, ubicación, redes sociales, `homeDescription`, `themeColor`, `remoteImageHosts`, navegación, enlaces legales, textos e imagen del hero, categorías y ajustes SEO. `src/config/site.ts` eliminado; se accede vía el alias `@config`.
 - [x] **El dominio se define en un único lugar**: `url` de `site.config.ts`. `PUBLIC_SITE_URL` lo sobrescribe en despliegues de previsualización.
+- [x] **El avatar alimenta también los iconos del sitio**: `src/lib/brand.ts` genera en cada compilación el PNG de 32 px de la pestaña, el de 180 px de iOS y los de 192/512 px del manifiesto a partir de `avatar` (o de `icon`, si se define). `avatar` admite ya una imagen de `src/assets/` además de una URL. Se eliminaron `public/favicon.svg` y `public/favicon.ico`: eran placeholders con la inicial de la persona de ejemplo.
+- [ ] **`analytics` y `legal` están declarados en `SiteConfig` y no los consume nadie.** El formulario de `PERSONALIZAR.md` pide proveedor de analítica, titular, NIF y hosting, y esos datos no llegan a ninguna parte: los textos legales los llevan escritos a mano los `.md` de `src/content/pages/`. Hay que implementarlos (inyectar el script en `BaseLayout`, alimentar las páginas legales) o retirarlos de la interfaz y del formulario. Una configuración que promete lo que no cumple es peor que no tenerla.
 
 ---
 
@@ -77,7 +79,7 @@ Implementación domain-agnostic y name-agnostic: ni el dominio ni el nombre del 
 - [x] **Crear `src/components/Seo.astro`** que genera todas las etiquetas SEO.
   - `<title>` = `seoTitle || \`${title} — ${site.name}\`` (sufijo desde la config central).
   - `<meta name="description">` = `seoDescription || description`.
-  - Favicon siempre `/favicon.svg` (+ `.ico` legacy).
+  - Favicon derivado del avatar de la configuración (PNG 32/180 e iconos del manifiesto).
   - Canonical = `new URL(pathname, Astro.site)` **sin barra final**.
   - Si `sitemap === false` → `<meta name="robots" content="noindex, nofollow">` (sin canonical).
   - Open Graph: `og:type`, `og:site_name` (`${tagline} — ${name}`), `og:title`, `og:description`, `og:url`, `og:image` (`ogImage` || `/og/default.png`).
@@ -128,6 +130,12 @@ Adaptación de las reglas SEO/GEO al proyecto (ver `docs/seo.md`).
   - Cada componente con variantes, estados y descripción de props.
   - Página marcada como `noindex` (`sitemap={false}`) → `<meta name="robots" content="noindex, nofollow">`.
   - Excluida del sitemap vía `filter` en `astro.config.mjs` (pathname exacto `/componentes`).
+- [x] **Convertida en `guia-componentes.html`, fuera del sitio publicado.** Un HTML autónomo —estilos, fuente en base64 e imágenes en data URI— que se abre con doble clic, sin servidor ni conexión. Lo genera `scripts/guia-componentes.mjs` al final de cada `npm run build` desde `src/pages/componentes.astro`, que sigue siendo la fuente para que la guía no se quede atrás; después borra `dist/componentes/`. Los enlaces internos absolutos se desactivan (en `file://` apuntarían a la raíz del disco) y un aviso al principio explica qué es el archivo. Verificado: cero peticiones externas al abrirlo.
+  - `/componentes` sigue en `excludeFromSitemap` aunque no se publique: el sitemap se escribe antes de que el empaquetador borre la página. En `robotsDisallow` ya no hace falta.
+  - Desapareció el enlace del pie y con él el campo `showComponentsLink` de la configuración.
+- [x] **La guía se monta sin cabecera de navegación ni pie**: variante `guia` de `BaseLayout` y prop `nav` de `Header`. Arriba queda solo la marca y el cambio de tema; el catálogo no compite con el chrome del sitio.
+- [x] **Enlaces de navegación sin subrayado**, en el pie y en el breadcrumb: default `--fg-2`, hover y focus `--fg-0`, página actual `--fg-0` con peso 500. Son filas dentro de un `<nav>`, no texto corrido, así que la señal la lleva el color; el subrayado se mantiene en `prose.css`, donde nada más distingue al enlace del párrafo. Contraste del estado por defecto: 7,8:1 en oscuro y 4,54:1 en claro, ajustado pero sobre el mínimo AA.
+  - Documentados una sola vez en la galería, en la sección **Enlaces de navegación**, con los tres estados en vivo; `Footer` y `Breadcrumb` remiten a ella.
 
 ---
 
@@ -155,49 +163,51 @@ Adaptación de las reglas SEO/GEO al proyecto (ver `docs/seo.md`).
   - El salto de `@iconify/tools` 4→5 mueve el `viewBox` del `<symbol>` al `<svg>`. Comparado el `dist` completo antes y después: las 22 páginas son idénticas salvo esa reubicación, y los iconos miden exactamente lo mismo en el navegador.
 - [x] **Carpeta `src/icons/` creada**: el nuevo `astro-icon` avisaba en cada build de que no existía. No era cosmético — el `catch` que emite ese aviso envuelve también `generateIconTypeDefinitions`, así que `.astro/icon.d.ts` había dejado de generarse y con él la validación de nombres de icono. Verificado: con la carpeta presente, un `ph:` inexistente vuelve a detener el build.
 - [x] **`public/images/` ya no existe**: la carpeta se eliminó y todas las imágenes son remotas (Unsplash) salvo la fuente y la OG por defecto. Tarea sin objeto.
-- [ ] **Mejorar accesibilidad:**
-  - [ ] Theme toggle: añadir `aria-pressed` o texto descriptivo del estado.
-  - [ ] `CategoryTabs`: usar solo `aria-selected`, quitar `aria-pressed`. Sigue pendiente: al reescribir el filtro por hash se conservó el patrón existente a propósito, para no mezclar un cambio de accesibilidad con uno de arquitectura de URLs.
-  - [ ] Avatar del header: cambiar `loading="lazy"` a `loading="eager"`.
+- [x] **Mejorar accesibilidad:**
+  - [x] **Theme toggle**: `aria-label="Modo oscuro"` + `aria-pressed` sincronizado con el tema. Antes decía «Cambiar entre modo claro y oscuro» sin revelar cuál estaba activo, así que el estado solo se podía saber viéndolo. El valor arranca en `false` y lo corrige el script nada más cargar, para no anunciar un estado falso desde el HTML estático.
+  - [x] **`CategoryTabs`**: resuelto al revés de como estaba planteado. En vez de completar el patrón de pestañas se retiraron `role="tablist"` y `role="tab"`: ese patrón exige un `role="tabpanel"` con `aria-controls`, y aquí no hay paneles que intercambiar, sino una sola rejilla que se filtra — el lector anunciaba «pestaña» y buscaba un panel inexistente. Quedan como botones de alternancia dentro de un `role="group"`, que es justo donde `aria-pressed` corresponde, y cada uno entra en el orden de tabulación en lugar de compartir un `tabindex` móvil. Se añadió además una región `role="status"` que anuncia el resultado del filtrado, que antes solo se percibía viendo desaparecer tarjetas.
+  - [x] **Avatar del header**: `loading="eager"` en cabecera y hero, que están sobre el pliegue; el pie se queda en `lazy`. Diferir una imagen visible de entrada solo retrasa el LCP.
 - [x] **Consistencia del filtro de categorías**: el filtro vive solo en la home. `CategoryTabs` lee y **escribe** el hash (`/#investigacion`), así que la vista filtrada es compartible, y escucha `hashchange` para responder a los enlaces internos. Un hash que no es una categoría (`#contenido`) se ignora y conserva el anclaje nativo. El `Breadcrumb` pasa a dos niveles (`Inicio > Proyecto`) para que coincida con el `BreadcrumbList`, y la categoría se muestra como etiqueta enlazada al filtro.
 - [x] **Badge de categoría unificado**: `ProjectCard` y `ContentHeader` muestran ya la etiqueta de `site.config.ts` (`Investigación UX`), no el identificador crudo. `data-category` conserva el id porque es lo que filtra `CategoryTabs`. Medido en la tarjeta más estrecha (375 px): el badge ocupa 141 px de 343 y no provoca scroll horizontal.
 - [x] **`text-transform: capitalize` retirado del `Badge`**: existía para maquillar el id (`producto` → `Producto`), pero con etiquetas escritas a mano estropeaba el resultado (`Sistemas De Diseño`). El texto se muestra tal cual llega.
-- [ ] **Evaluar campo `order` del schema de proyectos**:
-  - Actualmente no se usa; se ordena por `date`. Eliminar del schema o implementar ordenación personalizada.
-- [ ] **Evaluar campo `tags`**:
-  - Actualmente solo se usa en RSS. Considerar añadir página de etiquetas o filtros por tag.
+- [ ] **Evaluar campo `order` del schema de proyectos**: comprobado, **cero usos** en `src/`; se ordena siempre por `date`. O se implementa la ordenación manual o se quita del esquema, porque hoy invita a rellenar un campo que no hace nada.
+- [ ] **Evaluar campo `tags`**: la nota anterior decía que solo se usaba en RSS, pero alimenta también `article:tag` y las `keywords` del JSON-LD (`Seo.astro`) y se muestra en la ficha del proyecto. Lo que falta es navegación: no hay página de etiquetas ni filtro por tag. Decisión pendiente, no arreglo.
 
 ---
 
 ## Notas
 
-- Hecho: rediseño Hero/Header, detalle de proyecto, configuración central, SEO/GEO completo, arquitectura de URLs aplanada con filtro por hash, desambiguación de slugs, galería de componentes y documentación.
-- Queda: contenido real (proyectos e imágenes de marca), accesibilidad, dependencias y los ajustes previos a publicar.
+- Hecho: rediseño Hero/Header, detalle de proyecto, configuración central, SEO/GEO completo, arquitectura de URLs aplanada con filtro por hash, desambiguación de slugs, iconos derivados del avatar, guía de componentes como HTML autónomo, accesibilidad y documentación.
+- Queda: contenido real (los 13 proyectos ficticios y la imagen OG), los dos campos huérfanos de la configuración, dos decisiones menores de esquema y los ajustes previos a publicar.
 - **Nada de lo pendiente bloquea un despliegue funcional**: el sitio compila, valida y se sirve correctamente tal cual.
 
 ---
 
 ## Antes de publicar
 
-1. **Poner el dominio real** en `url` de `site.config.ts`.
-2. **Sustituir las imágenes de marca**: `public/og/default.png` (1200×630), `favicon.svg`, `favicon.ico`, el avatar y la imagen del hero.
+> Pasos de quien instala el proyecto, no deuda pendiente del repositorio.
+
+1. **Poner el dominio de destino** en `url` de `site.config.ts` — el que sea; ver «Tu dominio» en `PERSONALIZAR.md`.
+2. **Sustituir las imágenes de marca**: `public/og/default.png` (1200×630), el avatar y la imagen del hero. El favicon y los iconos de móvil salen del avatar, así que no hay que preparar nada más.
 3. **Decidir qué hacer con los 13 proyectos de ejemplo**: son ficticios y varias portadas no representan su contenido (ver abajo).
-4. **Poner `showComponentsLink: false`** para quitar del pie el enlace a la galería.
-5. Ejecutar `/personalizar` hace los pasos 1 y 4, y sustituye nombre y correo en las páginas legales.
+4. Ejecutar `/personalizar` hace el paso 1 y sustituye nombre y correo en las páginas legales.
 
 ---
 
 ## Próximas 3 tareas propuestas
 
-1. **Revisar las portadas de los proyectos de ejemplo.**
+1. **Commitear el trabajo pendiente.** El árbol acumula tres tandas sin commitear —
+   accesibilidad, iconos derivados del avatar y guía de componentes— y conviene separarlas.
+   Sin olvidar los archivos nuevos: `git add src/lib/brand.ts src/components/Favicon.astro
+   src/pages/site.webmanifest.ts scripts/ src/assets/ guia-componentes.html`, más el borrado
+   de `public/favicon.svg` y `public/favicon.ico`.
+
+2. **Resolver `analytics` y `legal`**: implementarlos o retirarlos de `SiteConfig` y del
+   formulario. Es lo único de la configuración que promete algo que el sitio no cumple.
+
+3. **Revisar las portadas de los proyectos de ejemplo.**
    - Dos no corresponden a su caso: `libreria-figma-startup.md` usa el logotipo de una marca registrada y `estudio-usuarios-mayores.md` una escena de cocina.
    - Si los proyectos se van a sustituir por casos reales, esto se resuelve solo.
-
-2. **Accesibilidad**: `aria-pressed` del ThemeToggle, quitar `aria-pressed` de `CategoryTabs` (con `role="tab"` basta `aria-selected`) y avatar del header a `loading="eager"`.
-
-3. **Commitear el trabajo pendiente**, sin olvidar `git add src/lib/`. El árbol mezcla el
-   aplanado de URLs con ediciones anteriores (`package.json`, `tokens.css`, `Avatar.astro`,
-   `Hero.astro`), así que conviene separarlo en dos commits.
 
 ~~**Limpiar dependencias**~~: hecho. Las tres se han desinstalado y el CSS de producción
 pasó de 75,9 kB a 13,6 kB por página. Junto con esto se activó `prefetch` en

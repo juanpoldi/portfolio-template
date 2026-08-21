@@ -1,5 +1,6 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { resolveSlugs } from './slug';
+import { withBase } from './url';
 
 /** Proyecto publicado, con su URL ya resuelta. */
 export interface PublishedProject {
@@ -29,7 +30,7 @@ export async function getPublishedProjects(): Promise<PublishedProject[]> {
   return entries
     .map((entry) => {
       const slug = slugs.get(entry.id)!;
-      return { entry, slug, href: `/proyectos/${slug}` };
+      return { entry, slug, href: withBase(`/proyectos/${slug}`) };
     })
     .sort((a, b) => b.entry.data.date.valueOf() - a.entry.data.date.valueOf());
 }

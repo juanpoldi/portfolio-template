@@ -3,6 +3,7 @@ import { getEntry, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ContentHeader from '../../components/ContentHeader.astro';
 import ProseContent from '../../components/ProseContent.astro';
+import { withBase } from '../../lib/url';
 
 const entry = await getEntry('pages', 'terminos');
 if (!entry) throw new Error('Página no encontrada');
@@ -22,10 +23,10 @@ const { Content } = await render(entry);
   pageType={entry.data.pageType}
   modifiedTime={entry.data.updated}
   breadcrumbs={[
-    { label: 'Inicio', href: '/' },
+    { label: 'Inicio', href: withBase('/') },
     { label: entry.data.title },
   ]}
-  currentPath="/legal/terminos"
+  currentPath={withBase('/legal/terminos')}
 >
   <article class="container section">
     <ContentHeader title={entry.data.title} />
