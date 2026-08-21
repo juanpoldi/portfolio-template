@@ -12,7 +12,7 @@
 - [x] **Typos corregidos** en `privacidad.md` (`holo@` → `hola@`) y `estudio-usuarios-mayores.md` ("botiones" → "botones").
 - [x] **`README.md` reescrito** como índice del proyecto, enlazando `PERSONALIZAR.md` y las tres guías de `docs/`.
 - [x] **Trabajo commiteado** en la rama `feat/config-central-seo`.
-  - [ ] **Pendiente**: el aplanado de URLs y la desambiguación de slugs están **sin commitear**. `src/lib/` es carpeta nueva sin seguimiento, así que `git commit -am` la dejaría fuera y el build rompería en otra máquina: hace falta `git add src/lib/`.
+  - [x] **Aplanado de URLs, desambiguación de slugs y arreglo de `npm audit` commiteados** en tres commits sobre la misma rama. Verificado clonando el repositorio desde el HEAD y compilando de cero: `src/lib/` viaja en el commit.
 
 ---
 
