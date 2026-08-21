@@ -13,5 +13,10 @@ const base = BASE_URL.endsWith('/') ? BASE_URL.slice(0, -1) : BASE_URL;
 export function withBase(path: string): string {
   if (/^(https?:|mailto:|tel:|#|\?)/.test(path)) return path;
   if (path.startsWith(base + '/')) return path;
-  return base + path;
+  const href = base + path;
+  // El sitio se sirve con `trailingSlash: 'never'`, así que la raíz del base
+  // no puede acabar en barra: `withBase('/')` daría `/proyectos/portfolio-ux/`,
+  // una URL que el servidor de desarrollo no reconoce. Sin `base`, la raíz
+  // sigue siendo `/`.
+  return href.length > 1 && href.endsWith('/') ? href.slice(0, -1) : href;
 }
