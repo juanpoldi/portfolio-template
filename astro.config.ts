@@ -90,7 +90,24 @@ function collectNoindexRoutes(): Set<string> {
   return routes;
 }
 
+/** Subruta del despliegue. Cambiarla aquí la cambia también en el sitemap. */
+const base = '/proyectos/portfolio-ux';
+
 const noindexRoutes = collectNoindexRoutes();
+
+/**
+ * Ruta de una URL del sitemap, ya sin el `base`.
+ *
+ * `collectNoindexRoutes` declara las rutas tal y como se escriben en el
+ * contenido (`/componentes`), pero el sitemap las emite con la subruta
+ * delante. Sin quitarla, la comparación nunca casa y las páginas excluidas
+ * acaban anunciadas igualmente.
+ */
+function routeOf(url: string): string {
+  const { pathname } = new URL(url);
+  const path = pathname.startsWith(base) ? pathname.slice(base.length) : pathname;
+  return path.replace(/\/$/, '') || '/';
+}
 
 // https://astro.build/config
 export default defineConfig({
@@ -99,7 +116,7 @@ export default defineConfig({
   // sobrescribirlo en despliegues de previsualización sin tocar el repositorio.
   site: process.env.PUBLIC_SITE_URL ?? siteConfig.url,
   // Despliegue provisional en subruta. Quitar o comentar para publicar en raíz.
-  base: '/proyectos/portfolio-ux',
+  base,
   trailingSlash: 'never',
   // Genera archivos .html planos en lugar de carpetas con index.html.
   // Esto evita que el servidor tenga que adivinar index.html en subrutas.
@@ -114,7 +131,7 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
-      filter: (page) => !noindexRoutes.has(new URL(page).pathname),
+      filter: (page) => !noindexRoutes.has(routeOf(page)),
     }),
     icon(),
   ],
