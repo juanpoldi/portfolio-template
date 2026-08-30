@@ -16,9 +16,7 @@ carpeta.
 - **Licencia**: SIL Open Font License 1.1
 - **Copyright**: 2024 The Geist Project Authors
 - **Origen**: https://github.com/vercel/geist-font
-- **Texto de la licencia**: [`public/fonts/GEIST-OFL.txt`](public/fonts/GEIST-OFL.txt),
-  [`landing/fonts/GEIST-OFL.txt`](landing/fonts/GEIST-OFL.txt) y
-  [`guia-componentes/GEIST-OFL.txt`](guia-componentes/GEIST-OFL.txt)
+- **Texto de la licencia**: [`public/fonts/GEIST-OFL.txt`](public/fonts/GEIST-OFL.txt)
 
 La OFL permite empaquetar, redistribuir y vender la fuente **como parte de un
 producto mayor**, y no exige atribución en el sitio publicado. Impone dos
@@ -26,9 +24,8 @@ condiciones que aquí importan:
 
 1. La fuente **no puede venderse por sí sola**.
 2. Cada copia del archivo debe ir acompañada del aviso de copyright y del texto
-   de la licencia. Por eso `GEIST-OFL.txt` vive junto a cada `.woff2` —y también
-   en `guia-componentes/`, donde la fuente va incrustada dentro de `styles.css`
-   en lugar de como archivo suelto.
+   de la licencia. Por eso `GEIST-OFL.txt` vive junto al `.woff2` en
+   `public/fonts/`.
 
 **Si sustituyes la tipografía por otra, borra también su `GEIST-OFL.txt`** y añade
 la licencia de la que pongas en su lugar.

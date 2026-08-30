@@ -19,7 +19,6 @@ Para hacerlo tuyo, edita **`site.config.ts`** — es el único archivo con tus d
 | [docs/proyectos.md](docs/proyectos.md) | Publicar un caso de estudio. |
 | [docs/paginas.md](docs/paginas.md) | Crear o editar páginas estáticas. |
 | [docs/seo.md](docs/seo.md) | Cómo funciona el SEO de cada URL. |
-| [guia-componentes/](guia-componentes/index.html) | Guía visual del sistema de diseño: ábrela con doble clic. |
 
 ## ✨ Características
 
@@ -30,7 +29,6 @@ Para hacerlo tuyo, edita **`site.config.ts`** — es el único archivo con tus d
 - **Modo claro/oscuro** mediante design tokens (`src/styles/tokens.css`).
 - **SEO y GEO**: Open Graph completo, Twitter Cards y datos estructurados (`Person`, `CreativeWork`, `BreadcrumbList`).
 - **RSS**, **sitemap** y **robots.txt** generados a partir del dominio configurado.
-- **Guía visual** de los tokens y los componentes, en HTML estático aparte del sitio.
 - **Iconos** vía `astro-icon` + Phosphor Icons.
 - **Tipografía** Geist Variable autoalojada.
 
@@ -39,7 +37,6 @@ Para hacerlo tuyo, edita **`site.config.ts`** — es el único archivo con tus d
 ```text
 /
 ├── site.config.ts          # ← El archivo que editas al clonar
-├── guia-componentes/       # Guía visual del sistema de diseño (ábrela en el navegador)
 ├── astro.config.ts         # Lee el dominio de site.config.ts
 ├── PERSONALIZAR.md         # Formulario de personalización
 ├── docs/                   # Guías de contenido y SEO
@@ -92,12 +89,6 @@ Los detalles —campos opcionales, imágenes, borradores— están en [docs/proy
 | `npm run build` | Compila el sitio en `./dist/` |
 | `npm run preview` | Previsualiza la build |
 | `npx astro check` | Comprueba los tipos |
-
-## 🎨 Guía de componentes
-
-`guia-componentes/index.html` es el catálogo del sistema de diseño: los tokens de color, tipografía, espaciado, radios e iconos, y cada componente con sus props, un ejemplo de uso y una previsualización en vivo. Se abre con doble clic —sin compilar, sin servidor y sin conexión— y no forma parte del sitio publicado: Astro ni lo mira.
-
-Es HTML, CSS y JS a mano, y su contenido es **copia** del de los componentes reales. Nada lo sincroniza solo: al cambiar un componente o un token, refleja el cambio también ahí.
 
 ## ⚙️ Configuración
 
