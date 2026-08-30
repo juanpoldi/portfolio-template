@@ -11,7 +11,7 @@ Este sitio web es un portfolio personal con fines profesionales y de exhibición
 ### Titular
 
 - **Nombre**: Elena Fomo
-- **Correo electrónico**: [hola@marialopez.ux](mailto:hola@marialopez.ux)
+- **Correo electrónico**: [hola@elenafomo.com](mailto:hola@elenafomo.com)
 - **Finalidad del sitio**: mostrar proyectos, servicios e información profesional.
 
 ## Propiedad intelectual

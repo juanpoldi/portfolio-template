@@ -47,7 +47,7 @@ El que gana el slug base es el menos anidado, así que archivar un caso viejo en
 title: Rediseño del checkout
 description: Cómo reducimos el abandono del carrito un 23 % simplificando el proceso de pago a dos pasos.
 category: producto
-cover: https://images.unsplash.com/photo-xxxxx?w=1200&q=80&fit=crop
+cover: src/assets/checkout-portada.jpg
 coverAlt: Persona comprando desde el móvil con la pantalla de pago abierta
 date: 2025-03-14
 ---
@@ -58,9 +58,22 @@ date: 2025-03-14
 | `title` | Título del caso. Aparece como `<h1>` y en el `<title>` de la pestaña. |
 | `description` | Resumen de una o dos frases. Es la meta description, así que apunta a 150–160 caracteres. |
 | `category` | **Solo** `producto`, `investigacion` o `sistemas`. Cualquier otro valor detiene el build. |
-| `cover` | Imagen de portada. Se muestra recortada a 4:3. |
-| `coverAlt` | Qué se ve en la imagen, para quien no puede verla. Obligatorio. |
 | `date` | **Sin comillas**: `date: 2025-03-14`. Ordena la home y es la fecha de publicación en el RSS y en los datos estructurados. |
+
+### La portada es opcional
+
+`cover` y `coverAlt` puedes omitirlos: en su lugar se pinta un marcador del mismo
+tamaño que ocupará la imagen, así que puedes publicar el caso y añadir la portada
+después sin que nada se descoloque.
+
+| Campo | Detalles |
+|---|---|
+| `cover` | Imagen de portada, recortada a 4:3. Sin ella, marcador. |
+| `coverAlt` | Qué se ve en la imagen, para quien no puede verla. **Obligatorio en cuanto defines `cover`**: si pones portada sin describirla, el build para. |
+
+Es a propósito que pare en lugar de inventarse un texto: un `alt` genérico como
+«Portada del proyecto» es ruido para quien usa un lector de pantalla, y más vale
+que lo escribas tú.
 
 ### Campos opcionales
 
@@ -81,11 +94,19 @@ Para entender cómo se combinan `seoTitle`, `ogImage` y el resto, consulta [seo.
 
 ## 3. Sobre las imágenes
 
-**Portada remota.** Si la URL no es de un dominio ya declarado, **el build falla**. Añádelo primero a `remoteImageHosts` en `site.config.ts`:
+La plantilla no trae ninguna fotografía: mientras no pongas las tuyas verás el
+marcador. Es deliberado — así el repositorio no depende de servicios ajenos ni
+arrastra imágenes con licencia de terceros.
+
+**Portada remota.** `remoteImageHosts` viene vacío, así que cualquier URL **rompe
+el build** hasta que declares su dominio en `site.config.ts`:
 
 ```ts
 remoteImageHosts: ['images.unsplash.com', 'otro-dominio.com'],
 ```
+
+Piénsatelo antes: una portada remota deja tu sitio a merced de un servidor que no
+controlas. Para un portfolio, lo sensato es alojar las imágenes tú.
 
 **Portada local.** Déjala en `public/` y referénciala con ruta absoluta:
 

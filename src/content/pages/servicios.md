@@ -56,4 +56,4 @@ Prefiero trabajar en colaboración continua con los equipos. Mis proyectos suele
 
 ## ¿Hablamos?
 
-Si crees que puedo ayudarte, escríbeme a [hola@marialopez.ux](mailto:hola@marialopez.ux) y cuéntame sobre tu proyecto.
+Si crees que puedo ayudarte, escríbeme a [hola@elenafomo.com](mailto:hola@elenafomo.com) y cuéntame sobre tu proyecto.

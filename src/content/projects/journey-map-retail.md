@@ -2,8 +2,6 @@
 title: Journey Map de Retail
 description: Mapeo integral de la experiencia de cliente en tienda física y online para una cadena de retail de moda.
 category: investigacion
-cover: https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200&q=80&fit=crop
-coverAlt: Interior de una tienda de ropa con prendas colgadas, estanterías de madera y lámparas industriales
 date: 2024-10-15
 tags: [retail, journey map, omnicanal]
 draft: false
@@ -59,7 +57,7 @@ friccion: stock no actualizado
 - [x] Roadmap de 6 iniciativas priorizadas.
 - [ ] Implementar reserva de producto en tienda.
 
-![Journey map en mural](https://images.unsplash.com/photo-1557804506-669a67965ba0?w=1200&q=80&fit=crop)
+<!-- Tu captura aquí: ![Journey map en mural](../../assets/mi-captura.jpg) -->
 
 ---
 

@@ -2,8 +2,6 @@
 title: Fluxo - Gestión de Tareas
 description: Diseño de una app de gestión de tareas enfocada en equipos híbridos, con énfasis en foco y priorización.
 category: producto
-cover: https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=1200&q=80&fit=crop
-coverAlt: Mano escribiendo a mano una lista de tareas con casillas de verificación en un cuaderno cuadriculado
 date: 2024-08-12
 tags: [productividad, app, equipos]
 draft: false
@@ -56,7 +54,7 @@ def daily_plan(tasks, energy_level):
 - [x] 4,7 estrellas en early access.
 - [ ] Lanzar versión iOS nativa.
 
-![Vista del día de Fluxo](https://images.unsplash.com/photo-1506784983877-45594efa4cbe?w=1200&q=80&fit=crop)
+<!-- Tu captura aquí: ![Vista del día de Fluxo](../../assets/mi-captura.jpg) -->
 
 ---
 

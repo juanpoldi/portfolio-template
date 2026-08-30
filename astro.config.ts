@@ -99,9 +99,9 @@ const noindexRoutes = collectNoindexRoutes();
  * Ruta de una URL del sitemap, ya sin el `base`.
  *
  * `collectNoindexRoutes` declara las rutas tal y como se escriben en el
- * contenido (`/componentes`), pero el sitemap las emite con la subruta
- * delante. Sin quitarla, la comparación nunca casa y las páginas excluidas
- * acaban anunciadas igualmente.
+ * contenido (`/404`), pero el sitemap las emite con la subruta delante. Sin
+ * quitarla, la comparación nunca casa y las páginas excluidas acaban
+ * anunciadas igualmente.
  */
 function routeOf(url: string): string {
   const { pathname } = new URL(url);

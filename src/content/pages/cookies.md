@@ -31,7 +31,7 @@ document.cookie = "cookieConsent=accepted; path=/; max-age=31536000";
 
 ## Más información
 
-Si tienes dudas sobre el uso de cookies, puedes escribirnos a [hola@marialopez.ux](mailto:hola@marialopez.ux).
+Si tienes dudas sobre el uso de cookies, puedes escribirnos a [hola@elenafomo.com](mailto:hola@elenafomo.com).
 
 ---
 

@@ -2,8 +2,6 @@
 title: Etnografía en Centro Logístico
 description: Estudio etnográfico para rediseñar la aplicación de gestión de almacén usada por operarios de logística.
 category: investigacion
-cover: https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=1200&q=80&fit=crop
-coverAlt: Vista elevada de un almacén logístico con estanterías, cajas de cartón y bandejas amarillas
 date: 2024-08-22
 tags: [logística, etnografía, operarios]
 draft: false
@@ -57,7 +55,7 @@ def screen_priority(order_status, next_task):
 - [x] Aumentar tamaño de botones principales.
 - [ ] Implementar lectura por voz opcional.
 
-![Operario usando dispositivo en almacén](https://images.unsplash.com/photo-1553413077-190dd305871c?w=1200&q=80&fit=crop)
+<!-- Tu captura aquí: ![Operario usando dispositivo en almacén](../../assets/mi-captura.jpg) -->
 
 ---
 

@@ -43,7 +43,7 @@ const skills = {
 
 ## Contacto
 
-Si quieres hablar de un proyecto, colaborar o simplemente intercambiar ideas sobre diseño, puedes escribirme a [hola@marialopez.ux](mailto:hola@marialopez.ux).
+Si quieres hablar de un proyecto, colaborar o simplemente intercambiar ideas sobre diseño, puedes escribirme a [hola@elenafomo.com](mailto:hola@elenafomo.com).
 
 ---
 

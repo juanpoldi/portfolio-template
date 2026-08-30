@@ -1,0 +1,92 @@
+---
+import { Icon } from 'astro-icon/components';
+
+/**
+ * Marcador para cuando un contenido aún no tiene imagen.
+ *
+ * La plantilla no trae fotografías: en su lugar se pinta este recuadro, que
+ * ocupa exactamente el mismo hueco que ocupará la imagen real. Así la rejilla no
+ * se descoloca al ponerla y nadie confunde el relleno con contenido de verdad.
+ *
+ * Es solo CSS sobre los tokens del sitio, sin ningún archivo de imagen detrás:
+ * responde al modo claro y oscuro de serie y no depende de la red.
+ */
+interface Props {
+  /** Proporción del hueco. La misma que tendría la imagen: '4 / 3', '16 / 9'. */
+  ratio?: string;
+  /** Texto visible. Cámbialo si el hueco no es una portada. */
+  label?: string;
+  /**
+   * Ocupa todo el contenedor en lugar de calcular su alto por `ratio`.
+   *
+   * Hace falta cuando sustituye a una imagen posicionada en absoluto, como la
+   * de `ProjectCard`: los estilos de quien llama tienen scope y no alcanzan a
+   * este componente, así que el relleno tiene que declararse aquí. El
+   * contenedor debe tener `position: relative`.
+   */
+  fill?: boolean;
+  /** Clase extra, para que quien lo llame lo coloque en su rejilla. */
+  class?: string;
+}
+
+const { ratio = '4 / 3', label = 'Tu portada aquí', fill = false, class: className } = Astro.props;
+---
+
+<div
+  class:list={['cover-placeholder', fill && 'cover-placeholder--fill', className]}
+  style={`--ratio: ${ratio};`}
+>
+  <Icon name="ph:image" class="cover-placeholder__icon" aria-hidden="true" />
+  <p class="cover-placeholder__label">{label}</p>
+</div>
+
+<style>
+  .cover-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    aspect-ratio: var(--ratio, 4 / 3);
+    width: 100%;
+    background-color: var(--surface);
+    /*
+     * Borde punteado y no continuo: es la convención que distingue un hueco por
+     * rellenar de un contenedor con contenido. Va por dentro (`inset`) para que
+     * no sume tamaño y el marcador ocupe justo lo que ocupará la imagen.
+     */
+    border-radius: var(--radius-sm);
+    box-shadow: inset 0 0 0 1px var(--border);
+    background-image: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 10px,
+      var(--border) 10px,
+      var(--border) 11px
+    );
+  }
+
+  .cover-placeholder--fill {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    aspect-ratio: auto;
+    border-radius: 0; /* Lo redondea el contenedor, que ya recorta. */
+  }
+
+  .cover-placeholder__icon {
+    width: 2rem;
+    height: 2rem;
+    color: var(--fg-2);
+    opacity: 0.8;
+  }
+
+  .cover-placeholder__label {
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--fg-2);
+    text-align: center;
+    text-wrap: balance;
+    padding-inline: var(--space-4);
+  }
+</style>

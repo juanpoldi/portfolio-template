@@ -71,7 +71,7 @@ redes:
 hero_titulo: Diseño experiencias digitales centradas en las personas   # máx. 60
 hero_intro: >
   Dos frases sobre lo que haces y para quién.
-hero_imagen: https://images.unsplash.com/photo-xxxxx?w=1200&q=80&fit=crop
+hero_imagen: src/assets/mi-portada.jpg   # opcional: en blanco se pinta un marcador
 hero_imagen_alt: Qué se ve en la imagen
 hero_cta_1: Acerca de | /acerca-de | ph:arrow-right | primary
 hero_cta_2: Servicios | /servicios | ph:briefcase   | secondary

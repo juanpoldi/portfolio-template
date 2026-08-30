@@ -2,12 +2,16 @@
   "name": "portfolio-ux",
   "type": "module",
   "version": "0.0.1",
+  "description": "Plantilla de portfolio para diseñadores UX, construida con Astro.",
+  "author": "Juanpol (https://www.juanpol.dev)",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "private": true,
   "engines": {
     "node": ">=22.12.0"
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/guia-componentes.mjs",
+    "build": "astro build",
     "preview": "astro preview",
     "astro": "astro"
   },

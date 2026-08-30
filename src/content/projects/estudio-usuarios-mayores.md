@@ -2,8 +2,6 @@
 title: Estudio con Usuarios Mayores
 description: Investigación cualitativa para adaptar un servicio digital a personas mayores de 65 años.
 category: investigacion
-cover: https://images.unsplash.com/photo-1581579438747-1dc8d17bbce4?w=1200&q=80&fit=crop
-coverAlt: Mujer mayor preparando un pescado sobre la encimera de su cocina junto a una ventana
 date: 2024-11-02
 tags: [accesibilidad, investigación, personas mayores]
 draft: false
@@ -55,7 +53,7 @@ Perfil 1: Ana, 68 años, usuario principiante
 - [x] Sustituir términos técnicos por lenguaje cotidiano.
 - [ ] Implementar asistente de voz opcional.
 
-![Sesión de investigación](https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1200&q=80&fit=crop)
+<!-- Tu captura aquí: ![Sesión de investigación](../../assets/mi-captura.jpg) -->
 
 ---
 

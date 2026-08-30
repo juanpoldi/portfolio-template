@@ -106,6 +106,17 @@ export interface SiteConfig {
    */
   remoteImageHosts: string[];
 
+  // ─── Licencia ───────────────────────────────────────────────────────
+  /**
+   * Crédito del pie de página.
+   *
+   * La licencia gratuita obliga a mantenerlo en `true`: es lo que pagas por
+   * usar la plantilla sin pagar. Desactivarlo requiere una licencia Pro.
+   *
+   * Ver LICENSE.md, artículo 3.
+   */
+  showCredit: boolean;
+
   // ─── Navegación ─────────────────────────────────────────────────────
   nav: NavItem[];
   legalLinks: LinkItem[];
@@ -115,8 +126,10 @@ export interface SiteConfig {
   hero: {
     title: string;
     intro: string;
-    image: string;
-    imageAlt: string;
+    /** Imagen grande de la portada. Sin ella se pinta un marcador del mismo tamaño. */
+    image?: string;
+    /** Descripción de la imagen. Obligatoria en cuanto defines `image`. */
+    imageAlt?: string;
     ctas: NavItem[];
   };
 
@@ -129,11 +142,7 @@ export interface SiteConfig {
     titleMaxLength: number;
     /** Las descripciones más largas se recortan por palabra. */
     descriptionMaxLength: number;
-    /**
-     * Rutas sin frontmatter que deben quedar fuera del sitemap.
-     * `/componentes` se compila para generar `guia-componentes.html` y se
-     * borra al terminar el build, así que nunca debe entrar en el índice.
-     */
+    /** Rutas sin frontmatter que deben quedar fuera del sitemap. */
     excludeFromSitemap: string[];
     /** Rutas que robots.txt desaconseja rastrear. */
     robotsDisallow: string[];
@@ -158,12 +167,17 @@ export const site: SiteConfig = {
   homeDescription:
     'Diseñadora UX especializada en productos digitales, investigación cualitativa y sistemas de diseño.',
 
-  email: 'hola@marialopez.ux',
+  email: 'hola@elenafomo.com',
 
-  avatar: 'src/assets/elena-avatar.webp',
+  avatar: 'src/assets/avatar-placeholder.png',
   ogImage: '/og/default.png',
   themeColor: { light: '#fafafa', dark: '#0a0a0a' },
-  remoteImageHosts: ['images.unsplash.com'],
+  // Vacío: la plantilla no carga ninguna imagen de fuera. Añade aquí el host
+  // ('images.unsplash.com', 'res.cloudinary.com'…) solo si usas imágenes remotas.
+  remoteImageHosts: [],
+
+  // La licencia gratuita obliga a dejarlo en `true`. Ver LICENSE.md, artículo 3.
+  showCredit: true,
 
   nav: [
     { href: '/acerca-de', label: 'Acerca de', icon: 'ph:user', variant: 'secondary' },
@@ -196,9 +210,10 @@ export const site: SiteConfig = {
     title: 'Diseño experiencias digitales centradas en las personas',
     intro:
       'Especializada en diseño de producto, investigación cualitativa y sistemas de diseño. Ayudo a equipos a construir interfaces claras, coherentes y escalables.',
-    image:
-      'https://images.unsplash.com/photo-1497215728101-856f4ea42174?w=1200&q=80&fit=crop',
-    imageAlt: 'Espacio de trabajo minimalista con ordenador y plantas',
+    // Pon aquí tu imagen ('src/assets/mi-foto.jpg') y descríbela en `imageAlt`.
+    // Mientras no la definas, la portada muestra un marcador del mismo tamaño.
+    image: undefined,
+    imageAlt: undefined,
     ctas: [
       { href: '/acerca-de', label: 'Acerca de', icon: 'ph:user', variant: 'secondary' },
       { href: '/servicios', label: 'Servicios', icon: 'ph:briefcase', variant: 'secondary' },
@@ -229,7 +244,7 @@ export const site: SiteConfig = {
   seo: {
     titleMaxLength: 60,
     descriptionMaxLength: 160,
-    excludeFromSitemap: ['/404', '/componentes'],
+    excludeFromSitemap: ['/404'],
     robotsDisallow: [],
   },
 };

@@ -6,7 +6,7 @@ updated: 2024-12-01
 
 ## Responsable del tratamiento
 
-El responsable del tratamiento de los datos personales es Elena Fomo, con correo electrónico [hola@marialopez.ux](mailto:hola@marialopez.ux).
+El responsable del tratamiento de los datos personales es Elena Fomo, con correo electrónico [hola@elenafomo.com](mailto:hola@elenafomo.com).
 
 ## Datos que recopilamos
 
@@ -26,7 +26,7 @@ Los datos técnicos mencionados se utilizan únicamente para:
 
 ## Tus derechos
 
-Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad escribiendo a [hola@marialopez.ux](mailto:hola@marialopez.ux).
+Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad escribiendo a [hola@elenafomo.com](mailto:hola@elenafomo.com).
 
 > "La privacidad no es un lujo, es un derecho."
 

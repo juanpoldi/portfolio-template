@@ -6,6 +6,7 @@ import ContentHeader from '../../components/ContentHeader.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import ProseContent from '../../components/ProseContent.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
+import CoverPlaceholder from '../../components/CoverPlaceholder.astro';
 import { getPublishedProjects } from '../../lib/projects';
 import { categoryLabel } from '@config';
 import { withBase } from '../../lib/url';
@@ -56,13 +57,19 @@ const label = categoryLabel(entry.data.category);
     </ContentHeader>
 
     <figure class="featured-image">
-      <Image
-        src={entry.data.cover}
-        alt={entry.data.coverAlt}
-        width={1200}
-        height={900}
-        loading="eager"
-      />
+      {
+        entry.data.cover ? (
+          <Image
+            src={entry.data.cover}
+            alt={entry.data.coverAlt ?? `Portada de ${entry.data.title}`}
+            width={1200}
+            height={900}
+            loading="eager"
+          />
+        ) : (
+          <CoverPlaceholder ratio="4 / 3" />
+        )
+      }
     </figure>
 
     <ProseContent>

@@ -2,8 +2,6 @@
 title: Tokens y Componentes Accesibles
 description: Definición de tokens semánticos y componentes accesibles para una plataforma de educación online.
 category: sistemas
-cover: https://images.unsplash.com/photo-1501504905252-473c47e087f8?w=1200&q=80&fit=crop
-coverAlt: Escritorio junto a una ventana con un portátil, un cuaderno abierto con bolígrafo y una taza de café
 date: 2024-10-30
 tags: [tokens, accesibilidad, componentes]
 draft: false
@@ -59,7 +57,7 @@ Ejemplo de estructura de tokens para estados de retroalimentación:
 - [x] Cumplimiento AA en todo el producto.
 - [ ] Certificación de accesibilidad externa.
 
-![Tabla de tokens en Figma](https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=1200&q=80&fit=crop)
+<!-- Tu captura aquí: ![Tabla de tokens en Figma](../../assets/mi-captura.jpg) -->
 
 ---
 

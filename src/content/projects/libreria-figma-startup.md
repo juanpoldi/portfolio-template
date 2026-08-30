@@ -2,8 +2,6 @@
 title: Librería Figma para Startup
 description: Construcción de una librería Figma escalable para una startup en crecimiento acelerado.
 category: sistemas
-cover: https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=1200&q=80&fit=crop
-coverAlt: Icono tridimensional de una aplicación sobre un fondo azul oscuro
 date: 2024-09-18
 tags: [figma, startup, librería]
 draft: false
@@ -64,7 +62,7 @@ La librería se organiza en páginas temáticas:
 - [x] Reducción del 40 % en tiempo de diseño de pantallas.
 - [ ] Automatizar release notes con plugins.
 
-![Captura de la librería Figma](https://images.unsplash.com/photo-1558655146-d09347e92766?w=1200&q=80&fit=crop)
+<!-- Tu captura aquí: ![Captura de la librería Figma](../../assets/mi-captura.jpg) -->
 
 ---
 

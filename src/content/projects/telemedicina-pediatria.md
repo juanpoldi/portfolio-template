@@ -2,8 +2,6 @@
 title: Telemedicina Pediátrica
 description: Diseño de una plataforma de telemedicina para pediatría, priorizando la confianza de las familias y la claridad del flujo.
 category: producto
-cover: https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1200&q=80&fit=crop
-coverAlt: Profesional sanitario con bata blanca y estetoscopio consultando un teléfono móvil
 date: 2024-07-05
 tags: [salud, telemedicina, accesibilidad]
 draft: false
@@ -59,7 +57,7 @@ function WaitingRoom({ appointment }: { appointment: Appointment }) {
 - [x] Reducción del 30 % en ausencias.
 - [ ] Ampliar a especialidades pediátricas.
 
-![Sala de espera virtual](https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=1200&q=80&fit=crop)
+<!-- Tu captura aquí: ![Sala de espera virtual](../../assets/mi-captura.jpg) -->
 
 ---
 

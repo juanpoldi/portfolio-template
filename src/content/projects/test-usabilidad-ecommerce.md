@@ -2,8 +2,6 @@
 title: Test de Usabilidad en E-commerce
 description: Evaluación de usabilidad remota para rediseñar el checkout de una tienda online de electrónica.
 category: investigacion
-cover: https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1200&q=80&fit=crop
-coverAlt: Clienta pagando con el móvil en el mostrador de una tienda mientras la atiende un dependiente
 date: 2024-09-08
 tags: [ecommerce, usabilidad, checkout]
 draft: false
@@ -57,7 +55,7 @@ El análisis identificó tres problemas de severidad alta:
 - [x] Simplificar formulario con autocompletado.
 - [ ] Testar nuevo checkout con usuarios reales.
 
-![Sesión de test remoto](https://images.unsplash.com/photo-1553877522-43269d4ea984?w=1200&q=80&fit=crop)
+<!-- Tu captura aquí: ![Sesión de test remoto](../../assets/mi-captura.jpg) -->
 
 ---
 

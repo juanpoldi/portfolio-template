@@ -20,23 +20,40 @@ const seoFields = {
 
 const projects = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
-  schema: z.object({
-    title: z.string(),
-    description: z.string(),
-    /** Slug de la URL. Si se omite, se usa el nombre del archivo. */
-    slug: z.string().optional(),
-    category: z.enum(['producto', 'investigacion', 'sistemas']),
-    cover: z.string(),
-    /** Texto alternativo de la portada. Obligatorio por accesibilidad y SEO. */
-    coverAlt: z.string(),
-    date: z.date(),
-    /** Fecha de la última revisión. Alimenta `article:modified_time`. */
-    updated: z.date().optional(),
-    tags: z.array(z.string()).optional(),
-    draft: z.boolean().default(false),
-    order: z.number().optional(),
-    ...seoFields,
-  }),
+  schema: z
+    .object({
+      title: z.string(),
+      description: z.string(),
+      /** Slug de la URL. Si se omite, se usa el nombre del archivo. */
+      slug: z.string().optional(),
+      category: z.enum(['producto', 'investigacion', 'sistemas']),
+      /**
+       * Portada del proyecto. Si se omite, se pinta un marcador en su lugar y
+       * el build no falla: así se puede empezar un caso de estudio antes de
+       * tener la imagen.
+       */
+      cover: z.string().optional(),
+      /** Texto alternativo de la portada. Obligatorio en cuanto hay `cover`. */
+      coverAlt: z.string().optional(),
+      date: z.date(),
+      /** Fecha de la última revisión. Alimenta `article:modified_time`. */
+      updated: z.date().optional(),
+      tags: z.array(z.string()).optional(),
+      draft: z.boolean().default(false),
+      order: z.number().optional(),
+      ...seoFields,
+    })
+    /*
+     * `coverAlt` es opcional en el tipo pero obligatorio en cuanto hay portada.
+     * Se valida aquí y no con un `alt` por defecto en el componente porque un
+     * texto alternativo generado ("Portada de X") es ruido para quien usa un
+     * lector de pantalla: mejor que el build pare y lo escribas tú.
+     */
+    .refine((data) => !data.cover || Boolean(data.coverAlt), {
+      message:
+        'Falta `coverAlt`: si defines una portada, tienes que describirla para lectores de pantalla.',
+      path: ['coverAlt'],
+    }),
 });
 
 const pages = defineCollection({

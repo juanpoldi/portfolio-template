@@ -2,8 +2,6 @@
 title: Documentación de Diseño
 description: Rediseño de la documentación de un design system para mejorar su descubrimiento y adopción entre desarrolladores y diseñadores.
 category: sistemas
-cover: https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1200&q=80&fit=crop
-coverAlt: Portátil mostrando un editor de código con resaltado de sintaxis sobre fondo oscuro
 date: 2024-08-05
 tags: [documentación, design system, adopción]
 draft: false
@@ -66,7 +64,7 @@ Snippet funcional listo para copiar.
 - [x] Aumento del 70 % en uso de la documentación.
 - [ ] Integrar ejemplos interactivos en Storybook.
 
-![Vista de documentación de componente](https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=1200&q=80&fit=crop)
+<!-- Tu captura aquí: ![Vista de documentación de componente](../../assets/mi-captura.jpg) -->
 
 ---
 

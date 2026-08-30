@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Badge from './Badge.astro';
+import CoverPlaceholder from './CoverPlaceholder.astro';
 import { categoryLabel } from '@config';
 
 interface Props {
@@ -8,7 +9,8 @@ interface Props {
   description: string;
   /** Identificador de la categoría: 'investigacion'. La etiqueta se deriva. */
   category: string;
-  cover: string;
+  /** Portada. Sin ella se pinta un marcador del mismo tamaño. */
+  cover?: string;
   /** Texto alternativo de la portada. Si falta, se describe por el título. */
   coverAlt?: string;
   href: string;
@@ -22,18 +24,25 @@ const label = categoryLabel(category);
 ---
 
 <a class="project-card" href={href} data-category={category}>
-  <Image
-    class="project-card__image"
-    src={cover}
-    alt={coverAlt ?? `Portada de ${title}`}
-    width={800}
-    height={600}
-    widths={[320, 480, 640, 800]}
-    sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"
-    loading="lazy"
-    decoding="async"
-  />
-  <span class="project-card__overlay" aria-hidden="true"></span>
+  {
+    cover ? (
+      <Image
+        class="project-card__image"
+        src={cover}
+        alt={coverAlt ?? `Portada de ${title}`}
+        width={800}
+        height={600}
+        widths={[320, 480, 640, 800]}
+        sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"
+        loading="lazy"
+        decoding="async"
+      />
+    ) : (
+      <CoverPlaceholder fill />
+    )
+  }
+  {/* El velo solo hace falta sobre una foto: el marcador ya tiene contraste. */}
+  {cover && <span class="project-card__overlay" aria-hidden="true" />}
   <Badge class="project-card__badge" label={label} variant="transparent" />
   <div class="project-card__content">
     <h3 class="project-card__title">{title}</h3>

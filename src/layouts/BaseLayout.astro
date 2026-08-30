@@ -40,11 +40,8 @@ interface Props {
   breadcrumbs?: BreadcrumbItem[];
   itemList?: ItemListEntry[];
   currentPath?: string;
-  /**
-   * `guia` es la de `componentes.astro`: cabecera reducida al cambio de tema y
-   * sin pie, porque ese HTML se lee como catálogo, no como página del sitio.
-   */
-  variant?: 'home' | 'internal' | 'guia';
+  /** `home` abre con el Hero; el resto de páginas, con el Header. */
+  variant?: 'home' | 'internal';
 }
 
 const {
@@ -135,7 +132,7 @@ const {
       variant === 'home' ? (
         <Hero />
       ) : (
-        <Header homeLink={variant !== 'guia'} nav={variant !== 'guia'} />
+        <Header />
       )
     }
 
@@ -143,6 +140,6 @@ const {
       <slot />
     </main>
 
-    {variant !== 'guia' && <Footer currentPath={currentPath} />}
+    <Footer currentPath={currentPath} />
   </body>
 </html>

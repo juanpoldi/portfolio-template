@@ -2,8 +2,6 @@
 title: Marketplace Sostenible
 description: Diseño de experiencia para un marketplace de productos eco-friendly, desde descubrimiento hasta checkout.
 category: producto
-cover: https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=1200&q=80&fit=crop
-coverAlt: Manos sosteniendo un puñado de tierra con un pequeño brote verde sobre un suelo de hojas
 date: 2024-09-20
 tags: [marketplace, ecommerce, sostenibilidad]
 draft: false
@@ -56,7 +54,7 @@ Cada ficha de producto incluye un resumen de impacto con iconografía clara y un
 - [x] Reducción del 22 % en abandono de carrito.
 - [ ] Integrar calculadora de huella de carbono.
 
-![Mockup de ficha de producto](https://images.unsplash.com/photo-1532453288672-3a27e9be9efd?w=1200&q=80&fit=crop)
+<!-- Tu captura aquí: ![Mockup de ficha de producto](../../assets/mi-captura.jpg) -->
 
 ---
 

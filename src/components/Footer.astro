@@ -43,10 +43,25 @@ const links = site.legalLinks.map((link) => ({ ...link, href: withBase(link.href
       }
     </nav>
   </div>
-  <p class="site-footer__credit">
-    Creado por <a href="https://www.juanpol.dev" target="_blank" rel="noopener noreferrer">Juanpol</a> y la{' '}
-    <a href="https://www.uxfomo.com" target="_blank" rel="noopener noreferrer">Comunidad UX Fomo</a>.
-  </p>
+  {
+    /*
+     * Crédito de la plantilla. La licencia gratuita obliga a mantenerlo
+     * (LICENSE.md, artículo 3); desactivarlo requiere licencia Pro.
+     */
+    site.showCredit && (
+      <p class="site-footer__credit">
+        Creado por{' '}
+        <a href="https://www.juanpol.dev" target="_blank" rel="noopener noreferrer">
+          Juanpol
+        </a>{' '}
+        y la{' '}
+        <a href="https://www.uxfomo.com" target="_blank" rel="noopener noreferrer">
+          Comunidad UX Fomo
+        </a>
+        .
+      </p>
+    )
+  }
 </footer>
 
 <style>

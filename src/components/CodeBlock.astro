@@ -25,12 +25,21 @@ const lines = code.replace(/\n$/, '').split('\n');
 </figure>
 
 <style>
+  /*
+   * El bloque se queda oscuro en los dos temas: un editor claro y otro oscuro
+   * en la misma página distraen más de lo que ayudan. Pero oscuro con los
+   * neutrales del sitio, no con los de otro sistema: los grises de GitHub que
+   * había antes tiran a azul y desentonan con el resto de la paleta.
+   *
+   * Por eso usa `--neutral-*` directamente y no los tokens semánticos: estos
+   * cambian con el tema y el bloque no debe hacerlo.
+   */
   .codeblock {
     margin: 0;
     border-radius: var(--radius-md);
     overflow: hidden;
-    border: 1px solid var(--border);
-    background-color: #0d1117;
+    border: 1px solid var(--neutral-800);
+    background-color: var(--neutral-950);
   }
 
   .codeblock__filename {
@@ -38,30 +47,20 @@ const lines = code.replace(/\n$/, '').split('\n');
     align-items: center;
     gap: var(--space-2);
     padding: var(--space-2) var(--space-4);
-    background-color: #161b22;
-    border-bottom: 1px solid var(--border);
+    background-color: var(--neutral-900);
+    border-bottom: 1px solid var(--neutral-800);
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 0.75rem;
-    color: #8b949e;
+    color: var(--neutral-400);
   }
 
+  /* Los tres puntos son un guiño a la barra de una ventana, no un semáforo:
+     en gris no compiten con el código, que es lo que hay que leer. */
   .codeblock__dot {
     width: 10px;
     height: 10px;
     border-radius: 50%;
-    background-color: #30363d;
-  }
-
-  .codeblock__filename .codeblock__dot:nth-child(1) {
-    background-color: #f85149;
-  }
-
-  .codeblock__filename .codeblock__dot:nth-child(2) {
-    background-color: #d29922;
-  }
-
-  .codeblock__filename .codeblock__dot:nth-child(3) {
-    background-color: #3fb950;
+    background-color: var(--neutral-700);
   }
 
   .codeblock__pre {
@@ -71,8 +70,8 @@ const lines = code.replace(/\n$/, '').split('\n');
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 0.8125rem;
     line-height: 1.7;
-    color: #c9d1d9;
-    background-color: #0d1117;
+    color: var(--neutral-200);
+    background-color: var(--neutral-950);
   }
 
   .codeblock__line {

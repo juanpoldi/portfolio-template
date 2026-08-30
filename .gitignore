@@ -23,5 +23,5 @@ pnpm-debug.log*
 # jetbrains setting folder
 .idea/
 
-# generated standalone style-guide (not published)
-guia-componentes.html
+# notas de negocio: no viajan al repo público
+privado/

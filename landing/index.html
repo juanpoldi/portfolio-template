@@ -51,6 +51,7 @@
         "inLanguage": "es",
         "description": "Plantilla de portfolio en Astro 7, de salida estática y en español, para diseñadores UX que quieren publicar sus casos de estudio sin programar.",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+        "license": "Portfolio UX Community License 1.0",
         "author": [
           { "@type": "Person", "name": "Juanpol", "url": "https://www.juanpol.dev" },
           { "@type": "Organization", "name": "Comunidad UX Fomo", "url": "https://www.uxfomo.com" }
@@ -115,7 +116,7 @@
             "name": "¿Qué licencia tiene?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Aún no hay licencia pública. Hasta que se publique, todos los derechos están reservados."
+              "text": "Portfolio UX Community License 1.0, gratuita y con el código a la vista. Puedes publicar tu portfolio con ella y cobrar por tu trabajo, también el de un cliente, y modificar lo que quieras. No puedes revenderla ni redistribuirla como plantilla."
             }
           },
           {
@@ -123,7 +124,7 @@
             "name": "¿Se puede quitar el crédito del pie?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "El pie cita a Juanpol y a la Comunidad UX Fomo. Qué se puede cambiar lo dirá la licencia cuando se publique."
+              "text": "En la versión gratuita no: el crédito a Juanpol y a la Comunidad UX Fomo es lo que pagas por usarla sin pagar. Está en site.config.ts como showCredit y desactivarlo requiere licencia Pro."
             }
           },
           {
@@ -430,7 +431,7 @@
                 </svg>
               </div>
               <h3 class="text-h3">Guía de componentes</h3>
-              <p>Catálogo HTML autónomo: props, ejemplo y previsualización. Se abre con doble clic.</p>
+              <p>Tokens y componentes en HTML estático: props, ejemplo y previsualización. Se abre con doble clic.</p>
               <div class="mock guide-mini" aria-hidden="true">
                 <span class="guide-mini__btn">Botón</span>
                 <pre class="guide-mini__props">href: string
@@ -682,11 +683,11 @@ v22.14.0
                     d="M213.66 82.34l-56-56A8 8 0 0 0 152 24H56a16 16 0 0 0-16 16v176a16 16 0 0 0 16 16h144a16 16 0 0 0 16-16V88a8 8 0 0 0-2.34-5.66M160 51.31 188.69 80H160Z"
                   />
                 </svg>
-                <span class="doc-card__name">guia-componentes.html</span>
+                <span class="doc-card__name">guia-componentes/</span>
               </div>
               <p class="text-small">
-                Catálogo del sistema de diseño. Se abre con doble clic, sin servidor ni conexión. Se
-                regenera en cada <code>npm run build</code>.
+                Catálogo del sistema de diseño: tokens y componentes. Se abre con doble clic, sin
+                compilar, sin servidor y sin conexión.
               </p>
               <div class="guide-preview" aria-hidden="true">
                 <div class="guide-preview__toc">
@@ -833,15 +834,17 @@ v22.14.0
             <details class="reveal">
               <summary>¿Qué licencia tiene?</summary>
               <p>
-                Aún no hay licencia pública. Hasta que se publique, todos los derechos están
-                reservados.
+                Portfolio UX Community License 1.0, gratuita y con el código a la vista. Puedes
+                publicar tu portfolio con ella y cobrar por tu trabajo, también el de un cliente, y
+                modificar lo que quieras. No puedes revenderla ni redistribuirla como plantilla.
               </p>
             </details>
             <details class="reveal">
               <summary>¿Se puede quitar el crédito del pie?</summary>
               <p>
-                El pie cita a Juanpol y a la Comunidad UX Fomo. Qué se puede cambiar lo dirá la
-                licencia cuando se publique.
+                En la versión gratuita no: el crédito a Juanpol y a la Comunidad UX Fomo es lo que
+                pagas por usarla sin pagar. Está en <code>site.config.ts</code> como
+                <code>showCredit</code> y desactivarlo requiere licencia Pro.
               </p>
             </details>
             <details class="reveal">
@@ -896,7 +899,8 @@ v22.14.0
           </div>
           <p class="text-xs download-fine reveal">
             Te llevas la plantilla en Astro 7, 13 casos de ejemplo, documentación en español y la
-            guía de componentes. Requiere Node.js 22.12 o superior. Licencia: aún sin publicar.
+            guía de componentes. Requiere Node.js 22.12 o superior. Licencia: Portfolio UX Community
+            License 1.0 — gratis, uso comercial permitido, sin reventa.
           </p>
         </div>
       </section>
@@ -1019,7 +1023,7 @@ v22.14.0
           <a href="https://www.juanpol.dev" rel="noopener noreferrer">Juanpol</a>
           y la
           <a href="https://www.uxfomo.com" rel="noopener noreferrer">Comunidad UX Fomo</a>.
-          Licencia aún sin publicar.
+          Portfolio UX Community License 1.0.
         </p>
       </div>
     </footer>
@@ -1029,9 +1033,9 @@ v22.14.0
 </html>
 <!--
   Pendientes
-  - URL del repositorio (clonar, ZIP, botones Descargar, pie)
+  - URL del repositorio (clonar, ZIP, botones Descargar, pie) — al publicarlo,
+    enlazar también LICENSE.md desde la FAQ y el pie
   - Contacto de soporte
-  - Licencia
   - Precio de los encargos de soporte
   - Vídeos / tutoriales y aviso de publicación
   - URL canónica y og:image absolutas de esta landing
