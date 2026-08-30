@@ -25,6 +25,8 @@ Si faltan datos **obligatorios** (`dominio`, `nombre`, `email`), pregúntalos **
 
 Rellena todos los campos con los datos recibidos, respetando la interfaz `SiteConfig` y **conservando los comentarios explicativos** del archivo.
 
+`siteName` sale de `nombre_portfolio`; si el formulario no lo trae, usa el mismo valor que `nombre`. Es el título de la home y el sufijo del resto de páginas, así que conviene que sea corto.
+
 Al poner `avatar`, `icon`, `hero.image` u `ogImage`: si alguna es una URL remota, extrae su dominio y **añádelo a `remoteImageHosts`** si no está. Olvidarlo rompe el build.
 
 `avatar` e `icon` admiten también un archivo de `src/assets/` (`'src/assets/avatar.jpg'`), que es lo recomendable: de ahí salen el favicon y los iconos de móvil, y una ruta local no depende de un servidor ajeno. Si el formulario da una ruta de `public/`, avisa: el build falla a propósito, porque de `public/` no se pueden generar los tamaños del icono.

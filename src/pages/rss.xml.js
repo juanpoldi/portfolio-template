@@ -8,7 +8,7 @@ export async function GET(context) {
   const siteUrl = context.site ? new URL(basePath, context.site).toString() : context.site;
 
   return rss({
-    title: `${site.tagline} — ${site.name}`,
+    title: site.siteName,
     description: site.description,
     site: siteUrl,
     trailingSlash: false,

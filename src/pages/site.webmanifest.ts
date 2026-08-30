@@ -16,8 +16,8 @@ import { icons } from '../lib/brand';
  */
 export const GET: APIRoute = () => {
   const manifest = {
-    name: `${site.tagline} — ${site.name}`,
-    short_name: site.shortName ?? site.name,
+    name: site.siteName,
+    short_name: site.shortName ?? site.siteName,
     description: site.description,
     lang: site.lang,
     id: '/',

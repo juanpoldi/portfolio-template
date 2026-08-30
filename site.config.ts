@@ -64,15 +64,22 @@ export interface SiteConfig {
 
   // ─── Identidad ──────────────────────────────────────────────────────
   name: string;
+  /**
+   * Nombre del portfolio. Es el título de la home, el sufijo del resto de
+   * páginas y el nombre de la marca en `og:site_name`, los datos
+   * estructurados, el manifiesto y el RSS. Puede ser distinto de `name`
+   * (la persona) cuando el portfolio tiene nombre propio.
+   */
+  siteName: string;
   /** Profesión. Alimenta el `jobTitle` de los datos estructurados. */
   role: string;
-  /** Título de la home y parte del `og:site_name`. */
+  /** Descriptor corto del portfolio. Queda a mano para tus textos; no alimenta ninguna etiqueta. */
   tagline: string;
   /** Descripción del pie de página y respaldo del SEO. */
   description: string;
   /** Meta description específica de la home. */
   homeDescription: string;
-  /** Nombre corto para el acceso directo del móvil. Por defecto, `name`. Android corta sobre los 12 caracteres. */
+  /** Nombre corto para el acceso directo del móvil. Por defecto, `siteName`. Android corta sobre los 12 caracteres. */
   shortName?: string;
 
   // ─── Contacto ───────────────────────────────────────────────────────
@@ -160,6 +167,7 @@ export const site: SiteConfig = {
   locale: 'es_ES',
 
   name: 'Elena Fomo',
+  siteName: 'Elena Fomo',
   role: 'Diseñadora UX',
   tagline: 'Portfolio UX',
   description:

@@ -38,6 +38,7 @@ Copia este bloque, rellénalo y pásaselo al agente (o tenlo al lado mientras ed
 # ─── Obligatorio ────────────────────────────────────────────────
 dominio: https://tudominio.com    # dónde vas a publicarlo; sin barra final ni subcarpeta (ver «Tu dominio»)
 nombre: Tu Nombre
+nombre_portfolio: Tu Nombre       # el título de la home y el sufijo del resto; puede ser distinto de «nombre»
 email: hola@tudominio.com
 
 # ─── Opcional ───────────────────────────────────────────────────
@@ -45,7 +46,7 @@ nombre_corto:                     # para el acceso directo del móvil; Android c
 
 # ─── Identidad ──────────────────────────────────────────────────
 rol: Diseñador UX                 # tu profesión; aparece en los datos estructurados
-tagline: Portfolio UX             # título de la home
+tagline: Portfolio UX             # descriptor corto; a mano para tus textos, no alimenta ninguna etiqueta
 descripcion: >                    # pie de página y respaldo SEO (máx. 160 caracteres)
   Diseñador UX enfocado en productos digitales claros y accesibles.
 descripcion_home: >               # meta description de la home (máx. 160 caracteres)

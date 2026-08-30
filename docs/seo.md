@@ -36,7 +36,7 @@ Todo se genera en `src/components/Seo.astro`. `BaseLayout.astro` solo le pasa la
 
 | Campo | Obligatorio | Origen | Uso |
 |---|---|---|---|
-| `title` | Sí | Frontmatter | Título visible y base del `<title>`. |
+| `title` | Sí | Frontmatter | Título visible y base del `<title>`. La home es la excepción: usa `siteName` de la configuración. |
 | `description` | Sí | Frontmatter | Meta description. |
 | `seoTitle` | No | Frontmatter | Título alternativo solo para buscadores y redes. |
 | `seoDescription` | No | Frontmatter | Descripción alternativa solo para buscadores. |
@@ -55,13 +55,15 @@ Todo se genera en `src/components/Seo.astro`. `BaseLayout.astro` solo le pasa la
 
 Lo que no depende de la página (nombre, rol, correo, redes, idioma, colores) sale de `site.config.ts`.
 
+**El nombre del portfolio** vive en `siteName`. Es el título de la home, el sufijo del resto de páginas, el `og:site_name`, el `name` del `WebSite` de Schema.org, el nombre del manifiesto y el título del RSS: una sola marca repetida en todas las señales, que es lo que permite a buscadores y modelos identificar el sitio. Es distinto de `name`, que es la persona y alimenta `author` y la `Person` de los datos estructurados.
+
 ---
 
 ## 3. Cómo se resuelve cada etiqueta
 
 | Etiqueta | Regla |
 |---|---|
-| `<title>` | `seoTitle` o `title`, más el sufijo `— <nombre>`, recortado a 60 caracteres. |
+| `<title>` | `seoTitle` o `title`, más el sufijo `- <nombre del portfolio>`, recortado a 60 caracteres. El sufijo se omite si el título ya contiene ese nombre, que es lo que deja la home solo con el nombre del portfolio. |
 | `description` | `seoDescription` o `description`, recortada a 160. |
 | `canonical` | Dominio + ruta, sin barra final. **Se omite** si la página es `noindex`. |
 | `robots` | `index, follow`, o `noindex, follow` si `noindex: true` o `sitemap: false`. |
@@ -70,7 +72,7 @@ Lo que no depende de la página (nombre, rol, correo, redes, idioma, colores) sa
 | `og:type` | `article` en proyectos, `website` en el resto. |
 | `theme-color` | `themeColor` de la configuración, sincronizado con el tema activo. |
 | favicon e iconos | Generados en cada compilación a partir de `avatar` (o de `icon`, si lo defines): PNG de 32 px para la pestaña, 180 px para iOS, y 192 y 512 px para el manifiesto. No hay archivos que sustituir en `public/`. |
-| `manifest` | `/site.webmanifest`, generado por `src/pages/site.webmanifest.ts`: nombre, descripción, colores del tema e iconos. Es lo que lee Android al añadir el sitio a la pantalla de inicio. |
+| `manifest` | `/site.webmanifest`, generado por `src/pages/site.webmanifest.ts`: nombre del portfolio, descripción, colores del tema e iconos. Es lo que lee Android al añadir el sitio a la pantalla de inicio. |
 
 **Sobre el recorte.** Los límites viven en `seo.titleMaxLength` y `seo.descriptionMaxLength`. El recorte respeta las palabras: corta en el último espacio y añade `…`. Aun así es **silencioso**, así que no lo uses como red: escribe los textos a medida.
 
@@ -92,7 +94,7 @@ Lo que no depende de la página (nombre, rol, correo, redes, idioma, colores) sa
 
 | Esquema | Dónde | Contenido |
 |---|---|---|
-| `WebSite` | Todas | URL, nombre, idioma, editor |
+| `WebSite` | Todas | URL, nombre del portfolio (`siteName`), idioma, editor |
 | `Person` | Todas | Nombre, `jobTitle`, correo, avatar, ubicación y `sameAs` a tus redes |
 | `CreativeWork` | Proyectos | Autor, fechas, categoría, keywords, imagen |
 | `ProfilePage` | `/acerca-de` | Apunta a la `Person` |
@@ -140,6 +142,8 @@ Los borradores (`draft: true`) también quedan fuera del sitemap, y además no g
 
 Para que funcione, rellena `socials` en `site.config.ts`: sin `sameAs` no hay nada que enlazar.
 
+**Un solo nombre.** El portfolio se presenta con el mismo nombre (`siteName`) en el `<title>`, el `og:title`, el `og:site_name`, el `WebSite` de Schema.org, el manifiesto y el RSS. Un motor generativo reconoce una entidad por repetición coherente: si cada canal la llama de una forma —o si el nombre viene mezclado con un descriptor— la señal se diluye. Por eso el título de la home es el nombre a secas, sin sufijo ni añadidos, y el resto de páginas lo llevan al final: `Acerca de - Elena Fomo`.
+
 **Entidades y semántica.** La home declara un `ItemList` con todos los proyectos publicados: su título, su URL y su tema (`about`). Es un índice legible por máquina de todo el portfolio, y hace el trabajo que antes repartían las páginas de categoría — con la ventaja de que un motor generativo lo lee de una sola pasada. Cada proyecto aporta además su propio `about` (categoría) y `keywords` (tags), y los breadcrumbs declaran la jerarquía `Inicio > Proyecto`.
 
 > Los filtros de la home son fragmentos (`/#investigacion`) y Google los normaliza: no son URLs indexables ni deben declararse como tales. Por eso el breadcrumb tiene dos niveles y no tres — el visible y el del `BreadcrumbList` coinciden, que es lo que pide Google.
@@ -152,7 +156,7 @@ Para que funcione, rellena `socials` en `site.config.ts`: sin `sameAs` no hay na
 
 | Archivo | Responsabilidad |
 |---|---|
-| `site.config.ts` | Dominio, identidad, redes, idioma, límites SEO y exclusiones. |
+| `site.config.ts` | Dominio, identidad (`siteName` para el portfolio, `name` para la persona), redes, idioma, límites SEO y exclusiones. |
 | `src/components/Seo.astro` | Genera todas las etiquetas y el JSON-LD. |
 | `src/layouts/BaseLayout.astro` | Incluye `<Seo>`, el idioma y el tema. |
 | `src/content.config.ts` | Campos SEO admitidos en el frontmatter. |
@@ -170,7 +174,7 @@ Para que funcione, rellena `socials` en `site.config.ts`: sin `sameAs` no hay na
 
 ## 8. Antes de publicar
 
-- [ ] El `<title>` tiene sentido y no llega a 60 caracteres.
+- [ ] El `<title>` tiene sentido y no llega a 60 caracteres, contando el sufijo ` - <nombre del portfolio>`.
 - [ ] La meta description es única y ronda los 150–160.
 - [ ] `coverAlt` describe la imagen, no el proyecto.
 - [ ] Si es un caso destacado, tiene `ogImage` propia de 1200×630.

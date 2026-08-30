@@ -89,8 +89,11 @@ function truncate(text: string, max: number): string {
 
 // ── Título y descripción ───────────────────────────────────────────────
 const rawTitle = seoTitle ?? title;
-// El sufijo no se repite si el título ya menciona el nombre del sitio.
-const withSuffix = rawTitle.includes(site.name) ? rawTitle : `${rawTitle} — ${site.name}`;
+// El sufijo no se repite si el título ya menciona el nombre del portfolio:
+// así la home, cuyo título es ese mismo nombre, no lo repite dos veces.
+const withSuffix = rawTitle.includes(site.siteName)
+  ? rawTitle
+  : `${rawTitle} - ${site.siteName}`;
 const finalTitle = truncate(withSuffix, site.seo.titleMaxLength);
 const finalDescription = truncate(
   seoDescription ?? description,
@@ -127,7 +130,7 @@ const ogImageIsPng = ogImageUrl.endsWith('.png');
 
 const isArticle = pageType === 'CreativeWork';
 const ogType = isArticle ? 'article' : 'website';
-const ogSiteName = `${site.tagline} — ${site.name}`;
+const ogSiteName = site.siteName;
 
 const twitterHandle = site.socials.find((s) => s.handle)?.handle;
 
