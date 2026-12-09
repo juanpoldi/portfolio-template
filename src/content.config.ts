@@ -26,7 +26,7 @@ const projects = defineCollection({
       description: z.string(),
       /** Slug de la URL. Si se omite, se usa el nombre del archivo. */
       slug: z.string().optional(),
-      category: z.enum(['producto', 'investigacion', 'sistemas']),
+      category: z.enum(['product', 'research', 'systems']),
       /**
        * Portada del proyecto. Si se omite, se pinta un marcador en su lugar y
        * el build no falla: así se puede empezar un caso de estudio antes de

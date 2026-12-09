@@ -62,8 +62,38 @@
   --badge-transparent-surface: rgb(10 10 10 / 0.78);
   --badge-fg: var(--white);
 
-  /* Overlay */
+  /* Overlay: el velo del modal. */
   --overlay: rgb(10 10 10 / 0.4);
+
+  /*
+    Sombras. Las únicas del sistema, y solo para lo que flota sobre contenido
+    imprevisible: la isla del crédito puede caer sobre una portada a sangre, y
+    sin elevación no se distinguiría de la página. Dos niveles porque la
+    jerarquía isla < modal tiene que leerse.
+  */
+  --shadow-md: 0 4px 16px rgb(10 10 10 / 0.32);
+  --shadow-lg: 0 16px 48px rgb(10 10 10 / 0.48);
+
+  /*
+    Capas. Antes el 100 de la cabecera era un número suelto en Header.astro;
+    nombrarlo convierte el 90 de la isla en una decisión legible.
+
+    La isla va por debajo de la cabecera: abajo a la derecha no se cruzan casi
+    nunca, pero en un móvil en horizontal pueden tocarse, y lo que no debe
+    quedar tapado es la navegación.
+
+    El modal no está aquí a propósito: `showModal()` lo sube a la top layer,
+    por encima de cualquier z-index del documento.
+  */
+  --z-island: 90;
+  --z-header: 100;
+
+  /*
+    Hueco que el pie reserva para que la isla no se le siente encima. Lo
+    comparten dos componentes, así que vive en un token en vez de en dos
+    números que se desincronizan.
+  */
+  --credit-island-space: 4.5rem;
 }
 
 /* Light mode tokens */
@@ -88,4 +118,8 @@
   --badge-solid-surface: var(--neutral-600);
 
   --overlay: rgb(10 10 10 / 0.35);
+
+  /* Sobre fondo claro la misma opacidad se ve sucia. */
+  --shadow-md: 0 4px 16px rgb(10 10 10 / 0.10);
+  --shadow-lg: 0 16px 48px rgb(10 10 10 / 0.18);
 }

@@ -10,12 +10,12 @@ Este es el punto que no se adivina leyendo el código: crear solo el Markdown no
 
 | Contenido | Envoltorio | URL |
 |---|---|---|
-| `src/content/pages/acerca-de.md` | `src/pages/acerca-de.astro` | `/acerca-de` |
-| `src/content/pages/servicios.md` | `src/pages/servicios.astro` | `/servicios` |
-| `src/content/pages/aviso-legal.md` | `src/pages/legal/aviso-legal.astro` | `/legal/aviso-legal` |
-| `src/content/pages/privacidad.md` | `src/pages/legal/privacidad.astro` | `/legal/privacidad` |
+| `src/content/pages/about.md` | `src/pages/about.astro` | `/about` |
+| `src/content/pages/services.md` | `src/pages/services.astro` | `/services` |
+| `src/content/pages/legal-notice.md` | `src/pages/legal/legal-notice.astro` | `/legal/legal-notice` |
+| `src/content/pages/privacy.md` | `src/pages/legal/privacy.astro` | `/legal/privacy` |
 | `src/content/pages/cookies.md` | `src/pages/legal/cookies.astro` | `/legal/cookies` |
-| `src/content/pages/terminos.md` | `src/pages/legal/terminos.astro` | `/legal/terminos` |
+| `src/content/pages/terms.md` | `src/pages/legal/terms.astro` | `/legal/terms` |
 
 **Solo editar el texto:** abre el `.md` y escribe. No hace falta nada más.
 
@@ -51,7 +51,7 @@ También acepta `seoTitle`, `seoDescription`, `ogImage`, `noindex` y `nofollow` 
 
 ### Paso 2 — El envoltorio
 
-`src/pages/contacto.astro`. Copia `acerca-de.astro` y cambia **dos cosas**:
+`src/pages/contacto.astro`. Copia `about.astro` y cambia **dos cosas**:
 
 ```astro
 ---
@@ -95,7 +95,7 @@ const { Content } = await render(entry);
 1. **El identificador de `getEntry`** debe coincidir exactamente con el nombre del `.md`. Si no coincide, la página lanza «Página no encontrada» al construir.
 2. **`currentPath`** es lo que marca el enlace como activo en el pie. Si te lo saltas, la página funciona pero su enlace nunca aparece resaltado.
 
-> Para una página dentro de una carpeta, como `src/pages/legal/algo.astro`, los imports suben un nivel más: `../../layouts/…`. Copia `legal/privacidad.astro` como plantilla.
+> Para una página dentro de una carpeta, como `src/pages/legal/algo.astro`, los imports suben un nivel más: `../../layouts/…`. Copia `legal/privacy.astro` como plantilla.
 
 ### Paso 3 — Enlázala
 

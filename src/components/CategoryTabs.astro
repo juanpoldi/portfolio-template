@@ -1,8 +1,9 @@
 ---
 import { site } from '@config';
+import { t } from '../i18n';
 
 const categories = [
-  { id: 'all', label: 'Todo' },
+  { id: 'all', label: t.filters.all },
   ...site.categories.map(({ id, label }) => ({ id, label })),
 ];
 ---
@@ -20,7 +21,7 @@ const categories = [
   tabulación en lugar de compartir un `tabindex` móvil: con cuatro filtros se
   llega antes tabulando directamente al que interesa.
 -->
-<div class="category-tabs" role="group" aria-label="Filtrar proyectos por categoría">
+<div class="category-tabs" role="group" aria-label={t.filters.group}>
   {
     categories.map((cat, index) => (
       <button
@@ -38,8 +39,18 @@ const categories = [
 <!--
   El filtro solo se percibía viendo desaparecer tarjetas. Esta región anuncia
   el resultado para quien no lo ve.
+
+  Las dos plantillas del aviso viajan en atributos porque el script se compila
+  aparte y no puede importar los textos: `{count}` y `{category}` se
+  sustituyen al vuelo. Llegan ya traducidas desde src/i18n.
 -->
-<p class="category-tabs__status" role="status" aria-live="polite"></p>
+<p
+  class="category-tabs__status"
+  role="status"
+  aria-live="polite"
+  data-count-one={t.filters.count.one}
+  data-count-many={t.filters.count.many}
+></p>
 
 <script>
   (function () {
@@ -76,11 +87,12 @@ const categories = [
       // Al cargar la página no se anuncia nada: la región solo debe hablar
       // cuando el filtro cambia por una acción de la persona.
       if (announce && status) {
-        const label = selected.textContent?.trim();
-        status.textContent =
-          visible === 1
-            ? `1 proyecto en ${label}.`
-            : `${visible} proyectos en ${label}.`;
+        const label = selected.textContent?.trim() ?? '';
+        const template =
+          (visible === 1 ? status.dataset.countOne : status.dataset.countMany) ?? '';
+        status.textContent = template
+          .replace('{count}', String(visible))
+          .replace('{category}', label);
       }
     }
 
@@ -100,7 +112,7 @@ const categories = [
 
     /**
      * Aplica el filtro que indica el hash. Un hash que no corresponde a ninguna
-     * categoría —`#contenido`, el destino del enlace de salto— se ignora, y el
+     * categoría —`#main`, el destino del enlace de salto— se ignora, y el
      * navegador conserva su comportamiento nativo de anclaje.
      */
     function applyHash(announce: boolean) {

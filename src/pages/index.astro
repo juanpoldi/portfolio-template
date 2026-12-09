@@ -4,6 +4,7 @@ import CategoryTabs from '../components/CategoryTabs.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { getPublishedProjects } from '../lib/projects';
 import { categoryLabel, site } from '@config';
+import { t } from '../i18n';
 
 const projects = await getPublishedProjects();
 
@@ -25,7 +26,7 @@ const itemList = projects.map(({ entry, href }) => ({
   variant="home"
 >
   <section class="container section project-section" aria-labelledby="proyectos-titulo">
-    <h2 id="proyectos-titulo" class="sr-only">Proyectos</h2>
+    <h2 id="proyectos-titulo" class="sr-only">{t.filters.projectsHeading}</h2>
     <CategoryTabs />
     <div class="project-grid">
       {

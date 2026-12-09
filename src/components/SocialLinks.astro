@@ -1,6 +1,7 @@
 ---
 import IconButton from './IconButton.astro';
 import { site, mailto } from '@config';
+import { t } from '../i18n';
 
 interface Props {
   /** Añade el correo electrónico al final de la lista. */
@@ -29,13 +30,13 @@ const links: Link[] = [
     external: true,
   })),
   ...(includeEmail && site.email
-    ? [{ href: mailto, label: 'Correo electrónico', icon: 'ph:envelope-simple', external: false }]
+    ? [{ href: mailto, label: t.contact.email, icon: 'ph:envelope-simple', external: false }]
     : []),
   ...(includePhone && site.phone
     ? [
         {
           href: `tel:${site.phone.replace(/\s+/g, '')}`,
-          label: 'Teléfono',
+          label: t.contact.phone,
           icon: 'ph:phone',
           external: false,
         },
@@ -46,7 +47,7 @@ const links: Link[] = [
 
 {
   links.length > 0 && (
-    <nav class:list={['social-links', className]} aria-label="Redes sociales y contacto">
+    <nav class:list={['social-links', className]} aria-label={t.nav.social}>
       {links.map((link) => (
         <IconButton
           href={link.href}

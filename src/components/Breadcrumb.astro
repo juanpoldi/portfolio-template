@@ -1,6 +1,7 @@
 ---
 import { Icon } from 'astro-icon/components';
 import { withBase } from '../lib/url';
+import { t } from '../i18n';
 
 interface Props {
   /** Título de la página actual. Es el último nivel, sin enlace. */
@@ -10,10 +11,10 @@ interface Props {
 const { title } = Astro.props;
 ---
 
-<nav class="breadcrumb" aria-label="Breadcrumb">
+<nav class="breadcrumb" aria-label={t.nav.breadcrumb}>
   <ol class="breadcrumb__list">
     <li class="breadcrumb__item">
-      <a class="breadcrumb__link" href={withBase('/')}>Inicio</a>
+      <a class="breadcrumb__link" href={withBase('/')}>{t.home.link}</a>
     </li>
     <li class="breadcrumb__item" aria-hidden="true">
       <Icon name="ph:caret-right" class="breadcrumb__separator" />

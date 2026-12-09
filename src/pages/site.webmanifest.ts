@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { site } from '@config';
 import { icons } from '../lib/brand';
+import { baseDir } from '../lib/url';
 
 /**
  * Manifiesto del sitio. Es lo que lee Android al añadir el portfolio a la
@@ -20,9 +21,9 @@ export const GET: APIRoute = () => {
     short_name: site.shortName ?? site.siteName,
     description: site.description,
     lang: site.lang,
-    id: '/',
-    start_url: '/',
-    scope: '/',
+    id: baseDir,
+    start_url: baseDir,
+    scope: baseDir,
     display: 'browser',
     background_color: site.themeColor.light,
     theme_color: site.themeColor.light,

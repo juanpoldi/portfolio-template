@@ -1,16 +1,18 @@
 import type { APIRoute } from 'astro';
 import { site as siteConfig, siteUrl } from '@config';
+import { baseDir, withBase } from '../lib/url';
 
 export const GET: APIRoute = ({ site }) => {
-  const base = site ?? new URL(siteUrl);
-  const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
-  const sitemapUrl = new URL(`${basePath}/sitemap-index.xml`, base).toString();
+  const origin = site ?? new URL(siteUrl);
+  const sitemapUrl = new URL(`${baseDir}sitemap-index.xml`, origin).toString();
 
+  // Las rutas se declaran tal y como se escriben en el contenido, así que aquí
+  // hay que anteponerles la subruta: es la que ve el rastreador.
   const disallow = siteConfig.seo.robotsDisallow
-    .map((path) => `Disallow: ${path}\n`)
+    .map((path) => `Disallow: ${withBase(path)}\n`)
     .join('');
 
-  const body = `User-agent: *\nAllow: /\n${disallow}\nSitemap: ${sitemapUrl}\n`;
+  const body = `User-agent: *\nAllow: ${baseDir}\n${disallow}\nSitemap: ${sitemapUrl}\n`;
 
   return new Response(body, {
     headers: { 'Content-Type': 'text/plain; charset=utf-8' },

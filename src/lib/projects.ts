@@ -7,7 +7,7 @@ export interface PublishedProject {
   entry: CollectionEntry<'projects'>;
   /** Slug único, ya desambiguado frente al resto de proyectos. */
   slug: string;
-  /** Ruta absoluta del sitio: `/proyectos/<slug>`. */
+  /** Ruta absoluta del sitio: `/projects/<slug>`. */
   href: string;
 }
 
@@ -30,7 +30,7 @@ export async function getPublishedProjects(): Promise<PublishedProject[]> {
   return entries
     .map((entry) => {
       const slug = slugs.get(entry.id)!;
-      return { entry, slug, href: withBase(`/proyectos/${slug}`) };
+      return { entry, slug, href: withBase(`/projects/${slug}`) };
     })
     .sort((a, b) => b.entry.data.date.valueOf() - a.entry.data.date.valueOf());
 }

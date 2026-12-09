@@ -88,7 +88,7 @@ export function resolveSlugs(items: SluggableItem[]): Map<string, string> {
       const incumbent = taken.get(base);
       warnOnce(`
 ⚠  Colisión de slug: "${item.id}" y "${incumbent}" quieren la misma URL.
-   Se publica en /proyectos/${slug} para no duplicarla, pero esa URL es frágil:
+   Se publica en /projects/${slug} para no duplicarla, pero esa URL es frágil:
    depende de que "${incumbent}" siga existiendo con ese nombre.
 
    Para fijarla, añade al frontmatter de "${item.id}.md":

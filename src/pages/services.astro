@@ -5,7 +5,7 @@ import ContentHeader from '../components/ContentHeader.astro';
 import ProseContent from '../components/ProseContent.astro';
 import { withBase } from '../lib/url';
 
-const entry = await getEntry('pages', 'servicios');
+const entry = await getEntry('pages', 'services');
 if (!entry) throw new Error('Página no encontrada');
 
 const { Content } = await render(entry);

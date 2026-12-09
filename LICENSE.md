@@ -10,7 +10,7 @@ traducción al inglés. **En caso de discrepancia prevalece la versión en espa�
 ## Resumen en una línea
 
 Puedes publicar tu portfolio con esta plantilla y cobrar por tu trabajo. No
-puedes revender la plantilla, y tienes que dejar el crédito del pie.
+puedes revender la plantilla, y tienes que dejar el crédito de la plantilla.
 
 > El resumen es orientativo y no forma parte de las condiciones. Lo que obliga es
 > el articulado que viene a continuación.
@@ -54,12 +54,13 @@ para cada Sitio adicional que quieras publicar.
 
 ## 3. Condición de atribución
 
-La Plantilla incluye en el pie de página un crédito al Licenciante, gobernado por
-el ajuste `showCredit` de `site.config.ts`.
+La Plantilla incluye un crédito al Licenciante, visible en todas las páginas del
+Sitio, gobernado por el ajuste `showCredit` de `site.config.ts`.
 
 **Debes mantener `showCredit` con el valor `true`**, y no debes ocultar, tapar,
-degradar ni hacer inaccesible ese crédito por ningún otro medio, ya sea CSS,
-JavaScript, atributos de accesibilidad o cualquier técnica equivalente.
+degradar, desplazar fuera del área visible ni hacer inaccesible ese crédito por
+ningún otro medio, ya sea CSS, JavaScript, atributos de accesibilidad o
+cualquier técnica equivalente.
 
 Esta condición **no se aplica** si dispones de una Licencia Pro vigente, que
 autoriza expresamente su desactivación.
@@ -128,7 +129,7 @@ El Licenciante conserva la titularidad y todos los derechos no concedidos
 expresamente aquí, incluido el de distribuir la Plantilla bajo otras condiciones.
 
 Existe o puede existir una **Licencia Pro** de pago con permisos ampliados —entre
-otros, desactivar el crédito del pie—. Sus condiciones son independientes de este
+otros, desactivar el crédito de la plantilla—. Sus condiciones son independientes de este
 documento y, cuando concurran, prevalecen sobre él.
 
 ## 11. Marcas
@@ -183,12 +184,13 @@ for each additional Site.
 
 ## 3. Attribution condition
 
-The Template shows a footer credit to the Licensor, controlled by the
-`showCredit` setting in `site.config.ts`.
+The Template shows a credit to the Licensor on every page of the Site,
+controlled by the `showCredit` setting in `site.config.ts`.
 
-**You must keep `showCredit` set to `true`**, and must not hide, cover, degrade
-or otherwise make that credit inaccessible by any means, including CSS,
-JavaScript, accessibility attributes or any equivalent technique.
+**You must keep `showCredit` set to `true`**, and must not hide, cover, degrade,
+move out of the visible area or otherwise make that credit inaccessible by any
+means, including CSS, JavaScript, accessibility attributes or any equivalent
+technique.
 
 This condition **does not apply** if you hold a valid Pro Licence, which
 expressly permits disabling it.
@@ -254,8 +256,8 @@ consumer rights granted by applicable law.
 The Licensor retains ownership and all rights not expressly granted here,
 including the right to distribute the Template under different terms.
 
-A paid **Pro Licence** with broader permissions — among them disabling the footer
-credit — exists or may exist. Its terms are independent of this document and
+A paid **Pro Licence** with broader permissions — among them disabling the
+template credit — exists or may exist. Its terms are independent of this document and
 prevail over it where both apply.
 
 ## 11. Trademarks

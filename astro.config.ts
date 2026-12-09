@@ -3,7 +3,7 @@ import { join, posix, sep } from 'node:path';
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import icon from 'astro-icon';
-import { site as siteConfig } from './site.config';
+import { site as siteConfig, normalizeBasePath } from './site.config';
 import { resolveSlugs } from './src/lib/slug';
 
 /** Devuelve el bloque de frontmatter de un archivo Markdown. */
@@ -65,19 +65,19 @@ function collectNoindexRoutes(): Set<string> {
 
   const slugs = resolveSlugs(projects);
   for (const project of projects) {
-    if (project.hidden) routes.add(`/proyectos/${slugs.get(project.id)}`);
+    if (project.hidden) routes.add(`/projects/${slugs.get(project.id)}`);
   }
 
   // ── Páginas ──────────────────────────────────────────────────────────
   // Se sirven desde rutas propias, no derivables del nombre del archivo: se
   // declaran aquí junto a su wrapper .astro.
   const pageRoutes: Record<string, string> = {
-    'acerca-de': '/acerca-de',
-    servicios: '/servicios',
-    'aviso-legal': '/legal/aviso-legal',
-    privacidad: '/legal/privacidad',
+    about: '/about',
+    services: '/services',
+    'legal-notice': '/legal/legal-notice',
+    privacy: '/legal/privacy',
     cookies: '/legal/cookies',
-    terminos: '/legal/terminos',
+    terms: '/legal/terms',
   };
 
   const pagesDir = 'src/content/pages';
@@ -90,8 +90,17 @@ function collectNoindexRoutes(): Set<string> {
   return routes;
 }
 
-/** Subruta del despliegue. Cambiarla aquí la cambia también en el sitemap. */
-const base = '/proyectos/portfolio-ux';
+/**
+ * Subruta del despliegue: '/' para la raíz del dominio, '/portfolio' para
+ * una carpeta. Se declara en site.config.ts, y PUBLIC_BASE_PATH la sobrescribe.
+ *
+ * De aquí sale todo: los enlaces internos, los assets, el sitemap y el
+ * robots.txt. No hay que tocar nada más para mudar el sitio de sitio.
+ */
+const base = normalizeBasePath(process.env.PUBLIC_BASE_PATH ?? siteConfig.basePath);
+
+/** Prefijo que hay que recortar de una ruta. En la raíz no hay ninguno. */
+const basePrefix = base === '/' ? '' : base;
 
 const noindexRoutes = collectNoindexRoutes();
 
@@ -105,7 +114,7 @@ const noindexRoutes = collectNoindexRoutes();
  */
 function routeOf(url: string): string {
   const { pathname } = new URL(url);
-  const path = pathname.startsWith(base) ? pathname.slice(base.length) : pathname;
+  const path = pathname.startsWith(basePrefix) ? pathname.slice(basePrefix.length) : pathname;
   return path.replace(/\/$/, '') || '/';
 }
 
@@ -115,7 +124,7 @@ export default defineConfig({
   // El dominio se define en site.config.ts. La variable de entorno permite
   // sobrescribirlo en despliegues de previsualización sin tocar el repositorio.
   site: process.env.PUBLIC_SITE_URL ?? siteConfig.url,
-  // Despliegue provisional en subruta. Quitar o comentar para publicar en raíz.
+  // Subruta de instalación: se resuelve arriba desde site.config.ts.
   base,
   trailingSlash: 'never',
   // Genera archivos .html planos en lugar de carpetas con index.html.

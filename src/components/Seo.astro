@@ -1,13 +1,13 @@
 ---
 import Favicon from './Favicon.astro';
 import { avatarImage } from '../lib/brand';
-import { site, siteUrl } from '@config';
+import { site, siteUrl, siteLocale } from '@config';
 import { withBase } from '../lib/url';
 
 /** Elemento del `ItemList`: un contenido enlazado desde una página índice. */
 export interface ItemListEntry {
   name: string;
-  /** Ruta absoluta del sitio: `/proyectos/<slug>`. */
+  /** Ruta absoluta del sitio: `/projects/<slug>`. */
   url: string;
   /** Tema del elemento. Alimenta su `about`. */
   category?: string;
@@ -250,7 +250,7 @@ const jsonLd = {
 <Favicon />
 
 <meta property="og:type" content={ogType} />
-<meta property="og:locale" content={site.locale} />
+<meta property="og:locale" content={siteLocale} />
 <meta property="og:site_name" content={ogSiteName} />
 <meta property="og:title" content={finalTitle} />
 <meta property="og:description" content={finalDescription} />

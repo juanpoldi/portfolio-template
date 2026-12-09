@@ -19,6 +19,16 @@ html[data-theme="light"] {
   color-scheme: light;
 }
 
+/*
+  Mientras hay un modal abierto. `showModal()` hace inerte el resto del
+  documento pero no impide que la página de debajo siga desplazándose.
+  `scrollbar-gutter` evita el salto horizontal al quitar la barra.
+*/
+html.has-modal {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
 body {
   margin: 0;
   font-family: var(--font-body);

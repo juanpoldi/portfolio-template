@@ -18,12 +18,15 @@ Para hacerlo tuyo, edita **`site.config.ts`** — es el único archivo con tus d
 | [PERSONALIZAR.md](PERSONALIZAR.md) | Poner tu dominio, tu nombre y tus datos tras clonar. |
 | [docs/proyectos.md](docs/proyectos.md) | Publicar un caso de estudio. |
 | [docs/paginas.md](docs/paginas.md) | Crear o editar páginas estáticas. |
+| [docs/idiomas.md](docs/idiomas.md) | Cambiar el idioma o añadir uno nuevo. |
 | [docs/seo.md](docs/seo.md) | Cómo funciona el SEO de cada URL. |
 
 ## ✨ Características
 
 - **Astro 7** con salida estática (`output: 'static'`).
-- **Configuración en un solo archivo**: dominio, identidad, navegación, textos del hero y ajustes SEO.
+- **Configuración en un solo archivo**: dominio, subruta, idioma, identidad, navegación, textos del hero y ajustes SEO.
+- **Instalable en cualquier URL**: en la raíz de un dominio o en una subcarpeta, con un solo campo (`basePath`).
+- **Cualquier idioma**: los textos de la interfaz viven en `src/i18n/`; vienen inglés y español.
 - **Casos de estudio** como Markdown tipado, filtrables por categoría desde la portada.
 - **Páginas de contenido** (acerca de, servicios y legales) también en Markdown.
 - **Modo claro/oscuro** mediante design tokens (`src/styles/tokens.css`).
@@ -52,7 +55,7 @@ Para hacerlo tuyo, edita **`site.config.ts`** — es el único archivo con tus d
     ├── lib/                # Slugs, URLs de proyecto e iconos del sitio
     ├── pages/
     │   ├── index.astro            # Portada y filtro por categoría
-    │   ├── proyectos/
+    │   ├── projects/
     │   │   └── [slug].astro       # Detalle de proyecto
     │   ├── legal/
     │   ├── rss.xml.js
@@ -68,7 +71,7 @@ Crea un Markdown en `src/content/projects/`. El nombre del archivo es la URL, sa
 ---
 title: Rediseño del checkout
 description: Cómo redujimos el abandono del carrito un 23 %.
-category: producto          # producto | investigacion | sistemas
+category: product          # product | research | systems
 cover: /images/portada.jpg
 coverAlt: Persona comprando desde el móvil
 date: 2026-01-15
@@ -94,9 +97,11 @@ Los detalles —campos opcionales, imágenes, borradores— están en [docs/proy
 
 Todo vive en **`site.config.ts`**: dominio, idioma, identidad, contacto, imágenes, navegación, redes sociales, textos del hero, categorías y ajustes SEO.
 
-El proyecto no está atado a ningún dominio. Pon el tuyo en `url` y de ahí se derivan el canonical, el Open Graph, el sitemap, el RSS y el `robots.txt`; no hay URLs escritas a mano en el código. Los formatos admitidos, qué hacer si aún no lo tienes y `PUBLIC_SITE_URL` para previsualizaciones están en [PERSONALIZAR.md](PERSONALIZAR.md#tu-dominio).
+El proyecto no está atado a ningún dominio. Pon el tuyo en `url` y de ahí se derivan el canonical, el Open Graph, el sitemap, el RSS y el `robots.txt`; no hay URLs escritas a mano en el código. Si el sitio no cuelga de la raíz del dominio, declara la subcarpeta en `basePath` y todos los enlaces y assets salen con el prefijo. Los formatos admitidos, qué hacer si aún no lo tienes y las variables `PUBLIC_SITE_URL` y `PUBLIC_BASE_PATH` para previsualizaciones están en [PERSONALIZAR.md](PERSONALIZAR.md#tu-dominio).
 
-> Si cambias el dominio, los hosts de imagen o las exclusiones del sitemap, reinicia `npm run dev`: esos valores se leen al arrancar.
+La plantilla viene en inglés. El idioma se cambia con un campo, `lang`, que elige los textos de interfaz de `src/i18n/` y deriva el `og:locale`; un idioma sin traducir detiene el build con instrucciones. Está explicado en [docs/idiomas.md](docs/idiomas.md).
+
+> Si cambias el dominio, la subruta, el idioma, los hosts de imagen o las exclusiones del sitemap, reinicia `npm run dev`: esos valores se leen al arrancar.
 
 ## 📦 Requisitos
 
@@ -116,8 +121,9 @@ El proyecto no está atado a ningún dominio. Pon el tuyo en `url` y de ahí se 
 **No puedes**:
 
 - Redistribuir o revender la plantilla como plantilla, tema o kit de inicio.
-- Quitar el crédito del pie (`showCredit` en `site.config.ts`). Desactivarlo
-  requiere una licencia Pro.
+- Quitar el crédito de la plantilla (`showCredit` en `site.config.ts`), que se
+  muestra en una isla flotante en todas las páginas. Desactivarlo requiere una
+  licencia Pro; si lo necesitas, escríbeme antes y lo vemos.
 
 El resumen es orientativo; lo que obliga es el [texto de la licencia](LICENSE.md).
 Las dependencias, los iconos y la tipografía tienen sus propias licencias, todas

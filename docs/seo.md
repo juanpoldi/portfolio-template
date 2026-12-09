@@ -13,17 +13,17 @@ El sitio es estático y se sirve **sin barra final** (`trailingSlash: 'never'`).
 | Tipo | URL | Origen |
 |---|---|---|
 | Home | `/` | `src/pages/index.astro` |
-| Páginas | `/acerca-de`, `/servicios` | `src/content/pages/*.md` + envoltorio |
-| Legales | `/legal/privacidad`, … | `src/content/pages/*.md` + envoltorio |
-| Proyectos | `/proyectos/<slug>` | `src/content/projects/*.md` |
+| Páginas | `/about`, `/services` | `src/content/pages/*.md` + envoltorio |
+| Legales | `/legal/privacy`, … | `src/content/pages/*.md` + envoltorio |
+| Proyectos | `/projects/<slug>` | `src/content/projects/*.md` |
 
-Las categorías **no** tienen URL propia: son un filtro de la home, expresado como fragmento (`/#investigacion`). Los fragmentos no se indexan por separado, así que la señal temática la llevan el `ItemList` de la home y el `about` de cada proyecto (ver §6).
+Las categorías **no** tienen URL propia: son un filtro de la home, expresado como fragmento (`/#research`). Los fragmentos no se indexan por separado, así que la señal temática la llevan el `ItemList` de la home y el `about` de cada proyecto (ver §6).
 
 ### Reglas
 
 - **Nunca con barra final.** El canonical, el sitemap, el RSS y los enlaces internos coinciden en esto. Ninguna de las dos formas es mejor para Google; lo que penaliza es mezclarlas.
 - El nombre del `.md` de un proyecto es su slug, salvo que declare uno propio con `slug:` en el frontmatter. Cambiar cualquiera de los dos rompe la URL publicada.
-- Los proyectos pueden organizarse en subcarpetas (`2026/mi-caso.md`), pero la URL sigue siendo plana: `/proyectos/mi-caso`. Si dos casos resuelven al mismo slug, el build desambigua el segundo con un sufijo (`-2`) y avisa por consola.
+- Los proyectos pueden organizarse en subcarpetas (`2026/mi-caso.md`), pero la URL sigue siendo plana: `/projects/mi-caso`. Si dos casos resuelven al mismo slug, el build desambigua el segundo con un sufijo (`-2`) y avisa por consola.
 - El dominio se define en un único sitio: `url` de `site.config.ts`.
 
 > **Limitación:** `url` debe ser un origen, sin subcarpeta. `https://midominio.com` sirve; `https://midominio.com/portfolio` no, porque las URLs se construyen desde la raíz del dominio y la subcarpeta se perdería.
@@ -97,7 +97,7 @@ Lo que no depende de la página (nombre, rol, correo, redes, idioma, colores) sa
 | `WebSite` | Todas | URL, nombre del portfolio (`siteName`), idioma, editor |
 | `Person` | Todas | Nombre, `jobTitle`, correo, avatar, ubicación y `sameAs` a tus redes |
 | `CreativeWork` | Proyectos | Autor, fechas, categoría, keywords, imagen |
-| `ProfilePage` | `/acerca-de` | Apunta a la `Person` |
+| `ProfilePage` | `/about` | Apunta a la `Person` |
 | `CollectionPage` | Home | Es el índice del portfolio |
 | `ItemList` | Home | Los proyectos publicados, con su URL y su tema |
 | `WebPage` | Resto | O el `pageType` que declare la página |
@@ -109,7 +109,9 @@ No se declara `SearchAction`: el sitio no tiene buscador, y anunciarlo sería de
 
 ## 5. Sitemap y robots.txt
 
-Ambos se generan en cada build a partir del dominio de `site.config.ts`. No hay que mantenerlos a mano.
+Ambos se generan en cada build a partir del dominio (`url`) y de la subruta (`basePath`) de `site.config.ts`. No hay que mantenerlos a mano.
+
+> **Si publicas en una subcarpeta**, el `robots.txt` se genera con la subruta en el `Allow:` y en los `Disallow:`, pero los rastreadores solo leen `robots.txt` en la raíz del dominio: en `https://midominio.com/portfolio/robots.txt` el archivo existe y nadie lo consulta. Para controlar el rastreo de verdad hay que publicarlo en la raíz, que suele estar fuera de tu alcance si el dominio es compartido. El sitemap y los canonical sí llevan la subruta y funcionan con normalidad.
 
 ### Ocultar una URL
 
@@ -146,7 +148,7 @@ Para que funcione, rellena `socials` en `site.config.ts`: sin `sameAs` no hay na
 
 **Entidades y semántica.** La home declara un `ItemList` con todos los proyectos publicados: su título, su URL y su tema (`about`). Es un índice legible por máquina de todo el portfolio, y hace el trabajo que antes repartían las páginas de categoría — con la ventaja de que un motor generativo lo lee de una sola pasada. Cada proyecto aporta además su propio `about` (categoría) y `keywords` (tags), y los breadcrumbs declaran la jerarquía `Inicio > Proyecto`.
 
-> Los filtros de la home son fragmentos (`/#investigacion`) y Google los normaliza: no son URLs indexables ni deben declararse como tales. Por eso el breadcrumb tiene dos niveles y no tres — el visible y el del `BreadcrumbList` coinciden, que es lo que pide Google.
+> Los filtros de la home son fragmentos (`/#research`) y Google los normaliza: no son URLs indexables ni deben declararse como tales. Por eso el breadcrumb tiene dos niveles y no tres — el visible y el del `BreadcrumbList` coinciden, que es lo que pide Google.
 
 **Calidad.** HTML semántico (`<header>`, `<main>`, `<nav>`, `<article>`), un solo `<h1>` por página, `alt` descriptivo en todas las imágenes y contraste accesible en ambos temas.
 
@@ -196,8 +198,8 @@ npm run build && grep -o '<title>[^<]*</title>' dist/index.html
 
 **Al publicar por primera vez.** Cambia `url` en `site.config.ts` al dominio real y reconstruye. Todo lo demás se ajusta solo. Después, da de alta el sitio en Google Search Console y envía `https://tudominio.com/sitemap-index.xml`.
 
-**Previsualizaciones.** Netlify y Vercel generan un dominio distinto por rama. Para que los canonical apunten ahí en vez de a producción, define `PUBLIC_SITE_URL` en el entorno de la previsualización: tiene prioridad sobre `site.config.ts`.
+**Previsualizaciones.** Netlify y Vercel generan un dominio distinto por rama. Para que los canonical apunten ahí en vez de a producción, define `PUBLIC_SITE_URL` en el entorno de la previsualización: tiene prioridad sobre `site.config.ts`. Si la previsualización además cuelga de una subcarpeta, `PUBLIC_BASE_PATH` hace lo mismo con `basePath`. Las dos permiten publicar la misma rama en otro sitio sin tocar el repositorio.
 
 **Si cambias el dominio o migras desde otro sitio**, necesitarás redirecciones 301 de las URLs antiguas a las nuevas. Astro no las ejecuta: las aplica el hosting, cada uno con su formato (`_redirects` en Netlify y Cloudflare, `vercel.json` en Vercel, `.htaccess` en Apache). Sin ellas se pierde el posicionamiento acumulado.
 
-**Tras tocar `site.config.ts`**, reinicia `npm run dev` si has cambiado el dominio, los hosts de imagen o las exclusiones del sitemap: esos valores los lee `astro.config.ts` al arrancar y no se recargan en caliente.
+**Tras tocar `site.config.ts`**, reinicia `npm run dev` si has cambiado el dominio, la subruta, el idioma, los hosts de imagen o las exclusiones del sitemap: esos valores los lee `astro.config.ts` al arrancar y no se recargan en caliente.

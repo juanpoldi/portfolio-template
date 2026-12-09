@@ -6,13 +6,36 @@ import ButtonPrimary from './ButtonPrimary.astro';
 import ButtonSecondary from './ButtonSecondary.astro';
 import ThemeToggle from './ThemeToggle.astro';
 import { site } from '@config';
-import { avatarImage } from '../lib/brand';
+import { avatarImage, resolveImage } from '../lib/brand';
 import { withBase } from '../lib/url';
+import { t } from '../i18n';
 
 const avatarSrc = avatarImage;
 const name = site.name;
 const { hero } = site;
 const heroCtas = hero.ctas.map((cta) => ({ ...cta, href: withBase(cta.href) }));
+
+// La portada se declara como texto en la configuración, así que hay que
+// resolverla igual que el avatar: `<Image>` no entiende "src/assets/…" en
+// forma de cadena y la pintaría rota.
+const heroImage = hero.image
+  ? resolveImage(hero.image, 'site.config.ts → hero.image')
+  : undefined;
+
+// `<Image>` tiene una firma para imágenes importadas y otra para URLs
+// remotas, y no acepta la unión sin resolver, así que los atributos se
+// declaran una vez y las dos ramas solo cambian el `src`. Es el mismo
+// patrón de Avatar.astro.
+const heroImageAttrs = {
+  class: 'hero__image',
+  alt: hero.imageAlt ?? '',
+  width: 1200,
+  height: 900,
+  widths: [480, 720, 960, 1200],
+  sizes: '(min-width: 1024px) 45vw, 100vw',
+  loading: 'eager' as const,
+  fetchpriority: 'high' as const,
+};
 ---
 
 <header class="hero">
@@ -45,23 +68,15 @@ const heroCtas = hero.ctas.map((cta) => ({ ...cta, href: withBase(cta.href) }));
     </div>
     <div class="hero__media">
       {
-        hero.image ? (
-          <Image
-            class="hero__image"
-            src={hero.image}
-            alt={hero.imageAlt ?? ''}
-            width={1200}
-            height={900}
-            widths={[480, 720, 960, 1200]}
-            sizes="(min-width: 1024px) 45vw, 100vw"
-            loading="eager"
-            fetchpriority="high"
-          />
-        ) : (
+        heroImage === undefined ? (
           // Sin `class`: los estilos de este componente tienen scope y no
           // alcanzarían al marcador. Su propio ancho y proporción ya coinciden
           // con los de `.hero__image`.
-          <CoverPlaceholder ratio="4 / 3" label="Tu imagen de portada aquí" />
+          <CoverPlaceholder ratio="4 / 3" label={t.placeholder.heroImage} />
+        ) : typeof heroImage === 'string' ? (
+          <Image src={heroImage} {...heroImageAttrs} />
+        ) : (
+          <Image src={heroImage} {...heroImageAttrs} />
         )
       }
     </div>

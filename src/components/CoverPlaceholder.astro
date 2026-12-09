@@ -1,5 +1,6 @@
 ---
 import { Icon } from 'astro-icon/components';
+import { t } from '../i18n';
 
 /**
  * Marcador para cuando un contenido aún no tiene imagen.
@@ -29,7 +30,12 @@ interface Props {
   class?: string;
 }
 
-const { ratio = '4 / 3', label = 'Tu portada aquí', fill = false, class: className } = Astro.props;
+const {
+  ratio = '4 / 3',
+  label = t.placeholder.cover,
+  fill = false,
+  class: className,
+} = Astro.props;
 ---
 
 <div

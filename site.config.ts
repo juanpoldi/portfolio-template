@@ -46,8 +46,8 @@ export interface LinkItem {
 /** Categoría de proyectos. Alimenta las pestañas de filtro de la home. */
 export interface Category {
   /** Debe coincidir con el enum `category` de `src/content.config.ts`. */
-  id: 'producto' | 'investigacion' | 'sistemas';
-  /** Nombre visible: 'Diseño de Producto'. */
+  id: 'product' | 'research' | 'systems';
+  /** Nombre visible: 'Product Design'. */
   label: string;
   /** Descripción para el SEO de la página de categoría. */
   description: string;
@@ -57,10 +57,39 @@ export interface SiteConfig {
   // ─── Dominio e idioma ───────────────────────────────────────────────
   /** Origen del sitio, SIN barra final y SIN subruta: 'https://midominio.com'. */
   url: string;
-  /** Código de idioma: alimenta <html lang> y el <language> del RSS. */
+  /**
+   * Subruta en la que se publica el sitio, cuando no cuelga de la raíz del
+   * dominio.
+   *
+   *   '/'                        → https://midominio.com
+   *   '/portfolio'               → https://midominio.com/portfolio
+   *   '/proyectos/portfolio-ux'  → https://midominio.com/proyectos/portfolio-ux
+   *
+   * Da igual si la escribes con o sin barras a los lados: se normaliza.
+   * La variable de entorno `PUBLIC_BASE_PATH` tiene prioridad sobre este
+   * valor, para publicar la misma rama en otra subruta sin tocar el
+   * repositorio.
+   */
+  basePath: string;
+  /**
+   * Código de idioma del sitio: 'es', 'en', 'pt-BR'…
+   *
+   * Alimenta `<html lang>` y el `<language>` del RSS, y además elige los
+   * textos de la interfaz («Inicio», «Todo», la página de error…) entre los
+   * de `src/i18n/`. Ahí están los idiomas disponibles y cómo añadir el tuyo.
+   *
+   * Un código regional vale: 'es-MX' usa los textos de 'es'.
+   */
   lang: string;
-  /** Locale de Open Graph: 'es_ES'. */
-  locale: string;
+  /**
+   * Locale de Open Graph: 'en_US', 'es_ES', 'pt_BR'…
+   *
+   * Opcional: si no lo declaras se deriva de `lang`, que es lo que quieres
+   * casi siempre. Declararlo solo hace falta cuando el país no es el que le
+   * corresponde por defecto al idioma ('es' → 'es_ES'; para México,
+   * 'es_MX').
+   */
+  locale?: string;
 
   // ─── Identidad ──────────────────────────────────────────────────────
   name: string;
@@ -115,14 +144,38 @@ export interface SiteConfig {
 
   // ─── Licencia ───────────────────────────────────────────────────────
   /**
-   * Crédito del pie de página.
+   * Crédito de la plantilla: la isla flotante que aparece abajo a la derecha
+   * en todas las páginas.
    *
    * La licencia gratuita obliga a mantenerlo en `true`: es lo que pagas por
-   * usar la plantilla sin pagar. Desactivarlo requiere una licencia Pro.
+   * usar la plantilla sin pagar. Desactivarlo requiere una licencia Pro, y
+   * tampoco vale neutralizarlo por CSS o JavaScript.
+   *
+   * Si necesitas quitarlo, el botón de la propia isla te explica cómo.
    *
    * Ver LICENSE.md, artículo 3.
    */
   showCredit: boolean;
+
+  // ─── Pie de página ──────────────────────────────────────────────────
+  /**
+   * Texto libre del pie, debajo de los enlaces legales.
+   *
+   * Es el hueco que dejó el crédito de la plantilla al pasar a la isla
+   * flotante, y está para que pongas lo tuyo: el aviso de copyright, la
+   * razón social, un número de registro, una frase de despedida…
+   *
+   *   footerNote: '© 2026 Elena Fomo. All rights reserved.'
+   *
+   * Texto plano: no admite HTML ni Markdown, se pinta tal cual. Los saltos
+   * de línea sí se respetan, así que puedes escribirlo en varias líneas.
+   *
+   * Déjalo sin definir y el pie no pinta nada, sin dejar hueco de más.
+   *
+   * No sustituye al crédito de la plantilla, que lo gobierna `showCredit` y
+   * lo exige la licencia: escribirlo aquí a mano no quita la isla.
+   */
+  footerNote?: string;
 
   // ─── Navegación ─────────────────────────────────────────────────────
   nav: NavItem[];
@@ -163,19 +216,19 @@ export interface SiteConfig {
 
 export const site: SiteConfig = {
   url: 'https://juanpol.dev',
-  lang: 'es',
-  locale: 'es_ES',
+  basePath: '/',
+  lang: 'en',
 
   name: 'Elena Fomo',
   siteName: 'Elena Fomo',
-  role: 'Diseñadora UX',
-  tagline: 'Portfolio UX',
+  role: 'UX Designer',
+  tagline: 'UX Portfolio',
   description:
-    'Diseñadora UX enfocada en crear productos digitales claros, accesibles y con propósito.',
+    'UX designer focused on building digital products that are clear, accessible and purposeful.',
   homeDescription:
-    'Diseñadora UX especializada en productos digitales, investigación cualitativa y sistemas de diseño.',
+    'UX designer specialising in digital product design, qualitative research and design systems.',
 
-  email: 'hola@elenafomo.com',
+  email: 'hello@elenafomo.com',
 
   avatar: 'src/assets/avatar-placeholder.png',
   ogImage: '/og/default.png',
@@ -187,16 +240,19 @@ export const site: SiteConfig = {
   // La licencia gratuita obliga a dejarlo en `true`. Ver LICENSE.md, artículo 3.
   showCredit: true,
 
+  // Tu aviso de copyright, o lo que quieras para cerrar el pie.
+  footerNote: undefined,
+
   nav: [
-    { href: '/acerca-de', label: 'Acerca de', icon: 'ph:user', variant: 'secondary' },
-    { href: '/servicios', label: 'Servicios', icon: 'ph:briefcase', variant: 'secondary' },
+    { href: '/about', label: 'About', icon: 'ph:user', variant: 'secondary' },
+    { href: '/services', label: 'Services', icon: 'ph:briefcase', variant: 'secondary' },
   ],
 
   legalLinks: [
-    { href: '/legal/aviso-legal', label: 'Aviso legal' },
-    { href: '/legal/privacidad', label: 'Privacidad' },
+    { href: '/legal/legal-notice', label: 'Legal notice' },
+    { href: '/legal/privacy', label: 'Privacy' },
     { href: '/legal/cookies', label: 'Cookies' },
-    { href: '/legal/terminos', label: 'Términos' },
+    { href: '/legal/terms', label: 'Terms' },
   ],
 
   /**
@@ -215,37 +271,37 @@ export const site: SiteConfig = {
   socials: [],
 
   hero: {
-    title: 'Diseño experiencias digitales centradas en las personas',
+    title: 'I design digital experiences built around people',
     intro:
-      'Especializada en diseño de producto, investigación cualitativa y sistemas de diseño. Ayudo a equipos a construir interfaces claras, coherentes y escalables.',
+      'Specialising in product design, qualitative research and design systems. I help teams build interfaces that are clear, consistent and ready to scale.',
     // Pon aquí tu imagen ('src/assets/mi-foto.jpg') y descríbela en `imageAlt`.
     // Mientras no la definas, la portada muestra un marcador del mismo tamaño.
     image: undefined,
     imageAlt: undefined,
     ctas: [
-      { href: '/acerca-de', label: 'Acerca de', icon: 'ph:user', variant: 'secondary' },
-      { href: '/servicios', label: 'Servicios', icon: 'ph:briefcase', variant: 'secondary' },
+      { href: '/about', label: 'About', icon: 'ph:user', variant: 'secondary' },
+      { href: '/services', label: 'Services', icon: 'ph:briefcase', variant: 'secondary' },
     ],
   },
 
   categories: [
     {
-      id: 'producto',
-      label: 'Diseño de Producto',
+      id: 'product',
+      label: 'Product Design',
       description:
-        'Casos de estudio de diseño de producto digital: flujos, interfaces y decisiones de diseño orientadas a negocio.',
+        'Digital product design case studies: flows, interfaces and design decisions driven by business goals.',
     },
     {
-      id: 'investigacion',
-      label: 'Investigación UX',
+      id: 'research',
+      label: 'UX Research',
       description:
-        'Investigación cualitativa con usuarios: entrevistas, tests de usabilidad, etnografía y journey maps.',
+        'Qualitative research with users: interviews, usability testing, ethnography and journey maps.',
     },
     {
-      id: 'sistemas',
-      label: 'Sistemas de Diseño',
+      id: 'systems',
+      label: 'Design Systems',
       description:
-        'Sistemas de diseño, librerías de componentes y tokens: coherencia y escala para equipos de producto.',
+        'Design systems, component libraries and tokens: consistency and scale for product teams.',
     },
   ],
 
@@ -259,6 +315,52 @@ export const site: SiteConfig = {
 
 /** Dominio normalizado, sin barras finales. Úsalo en vez de `site.url`. */
 export const siteUrl = site.url.replace(/\/+$/, '');
+
+/**
+ * Deja una subruta en la forma que espera Astro: con barra inicial y sin
+ * barra final, o `'/'` a secas cuando el sitio cuelga de la raíz.
+ *
+ * Acepta lo que escriba quien instala la plantilla ('portfolio',
+ * '/portfolio/', '') y devuelve siempre '/portfolio' o '/'.
+ */
+export function normalizeBasePath(value: string | undefined): string {
+  const trimmed = (value ?? '/').trim().replace(/^\/+|\/+$/g, '');
+  return trimmed === '' ? '/' : `/${trimmed}`;
+}
+
+/**
+ * País que se le supone a cada idioma cuando `lang` no lo dice.
+ *
+ * Open Graph pide siempre idioma y país ('en_US'), pero `lang` admite el
+ * idioma a secas ('en'), que es lo normal escribir. Esta tabla rellena el
+ * hueco para los idiomas más habituales; para cualquier otro se repite el
+ * código del idioma en mayúsculas ('cs' → 'cs_CZ' no se puede adivinar, así
+ * que sale 'cs_CS'). Si el tuyo no está o no es el país que quieres,
+ * declara `locale` a mano.
+ */
+const COUNTRY_BY_LANGUAGE: Record<string, string> = {
+  ar: 'SA', ca: 'ES', cs: 'CZ', da: 'DK', de: 'DE', el: 'GR', en: 'US',
+  es: 'ES', eu: 'ES', fi: 'FI', fr: 'FR', gl: 'ES', he: 'IL', hi: 'IN',
+  hu: 'HU', id: 'ID', it: 'IT', ja: 'JP', ko: 'KR', nb: 'NO', nl: 'NL',
+  pl: 'PL', pt: 'BR', ro: 'RO', ru: 'RU', sv: 'SE', th: 'TH', tr: 'TR',
+  uk: 'UA', vi: 'VN', zh: 'CN',
+};
+
+/**
+ * Locale de Open Graph ya resuelto. Úsalo en vez de `site.locale`.
+ *
+ * Antes `lang` y `locale` eran independientes, así que cambiar el idioma y
+ * olvidarse del locale dejaba el sitio anunciando en `og:locale` un idioma
+ * que no era el suyo. Un fallo que solo se ve mirando el HTML compilado.
+ */
+export const siteLocale =
+  site.locale ??
+  (() => {
+    const [language, region] = site.lang.trim().split(/[-_]/);
+    const code = (language ?? 'en').toLowerCase();
+    const country = region?.toUpperCase() ?? COUNTRY_BY_LANGUAGE[code] ?? code.toUpperCase();
+    return `${code}_${country}`;
+  })();
 
 /** Enlace `mailto:` listo para usar. */
 export const mailto = `mailto:${site.email}`;

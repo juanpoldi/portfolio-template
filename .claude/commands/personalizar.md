@@ -12,11 +12,13 @@ Datos recibidos: $ARGUMENTS
 
 Si `$ARGUMENTS` trae el formulario, úsalo. Si viene vacío, lee `PERSONALIZAR.md` y comprueba si ya está relleno.
 
-Si faltan datos **obligatorios** (`dominio`, `nombre`, `email`), pregúntalos **todos de una vez**, nunca de uno en uno. El resto tiene valores razonables por defecto: no bloquees la ejecución por ellos.
+Si faltan datos **obligatorios** (`dominio`, `nombre`, `email`), pregúntalos **todos de una vez**, nunca de uno en uno. Si no viene `subruta`, asume `/` (la raíz del dominio); si no viene `idioma`, deja el que ya trae la configuración. El resto tiene valores razonables por defecto: no bloquees la ejecución por ellos.
 
 ## 2. Validar antes de escribir
 
-- `dominio` empieza por `https://`, sin barra final y **sin subcarpeta** (`https://x.com/portfolio` no vale: las URLs se construyen desde la raíz).
+- `dominio` empieza por `https://`, sin barra final y **sin subcarpeta**: la subcarpeta va aparte, en `subruta` → `basePath`. Si alguien pone `https://x.com/portfolio` en `dominio`, repártelo (`url: 'https://x.com'`, `basePath: '/portfolio'`) y dilo.
+- `idioma` tiene que estar registrado en `src/i18n/` (de serie, `en` y `es`). Si piden otro, **no lo inventes a medias**: avisa de que hay que añadirlo siguiendo `docs/idiomas.md`, porque un idioma sin traducir detiene el build.
+- `nota_pie` es texto plano: sin HTML ni Markdown.
 - `email` contiene `@`.
 - Los iconos de redes existen en `@iconify-json/ph`. Los logos llevan sufijo `-logo`: `ph:linkedin-logo`, no `ph:linkedin`. Un icono inexistente **rompe el build**.
 - `descripcion`, `descripcion_home` y `hero_titulo` dentro de sus límites (160/160/60). Si se pasan, avisa y sugiere un recorte, pero no bloquees: el sitio los recorta solo.
@@ -24,6 +26,10 @@ Si faltan datos **obligatorios** (`dominio`, `nombre`, `email`), pregúntalos **
 ## 3. Escribir `site.config.ts`
 
 Rellena todos los campos con los datos recibidos, respetando la interfaz `SiteConfig` y **conservando los comentarios explicativos** del archivo.
+
+`basePath` sale de `subruta` (normalízalo a `/` o a `/algo`), `lang` de `idioma` y `footerNote` de `nota_pie`; si `nota_pie` viene vacío, deja el campo fuera y el pie no pinta nada. **`locale` déjalo sin declarar** salvo que lo pidan: se deriva solo de `lang`.
+
+No toques `showCredit`: el crédito de la plantilla (la isla flotante de abajo a la derecha) es una condición de la licencia. Si preguntan por quitarlo, remítelos a `LICENSE.md`.
 
 `siteName` sale de `nombre_portfolio`; si el formulario no lo trae, usa el mismo valor que `nombre`. Es el título de la home y el sufijo del resto de páginas, así que conviene que sea corto.
 
@@ -39,16 +45,16 @@ El nombre y el correo están escritos dentro del texto de estas páginas. Sustit
 
 | Archivo | Qué contiene |
 |---|---|
-| `src/content/pages/acerca-de.md` | `description` del frontmatter, nombre en el cuerpo, correo en el enlace de contacto |
-| `src/content/pages/aviso-legal.md` | `description`, nombre como titular, correo, mención de propiedad intelectual |
-| `src/content/pages/cookies.md` | `description`, correo de contacto |
-| `src/content/pages/privacidad.md` | `description`, responsable del tratamiento, correo (aparece dos veces) |
-| `src/content/pages/servicios.md` | `description`, correo de contacto |
-| `src/content/pages/terminos.md` | `description` |
+| `src/content/pages/about.md` | `description` del frontmatter, nombre en el cuerpo, correo en el enlace de contacto |
+| `src/content/pages/services.md` | `description`, correo de contacto |
+| `src/content/pages/legal-notice.md` | `description`, marcadores `[placeholder]` |
+| `src/content/pages/privacy.md` | `description`, marcadores `[placeholder]` |
+| `src/content/pages/cookies.md` | `description`, marcadores `[placeholder]` |
+| `src/content/pages/terms.md` | `description`, marcadores `[placeholder]` |
 
-En `aviso-legal.md` y `privacidad.md`, rellena titular, NIF y proveedor de hosting si se aportaron. Si no, deja el texto coherente sin inventar datos legales.
+**Las cuatro páginas legales son plantillas neutras**, con marcadores visibles (`[your name]`, `[your country or region]`…) y un aviso al principio de que no son asesoramiento legal. Rellena solo los marcadores para los que tengas el dato (nombre, correo, NIF, proveedor de hosting, país). **Deja los demás como están y no borres el aviso**: no inventes datos legales ni des por hecha una jurisdicción. Al terminar, di qué marcadores siguen sin rellenar.
 
-**En `acerca-de.md`, pregunta antes de tocar** la biografía, los años de experiencia, la tabla de trayectoria y las herramientas. Son afirmaciones sobre una persona real: no las inventes. Si no te dan esos datos, sustituye solo el nombre y el correo y avisa de que el resto sigue siendo texto de ejemplo.
+**En `about.md`, pregunta antes de tocar** la biografía, los años de experiencia, la tabla de trayectoria y las herramientas. Son afirmaciones sobre una persona real: no las inventes. Si no te dan esos datos, sustituye solo el nombre y el correo y avisa de que el resto sigue siendo texto de ejemplo.
 
 ## 5. Proyectos de ejemplo
 
@@ -73,7 +79,7 @@ npm run build
 Después, busca restos de los datos de ejemplo:
 
 ```bash
-grep -rn "María López\|marialopez\|example.com" dist/ src/
+grep -rn "Elena Fomo\|elenafomo\|example.com" dist/ src/
 ```
 
 No debería quedar ninguno. Si alguno persiste, corrígelo y repite.
@@ -83,8 +89,9 @@ No debería quedar ninguno. Si alguno persiste, corrígelo y repite.
 Termina con:
 
 - Los archivos que has modificado.
+- Los marcadores `[placeholder]` que siguen sin rellenar en las páginas legales.
 - Lo que queda **por hacer a mano**: copiar el avatar en `src/assets/` (de él salen el favicon y los iconos de móvil, no hay nada más que preparar), sustituir `public/og/default.png` (1200×630), subir la imagen del hero, apuntar el dominio en el hosting y validar el JSON-LD en validator.schema.org.
-- Si dejaste texto de ejemplo en `acerca-de.md`, dilo claramente.
+- Si dejaste texto de ejemplo en `about.md`, dilo claramente.
 
 ## Reglas
 

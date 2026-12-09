@@ -10,7 +10,7 @@ Un caso de estudio es un archivo Markdown en `src/content/projects/`. No hay que
 src/content/projects/mi-caso.md
 ```
 
-**El nombre del archivo es la URL.** `mi-caso.md` se publica en `/proyectos/mi-caso`. Si lo renombras después de publicarlo, la URL antigua deja de existir y pierdes su posicionamiento.
+**El nombre del archivo es la URL.** `mi-caso.md` se publica en `/projects/mi-caso`. Si lo renombras después de publicarlo, la URL antigua deja de existir y pierdes su posicionamiento.
 
 Usa minúsculas, guiones y sin acentos: `rediseno-checkout.md`, no `Rediseño Checkout.md`.
 
@@ -19,7 +19,7 @@ Usa minúsculas, guiones y sin acentos: `rediseno-checkout.md`, no `Rediseño Ch
 Puedes organizar los casos por año o por cliente sin que cambie la URL:
 
 ```
-src/content/projects/2026/mi-caso.md   →  /proyectos/mi-caso
+src/content/projects/2026/mi-caso.md   →  /projects/mi-caso
 ```
 
 La URL es siempre plana. La carpeta es solo para tu orden interno.
@@ -46,7 +46,7 @@ El que gana el slug base es el menos anidado, así que archivar un caso viejo en
 ---
 title: Rediseño del checkout
 description: Cómo reducimos el abandono del carrito un 23 % simplificando el proceso de pago a dos pasos.
-category: producto
+category: product
 cover: src/assets/checkout-portada.jpg
 coverAlt: Persona comprando desde el móvil con la pantalla de pago abierta
 date: 2025-03-14
@@ -57,7 +57,7 @@ date: 2025-03-14
 |---|---|
 | `title` | Título del caso. Aparece como `<h1>` y en el `<title>` de la pestaña. |
 | `description` | Resumen de una o dos frases. Es la meta description, así que apunta a 150–160 caracteres. |
-| `category` | **Solo** `producto`, `investigacion` o `sistemas`. Cualquier otro valor detiene el build. |
+| `category` | **Solo** `product`, `research` o `systems`. Cualquier otro valor detiene el build. |
 | `date` | **Sin comillas**: `date: 2025-03-14`. Ordena la home y es la fecha de publicación en el RSS y en los datos estructurados. |
 
 ### La portada es opcional
@@ -156,7 +156,7 @@ const ejemplo = true;
 npm run dev
 ```
 
-Abre `http://localhost:4321/proyectos/mi-caso`. Antes de dar por bueno el caso:
+Abre `http://localhost:4321/projects/mi-caso`. Antes de dar por bueno el caso:
 
 - [ ] La portada se ve bien recortada a 4:3.
 - [ ] La etiqueta de categoría muestra el nombre correcto y lleva a la home ya filtrada.
@@ -170,7 +170,7 @@ Y antes de desplegar:
 npm run build
 ```
 
-Si el build pasa, se ha generado `dist/proyectos/mi-caso/index.html`.
+Si el build pasa, se ha generado `dist/projects/mi-caso/index.html`.
 
 ---
 
@@ -179,7 +179,7 @@ Si el build pasa, se ha generado `dist/proyectos/mi-caso/index.html`.
 | Sitio | Nota |
 |---|---|
 | Home | Ordenado por `date`, del más reciente al más antiguo. |
-| Filtro de la home | Al pulsar su categoría (`/#investigacion`). |
+| Filtro de la home | Al pulsar su categoría (`/#research`). |
 | «Más proyectos» | Al pie de los casos de su misma categoría, máximo 3. |
 | `/rss.xml` | Con su título, descripción, fecha y tags. |
 | `sitemap-0.xml` | Salvo que lleve `noindex: true`. |

@@ -1,38 +1,42 @@
 ---
-title: Política de Cookies
-description: Política de cookies del portfolio de Elena Fomo.
+title: Cookie Policy
+description: Cookie policy template for this portfolio.
 updated: 2024-12-01
 ---
 
-## ¿Qué son las cookies?
+> **This page is a starting point, not legal advice.** The text below is a generic
+> template. Replace every `[placeholder]`, list the cookies your site really sets,
+> and check what your own country or region requires before you publish.
 
-Las cookies son pequeños archivos de texto que se almacenan en el dispositivo del usuario al visitar un sitio web. Sirven para recordar preferencias, analizar el uso o personalizar contenidos.
+## What cookies are
 
-## Uso de cookies en este sitio
+Cookies are small text files stored on your device when you visit a website. They are used to remember preferences, analyse usage or personalise content.
 
-Este portfolio utiliza cookies técnicas necesarias para el funcionamiento del sitio. Actualmente **no se utilizan cookies de terceros** con fines publicitarios ni de seguimiento personalizado.
+## How this site uses them
 
-### Tipos de cookies que pueden utilizarse
+This portfolio uses the technical cookies it needs to work. At the moment **no third-party cookies** are used for advertising or personalised tracking.
 
-| Tipo | Finalidad | Ejemplo |
-|------|-----------|---------|
-| Técnicas | Funcionamiento del sitio | Preferencias de visualización |
-| Analíticas | Estadísticas anónimas | Páginas más visitadas |
-| De terceros | Integraciones externas | Reproductores de video |
+### Kinds of cookies that may be used
 
-## Gestión de cookies
+| Kind | Purpose | Example |
+|------|---------|---------|
+| Technical | Making the site work | Display preferences |
+| Analytics | Anonymous statistics | Most visited pages |
+| Third-party | External embeds | Video players |
 
-Puedes configurar tu navegador para rechazar o eliminar las cookies en cualquier momento. Ten en cuenta que algunas funciones del sitio podrían verse afectadas.
+## Managing cookies
+
+You can set your browser to refuse or delete cookies at any time. Note that some parts of the site may stop working as expected.
 
 ```javascript
-// Ejemplo ilustrativo de preferencia de cookies
+// Illustrative example of a cookie preference
 document.cookie = "cookieConsent=accepted; path=/; max-age=31536000";
 ```
 
-## Más información
+## More information
 
-Si tienes dudas sobre el uso de cookies, puedes escribirnos a [hola@elenafomo.com](mailto:hola@elenafomo.com).
+If you have questions about how cookies are used here, write to [your@email.com](mailto:your@email.com).
 
 ---
 
-Última actualización: 1 de diciembre de 2024.
+Last updated: 1 December 2024.

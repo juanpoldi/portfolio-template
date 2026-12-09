@@ -8,6 +8,7 @@ import ThemeToggle from './ThemeToggle.astro';
 import { site } from '@config';
 import { avatarImage } from '../lib/brand';
 import { withBase } from '../lib/url';
+import { t } from '../i18n';
 
 interface Props {
   homeLink?: boolean;
@@ -27,7 +28,7 @@ const navItems = site.nav.map((item) => ({ ...item, href: withBase(item.href) })
     <div class="site-header__brand">
       {
         homeLink ? (
-          <a href={withBase('/')} class="site-header__brand-link" aria-label={`Inicio — ${name}`}>
+          <a href={withBase('/')} class="site-header__brand-link" aria-label={t.home.linkLabel(name)}>
             <Avatar size={48} src={avatarSrc} alt={name} loading="eager" />
             <span class="site-header__name">{name}</span>
           </a>
@@ -39,7 +40,7 @@ const navItems = site.nav.map((item) => ({ ...item, href: withBase(item.href) })
         )
       }
     </div>
-    <nav class="site-header__nav" aria-label="Navegación principal">
+    <nav class="site-header__nav" aria-label={t.nav.main}>
       {
         nav && (
           <>
@@ -73,7 +74,7 @@ const navItems = site.nav.map((item) => ({ ...item, href: withBase(item.href) })
   .site-header {
     position: sticky;
     top: 0;
-    z-index: 100;
+    z-index: var(--z-header);
     padding-block: var(--space-6);
     background-color: color-mix(in srgb, var(--bg) 90%, transparent);
     backdrop-filter: blur(12px);

@@ -5,12 +5,19 @@ interface Props {
   href: string;
   label: string;
   icon?: string;
+  /** Abre el enlace en una pestaña nueva. Para sitios de fuera. */
+  external?: boolean;
 }
 
-const { href, label, icon } = Astro.props;
+const { href, label, icon, external = false } = Astro.props;
 ---
 
-<a class="btn btn-primary" href={href}>
+<a
+  class="btn btn-primary"
+  href={href}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener noreferrer' : undefined}
+>
   {label}
   {icon && <Icon name={icon} class="btn-icon" aria-hidden="true" />}
 </a>

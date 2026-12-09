@@ -18,7 +18,23 @@ El proyecto no está atado a ningún dominio: funciona en el que sea. Lo declara
 url: 'https://midominio.com',   // el tuyo, sin barra final
 ```
 
-**Tiene que ser un origen, no una subcarpeta.** Sirven `https://midominio.com`, `https://www.midominio.com` y `https://portfolio.midominio.com`. No sirve `https://midominio.com/portfolio`: las rutas se construyen desde la raíz (`/proyectos/…`, `/legal/…`) y la subcarpeta se perdería por el camino. Si publicas en GitHub Pages, eso significa un repositorio `tuusuario.github.io`, no un proyecto servido bajo `/nombre-del-repo`.
+**`url` tiene que ser un origen, sin subcarpeta.** Sirven `https://midominio.com`, `https://www.midominio.com` y `https://portfolio.midominio.com`. La subcarpeta, si la hay, va aparte, en `basePath`.
+
+### Si publicas en una subcarpeta
+
+Cuando el sitio no cuelga de la raíz del dominio —GitHub Pages servido bajo `/nombre-del-repo`, por ejemplo—, declara esa subruta en `basePath`:
+
+```ts
+// site.config.ts
+url: 'https://miusuario.github.io',
+basePath: '/mi-portfolio',      // '/' si cuelga de la raíz
+```
+
+De ahí salen con el prefijo correcto todos los enlaces, las imágenes, el canonical, el sitemap, el manifiesto y el `robots.txt`. Da igual cómo lo escribas (`mi-portfolio`, `/mi-portfolio/`, `mi/portfolio`): se normaliza solo.
+
+En despliegues de previsualización puedes definir la variable de entorno `PUBLIC_BASE_PATH`, que tiene prioridad sobre `basePath`, igual que `PUBLIC_SITE_URL` la tiene sobre `url`.
+
+> Dos avisos sobre las subcarpetas: `robots.txt` solo lo leen los rastreadores en la raíz del dominio (en una subcarpeta se genera, pero no se respeta), y **hay que reiniciar `npm run dev`** después de cambiar `basePath`.
 
 **Si todavía no sabes cuál será.** Deja el valor de ejemplo y sigue trabajando: el sitio compila y se ve igual en `npm run dev`. Lo único que queda mal hasta que lo pongas son las URLs absolutas —canonical, imágenes al compartir, sitemap—, así que basta con cambiarlo antes de publicar de verdad.
 
@@ -30,6 +46,23 @@ url: 'https://midominio.com',   // el tuyo, sin barra final
 
 ---
 
+## Tu idioma
+
+La plantilla viene **en inglés**. El idioma se declara en un solo campo:
+
+```ts
+// site.config.ts
+lang: 'en',          // 'en' y 'es' vienen incluidos
+```
+
+Ese valor hace tres cosas: pone el `lang` del `<html>`, elige los textos que la plantilla escribe por su cuenta (los rótulos del menú, «All», la página de error, las etiquetas para lectores de pantalla) y, si no declaras `locale`, deriva el `og:locale` (`en` → `en_US`, `pt-BR` → `pt_BR`).
+
+Lo que **no** traduce es tu contenido: los textos de `site.config.ts` (rol, tagline, hero, etiquetas del menú y de las categorías), las páginas de `src/content/pages/` y los casos de `src/content/projects/` los escribes tú.
+
+Si pones un idioma que no está en `src/i18n/`, el build se detiene con instrucciones en vez de publicar un sitio a medio traducir. Añadirlo es copiar un archivo: está explicado en [docs/idiomas.md](docs/idiomas.md), junto con cómo traducir también las URLs.
+
+---
+
 ## Formulario
 
 Copia este bloque, rellénalo y pásaselo al agente (o tenlo al lado mientras editas).
@@ -37,6 +70,7 @@ Copia este bloque, rellénalo y pásaselo al agente (o tenlo al lado mientras ed
 ```yaml
 # ─── Obligatorio ────────────────────────────────────────────────
 dominio: https://tudominio.com    # dónde vas a publicarlo; sin barra final ni subcarpeta (ver «Tu dominio»)
+subruta: /                        # '/' si cuelga de la raíz; '/mi-portfolio' si va en una subcarpeta
 nombre: Tu Nombre
 nombre_portfolio: Tu Nombre       # el título de la home y el sufijo del resto; puede ser distinto de «nombre»
 email: hola@tudominio.com
@@ -57,8 +91,11 @@ telefono:                         # déjalo vacío si no quieres publicarlo
 ubicacion: Madrid, España
 
 # ─── Idioma ─────────────────────────────────────────────────────
-idioma: es
-locale: es_ES
+# La plantilla trae 'en' y 'es'. Para otro idioma hay que añadirlo
+# a src/i18n/ (ver docs/idiomas.md), o el build se detiene con
+# instrucciones.
+idioma: en
+locale:                           # opcional: si lo dejas vacío se deriva del idioma (en → en_US)
 
 # ─── Redes ──────────────────────────────────────────────────────
 # Formato: plataforma | url | handle (el handle solo para X/Twitter)
@@ -74,8 +111,8 @@ hero_intro: >
   Dos frases sobre lo que haces y para quién.
 hero_imagen: src/assets/mi-portada.jpg   # opcional: en blanco se pinta un marcador
 hero_imagen_alt: Qué se ve en la imagen
-hero_cta_1: Acerca de | /acerca-de | ph:arrow-right | primary
-hero_cta_2: Servicios | /servicios | ph:briefcase   | secondary
+hero_cta_1: About | /about | ph:arrow-right | primary
+hero_cta_2: Services | /services | ph:briefcase | secondary
 
 # ─── Imágenes ───────────────────────────────────────────────────
 avatar: src/assets/avatar.jpg     # tu foto: cuadrada y de 512 px o más.
@@ -89,16 +126,21 @@ color_oscuro: '#0a0a0a'
 # ─── Navegación de la cabecera ──────────────────────────────────
 # Formato: etiqueta | ruta | icono | primary|secondary
 navegacion:
-  - Acerca de | /acerca-de | ph:user      | primary
-  - Servicios | /servicios | ph:briefcase | secondary
+  - About    | /about    | ph:user      | primary
+  - Services | /services | ph:briefcase | secondary
+
+# ─── Texto del pie (opcional) ───────────────────────────────────
+# Va debajo de los enlaces legales. Texto plano, sin HTML ni Markdown.
+# No sustituye al crédito de la plantilla, que vive en la isla flotante.
+nota_pie: 
 
 # ─── Categorías de proyectos ────────────────────────────────────
-# Los identificadores (producto, investigacion, sistemas) son fijos:
+# Los identificadores (product, research, systems) son fijos:
 # cambiarlos obliga a tocar también src/content.config.ts.
 categorias:
-  producto: Diseño de Producto | Descripción para el SEO de la categoría.
-  investigacion: Investigación UX | Descripción para el SEO de la categoría.
-  sistemas: Sistemas de Diseño | Descripción para el SEO de la categoría.
+  product: Diseño de Producto | Descripción para el SEO de la categoría.
+  research: Investigación UX | Descripción para el SEO de la categoría.
+  systems: Sistemas de Diseño | Descripción para el SEO de la categoría.
 
 # ─── Datos legales (para el aviso legal y la privacidad) ────────
 titular: Tu Nombre Completo
@@ -129,15 +171,17 @@ El correo y el teléfono se añaden solos desde `email` y `telefono`: no hace fa
 | Archivo | Qué contiene |
 |---|---|
 | `site.config.ts` | Todo el formulario de arriba. |
-| `src/content/pages/acerca-de.md` | Tu biografía, experiencia y herramientas. |
-| `src/content/pages/servicios.md` | Los servicios que ofreces. |
-| `src/content/pages/aviso-legal.md` | Titular, NIF y proveedor de hosting. |
-| `src/content/pages/privacidad.md` | Responsable del tratamiento y correo. |
-| `src/content/pages/cookies.md` | Correo de contacto. |
-| `src/content/pages/terminos.md` | Nombre en la descripción. |
+| `src/content/pages/about.md` | Tu biografía, experiencia y herramientas. |
+| `src/content/pages/services.md` | Los servicios que ofreces. |
+| `src/content/pages/legal-notice.md` | Plantilla legal genérica, con marcadores `[placeholder]`. |
+| `src/content/pages/privacy.md` | Plantilla legal genérica, con marcadores `[placeholder]`. |
+| `src/content/pages/cookies.md` | Plantilla legal genérica, con marcadores `[placeholder]`. |
+| `src/content/pages/terms.md` | Plantilla legal genérica, con marcadores `[placeholder]`. |
 | `src/content/projects/*.md` | 13 casos de estudio ficticios. |
 
-**El nombre y el correo aparecen dentro del texto de las páginas legales.** No se sustituyen solos: hay que editarlos (o dejar que `/personalizar` lo haga).
+**Las cuatro páginas legales son un punto de partida, no asesoramiento legal.** Están escritas en neutro, con marcadores visibles del tipo `[your company]` y un aviso al principio de cada una. Hay que rellenar esos huecos y comprobar qué exige la normativa de tu país antes de publicar.
+
+**El nombre y el correo aparecen dentro del texto de las páginas.** No se sustituyen solos: hay que editarlos (o dejar que `/personalizar` lo haga).
 
 ---
 

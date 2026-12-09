@@ -3,6 +3,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Hero from '../components/Hero.astro';
 import Seo from '../components/Seo.astro';
+import CreditIsland from '../components/CreditIsland.astro';
 import type { BreadcrumbItem, ItemListEntry, Props as SeoProps } from '../components/Seo.astro';
 import { site } from '@config';
 import { withBase } from '../lib/url';
@@ -136,10 +137,17 @@ const {
       )
     }
 
-    <main id="contenido">
+    <main id="main">
       <slot />
     </main>
 
     <Footer currentPath={currentPath} />
+
+    {/*
+      Último del documento a propósito: así el crédito no se interpone entre
+      el contenido y el pie ni en la lectura ni al tabular. Que flote abajo a
+      la derecha lo decide su CSS, no su posición aquí.
+    */}
+    <CreditIsland />
   </body>
 </html>

@@ -10,6 +10,8 @@ import CoverPlaceholder from '../../components/CoverPlaceholder.astro';
 import { getPublishedProjects } from '../../lib/projects';
 import { categoryLabel } from '@config';
 import { withBase } from '../../lib/url';
+import { resolveImage } from '../../lib/brand';
+import { t } from '../../i18n';
 
 export async function getStaticPaths() {
   const projects = await getPublishedProjects();
@@ -32,6 +34,23 @@ const related = projects
   .slice(0, 3);
 
 const label = categoryLabel(entry.data.category);
+
+// Igual que en las tarjetas: la portada viene como texto del frontmatter y
+// `<Image>` necesita la imagen ya resuelta.
+const coverImage = entry.data.cover
+  ? resolveImage(entry.data.cover, `portada de "${entry.id}"`)
+  : undefined;
+
+// `<Image>` tiene una firma para imágenes importadas y otra para URLs
+// remotas, y no acepta la unión sin resolver, así que los atributos se
+// declaran una vez y las dos ramas solo cambian el `src`. Es el mismo
+// patrón de Avatar.astro.
+const coverAttrs = {
+  alt: entry.data.coverAlt ?? t.project.coverAlt(entry.data.title),
+  width: 1200,
+  height: 900,
+  loading: 'eager' as const,
+};
 ---
 
 <BaseLayout
@@ -49,7 +68,7 @@ const label = categoryLabel(entry.data.category);
   modifiedTime={entry.data.updated}
   section={label}
   tags={entry.data.tags}
-  breadcrumbs={[{ label: 'Inicio', href: withBase('/') }, { label: entry.data.title }]}
+  breadcrumbs={[{ label: t.home.link, href: withBase('/') }, { label: entry.data.title }]}
 >
   <article class="container section project-detail">
     <ContentHeader title={entry.data.title} badgeLabel={label} badgeHref={`${withBase('/')}#${entry.data.category}`}>
@@ -58,16 +77,12 @@ const label = categoryLabel(entry.data.category);
 
     <figure class="featured-image">
       {
-        entry.data.cover ? (
-          <Image
-            src={entry.data.cover}
-            alt={entry.data.coverAlt ?? `Portada de ${entry.data.title}`}
-            width={1200}
-            height={900}
-            loading="eager"
-          />
-        ) : (
+        coverImage === undefined ? (
           <CoverPlaceholder ratio="4 / 3" />
+        ) : typeof coverImage === 'string' ? (
+          <Image src={coverImage} {...coverAttrs} />
+        ) : (
+          <Image src={coverImage} {...coverAttrs} />
         )
       }
     </figure>
@@ -80,7 +95,7 @@ const label = categoryLabel(entry.data.category);
       related.length > 0 && (
         <section class="related" aria-labelledby="related-title">
           <h2 id="related-title" class="related__title text-h2">
-            Más proyectos
+            {t.project.related}
           </h2>
           <div class="related__grid">
             {related.map((p) => (
