@@ -22,9 +22,9 @@ This is the second example page. Like the first one, **all of its content is a M
 
 | Phase | Length | Deliverables |
 |-------|--------|--------------|
-| Discovery | 2–4 weeks | Research, definition |
-| Design | 4–8 weeks | Prototypes, interface |
-| Validation | 2–4 weeks | Testing, iteration |
+| Briefing | 1 week | Goals, scope, quote |
+| Production | 2–6 weeks | First version, reviews |
+| Delivery | 1 week | Final files, handover |
 
 > If you only need one page, remove the other one from `nav` and `hero.ctas` in `site.config.ts`.
 

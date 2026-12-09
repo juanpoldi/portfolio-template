@@ -1,6 +1,6 @@
 ---
 title: Proyecto 4
-description: Caso de estudio de ejemplo número 4. Sustitúyelo por uno de tus proyectos.
+description: Proyecto de ejemplo número 4. Sustitúyelo por uno de tus proyectos.
 category: category-2
 date: 2026-09-01
 tags: [example]
@@ -8,7 +8,7 @@ draft: false
 order: 4
 ---
 
-Este es un caso de estudio de ejemplo. **Todo su contenido es un archivo Markdown**: `src/content/projects/es/proyecto-4.md`. Reescríbelo con uno de tus proyectos.
+Este es un proyecto de ejemplo. **Todo su contenido es un archivo Markdown**: `src/content/projects/es/proyecto-4.md`. Reescríbelo con uno de tus proyectos.
 
 ## Tantos proyectos como necesites
 
@@ -37,21 +37,21 @@ Este proyecto es de la **Categoría 2**. Los nombres de las categorías se cambi
 
 ## Qué puedes escribir
 
-Debajo de los campos va el caso de estudio en sí, en Markdown. Una estructura habitual:
+Debajo de los campos va el proyecto en sí, en Markdown. Una estructura habitual, sea cual sea tu oficio:
 
-1. **Contexto**: el problema, el cliente y tu papel.
-2. **Proceso**: investigación, ideas, prototipos y pruebas.
-3. **Solución**: qué diseñaste y por qué.
+1. **Contexto**: el encargo, el cliente y tu papel.
+2. **Proceso**: cómo lo abordaste y las decisiones clave.
+3. **El trabajo**: lo que hiciste, con imágenes, vídeo o enlaces.
 4. **Resultado**: qué cambió, con cifras si las tienes.
 
-> Una cita se ve así. Úsala para un hallazgo de la investigación o las palabras de un cliente.
+> Una cita se ve así. Úsala para las palabras de un cliente o una idea que quieras destacar.
 
 Las tablas sirven para comparar el antes y el después:
 
 | Métrica | Antes | Después |
 |---------|-------|---------|
-| Tiempo de la tarea | 45 s | 18 s |
-| Tasa de abandono | 40 % | 12 % |
+| Visitas al mes | 1.200 | 4.800 |
+| Solicitudes al mes | 3 | 11 |
 
 Y los bloques de código, si tu trabajo incluye desarrollo:
 

@@ -37,7 +37,7 @@ Below them goes the content, in Markdown. You can use:
 ```markdown
 ## My experience
 
-I'm a **product designer** with eight years of experience.
+I'm a **photographer** with eight years of experience.
 ```
 
 ## Your language

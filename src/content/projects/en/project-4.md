@@ -1,6 +1,6 @@
 ---
 title: Project 4
-description: Example case study number 4. Replace it with one of your own projects.
+description: Example project number 4. Replace it with one of your own projects.
 category: category-2
 date: 2026-09-01
 tags: [example]
@@ -8,7 +8,7 @@ draft: false
 order: 4
 ---
 
-This is an example case study. **All of its content is a Markdown file**: `src/content/projects/en/project-4.md`. Rewrite it with one of your own projects.
+This is an example project. **All of its content is a Markdown file**: `src/content/projects/en/project-4.md`. Rewrite it with one of your own projects.
 
 ## As many projects as you need
 
@@ -37,21 +37,21 @@ This project belongs to **Category 2**. The names of the categories are set in `
 
 ## What you can write
 
-Below the fields goes the case study itself, in Markdown. A common structure:
+Below the fields goes the project itself, in Markdown. A common structure, whatever your field:
 
-1. **Context**: the problem, the client and your role.
-2. **Process**: research, ideas, prototypes and tests.
-3. **Solution**: what you designed and why.
+1. **Context**: the brief, the client and your role.
+2. **Process**: how you approached it and the key decisions.
+3. **The work**: what you made, with images, video or links.
 4. **Outcome**: what changed, with figures where you have them.
 
-> A quote looks like this. Use it for a research insight or a client's words.
+> A quote looks like this. Use it for a client's words or an idea you want to stand out.
 
 Tables are useful for comparing before and after:
 
 | Metric | Before | After |
 |--------|--------|-------|
-| Task time | 45 s | 18 s |
-| Drop-off rate | 40% | 12% |
+| Visits per month | 1,200 | 4,800 |
+| Enquiries per month | 3 | 11 |
 
 And code blocks, if your work includes development:
 

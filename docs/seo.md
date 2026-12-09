@@ -23,7 +23,7 @@ Las categorías **no** tienen URL propia: son un filtro de la home, expresado co
 
 - **Nunca con barra final.** El canonical, el sitemap, el RSS y los enlaces internos coinciden en esto. Ninguna de las dos formas es mejor para Google; lo que penaliza es mezclarlas.
 - El nombre del `.md` de un proyecto es su slug, salvo que declare uno propio con `slug:` en el frontmatter. Cambiar cualquiera de los dos rompe la URL publicada.
-- Los proyectos pueden organizarse en subcarpetas (`2026/mi-caso.md`), pero la URL sigue siendo plana: `/projects/mi-caso`. Si dos casos resuelven al mismo slug, el build desambigua el segundo con un sufijo (`-2`) y avisa por consola.
+- Los proyectos pueden organizarse en subcarpetas (`2026/mi-proyecto.md`), pero la URL sigue siendo plana: `/projects/mi-proyecto`. Si dos proyectos resuelven al mismo slug, el build desambigua el segundo con un sufijo (`-2`) y avisa por consola.
 - El dominio se define en un único sitio: `url` de `site.config.ts`.
 
 > **Limitación:** `url` debe ser un origen, sin subcarpeta. `https://midominio.com` sirve; `https://midominio.com/portfolio` no, porque las URLs se construyen desde la raíz del dominio y la subcarpeta se perdería.
@@ -76,7 +76,7 @@ Lo que no depende de la página (nombre, rol, correo, redes, idioma, colores) sa
 
 **Sobre el recorte.** Los límites viven en `seo.titleMaxLength` y `seo.descriptionMaxLength`. El recorte respeta las palabras: corta en el último espacio y añade `…`. Aun así es **silencioso**, así que no lo uses como red: escribe los textos a medida.
 
-**Sobre las dimensiones de la imagen.** `og:image:width` y `og:image:height` solo se declaran cuando se conocen de verdad, es decir con la imagen por defecto (1200×630). Las portadas de proyecto son 4:3, y anunciarlas como 1200×630 sería mentirle al scraper. Por eso conviene definir un `ogImage` propio en los casos que quieras difundir.
+**Sobre las dimensiones de la imagen.** `og:image:width` y `og:image:height` solo se declaran cuando se conocen de verdad, es decir con la imagen por defecto (1200×630). Las portadas de proyecto son 4:3, y anunciarlas como 1200×630 sería mentirle al scraper. Por eso conviene definir un `ogImage` propio en los proyectos que quieras difundir.
 
 ---
 
@@ -179,7 +179,7 @@ Para que funcione, rellena `socials` en `site.config.ts`: sin `sameAs` no hay na
 - [ ] El `<title>` tiene sentido y no llega a 60 caracteres, contando el sufijo ` - <nombre del portfolio>`.
 - [ ] La meta description es única y ronda los 150–160.
 - [ ] `coverAlt` describe la imagen, no el proyecto.
-- [ ] Si es un caso destacado, tiene `ogImage` propia de 1200×630.
+- [ ] Si es un proyecto destacado, tiene `ogImage` propia de 1200×630.
 - [ ] El canonical es absoluto y sin barra final.
 - [ ] `npm run build` termina sin errores.
 - [ ] La URL aparece en `dist/sitemap-0.xml` (o no, si es intencionado).

@@ -22,9 +22,9 @@ Esta es la segunda página de ejemplo. Como la primera, **todo su contenido es u
 
 | Fase | Duración | Entregables |
 |------|----------|-------------|
-| Descubrimiento | 2–4 semanas | Investigación, definición |
-| Diseño | 4–8 semanas | Prototipos, interfaz |
-| Validación | 2–4 semanas | Tests, iteración |
+| Encargo | 1 semana | Objetivos, alcance, presupuesto |
+| Producción | 2–6 semanas | Primera versión, revisiones |
+| Entrega | 1 semana | Archivos finales, traspaso |
 
 > Si solo necesitas una página, quita la otra de `nav` y `hero.ctas` en `site.config.ts`.
 

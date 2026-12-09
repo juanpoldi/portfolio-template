@@ -37,7 +37,7 @@ const projects = defineCollection({
       category: z.enum(categoryIds),
       /**
        * Portada del proyecto. Si se omite, se pinta un marcador en su lugar y
-       * el build no falla: así se puede empezar un caso de estudio antes de
+       * el build no falla: así se puede empezar un proyecto antes de
        * tener la imagen.
        */
       cover: z.string().optional(),

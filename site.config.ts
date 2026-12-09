@@ -52,7 +52,7 @@ export interface Category {
    * que aparece en la URL al filtrar (`/#category-1`). Sin espacios ni tildes.
    */
   id: string;
-  /** Nombre visible: 'Product Design'. */
+  /** Nombre visible: 'Photography', 'Web Development', 'Illustration'… */
   label: string;
   /** Descripción para el SEO de la página de categoría. */
   description: string;

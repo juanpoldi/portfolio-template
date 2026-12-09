@@ -84,12 +84,12 @@ email: hola@tudominio.com
 nombre_corto:                     # para el acceso directo del móvil; Android corta sobre los 12 caracteres
 
 # ─── Identidad ──────────────────────────────────────────────────
-rol: Diseñador UX                 # tu profesión; aparece en los datos estructurados
+rol: Fotógrafa                    # tu profesión (desarrolladora, ilustrador, arquitecta…); aparece en los datos estructurados
 tagline: Portfolio Template       # descriptor corto; a mano para tus textos, no alimenta ninguna etiqueta
 descripcion: >                    # pie de página y respaldo SEO (máx. 160 caracteres)
-  Diseñador UX enfocado en productos digitales claros y accesibles.
+  Fotógrafa de producto y retrato para marcas pequeñas.
 descripcion_home: >               # meta description de la home (máx. 160 caracteres)
-  Diseñador UX especializado en producto digital, investigación y sistemas de diseño.
+  Fotógrafa en Madrid: producto, retrato y campañas para marcas pequeñas y estudios.
 
 # ─── Contacto (opcional) ────────────────────────────────────────
 telefono:                         # déjalo vacío si no quieres publicarlo
@@ -108,10 +108,10 @@ locale:                           # opcional: si lo dejas vacío se deriva del i
 redes:
   - linkedin | https://www.linkedin.com/in/tu-perfil
   - github   | https://github.com/tu-usuario
-  - dribbble | https://dribbble.com/tu-usuario
+  - instagram | https://www.instagram.com/tu-usuario
 
 # ─── Hero (la portada de la home) ───────────────────────────────
-hero_titulo: Diseño experiencias digitales centradas en las personas   # máx. 60
+hero_titulo: Fotografía que cuenta lo que hace tu marca   # máx. 60
 hero_intro: >
   Dos frases sobre lo que haces y para quién.
 hero_imagen: src/assets/mi-portada.jpg   # opcional: en blanco se pinta un marcador
@@ -143,9 +143,9 @@ nota_pie:
 # El identificador es lo que escribes en el `category` de cada
 # proyecto. Sin espacios ni tildes. Puedes tener las que quieras.
 categorias:
-  category-1: Diseño de Producto | Descripción para el SEO de la categoría.
-  category-2: Investigación UX | Descripción para el SEO de la categoría.
-  category-3: Sistemas de Diseño | Descripción para el SEO de la categoría.
+  category-1: Producto | Descripción para el SEO de la categoría.
+  category-2: Retrato | Descripción para el SEO de la categoría.
+  category-3: Campañas | Descripción para el SEO de la categoría.
 
 # ─── Datos legales (para el aviso legal y la privacidad) ────────
 titular: Tu Nombre Completo

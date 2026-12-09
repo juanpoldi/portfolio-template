@@ -10,7 +10,7 @@ updated: 2024-12-01
 
 ## Información general
 
-Este sitio web es un portfolio personal con fines profesionales y de exposición de trabajos de diseño. La información que contiene tiene carácter meramente informativo.
+Este sitio web es un portfolio personal con fines profesionales y de exposición de los trabajos de su titular. La información que contiene tiene carácter meramente informativo.
 
 ### Titular del sitio
 

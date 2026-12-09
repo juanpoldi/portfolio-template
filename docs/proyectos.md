@@ -1,40 +1,40 @@
 # Publicar un proyecto
 
-Un caso de estudio es un archivo Markdown en la carpeta de tu idioma: `src/content/projects/en/` o `src/content/projects/es/`, según `lang` en `site.config.ts`. Puedes tener tantos como quieras. No hay que tocar ningún `.astro`: la página, la URL, la entrada del RSS y la del sitemap se generan solas.
+Un proyecto es un archivo Markdown en la carpeta de tu idioma: `src/content/projects/en/` o `src/content/projects/es/`, según `lang` en `site.config.ts`. Puedes tener tantos como quieras. No hay que tocar ningún `.astro`: la página, la URL, la entrada del RSS y la del sitemap se generan solas.
 
 ---
 
 ## 1. Crea el archivo
 
 ```
-src/content/projects/es/mi-caso.md
+src/content/projects/es/mi-proyecto.md
 ```
 
-**El nombre del archivo es la URL.** `mi-caso.md` se publica en `/projects/mi-caso`. Si lo renombras después de publicarlo, la URL antigua deja de existir y pierdes su posicionamiento.
+**El nombre del archivo es la URL.** `mi-proyecto.md` se publica en `/projects/mi-proyecto`. Si lo renombras después de publicarlo, la URL antigua deja de existir y pierdes su posicionamiento.
 
 Usa minúsculas, guiones y sin acentos: `rediseno-checkout.md`, no `Rediseño Checkout.md`.
 
 ### Subcarpetas
 
-Puedes organizar los casos por año o por cliente sin que cambie la URL:
+Puedes organizar los proyectos por año o por cliente sin que cambie la URL:
 
 ```
-src/content/projects/es/2026/mi-caso.md   →  /projects/mi-caso
+src/content/projects/es/2026/mi-proyecto.md   →  /projects/mi-proyecto
 ```
 
 La URL es siempre plana. La carpeta es solo para tu orden interno.
 
-### Si dos casos coinciden en el slug
+### Si dos proyectos coinciden en el slug
 
 El build no genera dos veces la misma URL: el segundo recibe un sufijo y avisa por consola.
 
 ```
-[slug] "2026/mi-caso" resuelve al slug "mi-caso", que ya usa "mi-caso". Se publica como "mi-caso-2".
+[slug] "2026/mi-proyecto" resuelve al slug "mi-proyecto", que ya usa "mi-proyecto". Se publica como "mi-proyecto-2".
 ```
 
-El que gana el slug base es el menos anidado, así que archivar un caso viejo en una subcarpeta nunca le quita la URL a uno que ya está publicado en la raíz.
+El que gana el slug base es el menos anidado, así que archivar un proyecto viejo en una subcarpeta nunca le quita la URL a uno que ya está publicado en la raíz.
 
-> Es una red de seguridad, no una forma de nombrar. Una URL acabada en `-2` no le dice nada a nadie, y si más tarde renombras el archivo que se quedó con el slug base, el sufijo salta a otro caso y su URL cambia. Cuando veas el aviso, elige un nombre distinto o declara un `slug` propio.
+> Es una red de seguridad, no una forma de nombrar. Una URL acabada en `-2` no le dice nada a nadie, y si más tarde renombras el archivo que se quedó con el slug base, el sufijo salta a otro proyecto y su URL cambia. Cuando veas el aviso, elige un nombre distinto o declara un `slug` propio.
 
 ---
 
@@ -55,7 +55,7 @@ date: 2025-03-14
 
 | Campo | Detalles |
 |---|---|
-| `title` | Título del caso. Aparece como `<h1>` y en el `<title>` de la pestaña. |
+| `title` | Título del proyecto. Aparece como `<h1>` y en el `<title>` de la pestaña. |
 | `description` | Resumen de una o dos frases. Es la meta description, así que apunta a 150–160 caracteres. |
 | `category` | Uno de los `id` de `categories` en `site.config.ts` (de serie, `category-1`, `category-2` y `category-3`). Cualquier otro valor detiene el build. |
 | `date` | **Sin comillas**: `date: 2025-03-14`. Ordena la home y es la fecha de publicación en el RSS y en los datos estructurados. |
@@ -63,7 +63,7 @@ date: 2025-03-14
 ### La portada es opcional
 
 `cover` y `coverAlt` puedes omitirlos: en su lugar se pinta un marcador del mismo
-tamaño que ocupará la imagen, así que puedes publicar el caso y añadir la portada
+tamaño que ocupará la imagen, así que puedes publicar el proyecto y añadir la portada
 después sin que nada se descoloque.
 
 | Campo | Detalles |
@@ -79,12 +79,12 @@ que lo escribas tú.
 
 ```yaml
 updated: 2025-06-01          # fecha de la última revisión
-tags: [checkout, ecommerce]  # temas del caso; aparecen en el RSS
+tags: [checkout, ecommerce]  # temas del proyecto; aparecen en el RSS
 slug: rediseno-checkout      # URL propia, distinta del nombre del archivo
 draft: true                  # ver más abajo
 seoTitle: Título alternativo solo para Google
 seoDescription: Descripción alternativa solo para buscadores y redes
-ogImage: /og/mi-caso.png     # imagen al compartir, idealmente 1200×630
+ogImage: /og/mi-proyecto.png     # imagen al compartir, idealmente 1200×630
 noindex: true                # oculta la página de los buscadores
 ```
 
@@ -111,14 +111,14 @@ controlas. Para un portfolio, lo sensato es alojar las imágenes tú.
 **Portada local.** Déjala en `public/` y referénciala con ruta absoluta:
 
 ```yaml
-cover: /images/mi-caso/portada.jpg
+cover: /images/mi-proyecto/portada.jpg
 ```
 
 Las locales funcionan, pero Astro no las optimiza: guárdalas ya comprimidas y a un tamaño razonable (1200 px de ancho basta).
 
 **Escribir un buen `coverAlt`.** Describe lo que se ve, no lo que significa. «Persona comprando desde el móvil con la pantalla de pago abierta», no «Imagen del proyecto de checkout» ni «Portada».
 
-**`ogImage` aparte.** La portada se recorta a 4:3, pero las redes sociales usan 1200×630. Si no defines `ogImage`, se comparte la portada y se recortará mal. Para los casos que quieras difundir, añade una imagen 1200×630.
+**`ogImage` aparte.** La portada se recorta a 4:3, pero las redes sociales usan 1200×630. Si no defines `ogImage`, se comparte la portada y se recortará mal. Para los proyectos que quieras difundir, añade una imagen 1200×630.
 
 ---
 
@@ -156,7 +156,7 @@ const ejemplo = true;
 npm run dev
 ```
 
-Abre `http://localhost:4321/projects/mi-caso`. Antes de dar por bueno el caso:
+Abre `http://localhost:4321/projects/mi-proyecto`. Antes de dar por bueno el proyecto:
 
 - [ ] La portada se ve bien recortada a 4:3.
 - [ ] La etiqueta de categoría muestra el nombre correcto y lleva a la home ya filtrada.
@@ -170,7 +170,7 @@ Y antes de desplegar:
 npm run build
 ```
 
-Si el build pasa, se ha generado `dist/projects/mi-caso/index.html`.
+Si el build pasa, se ha generado `dist/projects/mi-proyecto/index.html`.
 
 ---
 
@@ -180,7 +180,7 @@ Si el build pasa, se ha generado `dist/projects/mi-caso/index.html`.
 |---|---|
 | Home | Ordenado por `date`, del más reciente al más antiguo. |
 | Filtro de la home | Al pulsar su categoría (`/#category-2`). |
-| «Más proyectos» | Al pie de los casos de su misma categoría, máximo 3. |
+| «Más proyectos» | Al pie de los proyectos de su misma categoría, máximo 3. |
 | `/rss.xml` | Con su título, descripción, fecha y tags. |
 | `sitemap-0.xml` | Salvo que lleve `noindex: true`. |
 

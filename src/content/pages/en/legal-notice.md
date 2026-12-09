@@ -10,7 +10,7 @@ updated: 2024-12-01
 
 ## General information
 
-This website is a personal portfolio used for professional purposes and to showcase design work. The information it contains is for information only.
+This website is a personal portfolio used for professional purposes and to showcase the owner's work. The information it contains is for information only.
 
 ### Site owner
 

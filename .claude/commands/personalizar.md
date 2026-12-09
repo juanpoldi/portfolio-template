@@ -65,7 +65,7 @@ Los 6 archivos de `src/content/projects/<idioma>/` son proyectos de ejemplo («P
 - Si `borrar_proyectos_ejemplo: si`, bórralos y avisa de que la home quedará vacía hasta que publiquen el primero (`docs/proyectos.md` explica cómo).
 - Si no, déjalos **intactos** y recuérdales que son de ejemplo.
 
-**Nunca los reescribas por tu cuenta**: inventar casos de estudio atribuidos a una persona real no es aceptable.
+**Nunca los reescribas por tu cuenta**: inventar proyectos atribuidos a una persona real no es aceptable.
 
 ## 6. README
 

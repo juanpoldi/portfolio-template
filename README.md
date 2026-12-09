@@ -1,6 +1,6 @@
 # Portfolio Template
 
-Portfolio personal de diseño UX construido con [Astro](https://astro.build). Sitio estático, accesible y orientado a contenido, con casos de estudio gestionados como colecciones de Markdown, modo claro/oscuro y SEO listo para producción.
+Plantilla de portfolio personal construida con [Astro](https://astro.build), para cualquier persona que quiera mostrar su trabajo: diseño, desarrollo, fotografía, ilustración, arquitectura, escritura, consultoría… Sitio estático, accesible y orientado a contenido, con los proyectos gestionados como colecciones de Markdown, modo claro/oscuro y SEO listo para producción.
 
 ## 🚀 Empezar
 
@@ -16,7 +16,7 @@ Para hacerlo tuyo, edita **`site.config.ts`** — es el único archivo con tus d
 | Guía | Para qué |
 |---|---|
 | [PERSONALIZAR.md](PERSONALIZAR.md) | Poner tu dominio, tu nombre y tus datos tras clonar. |
-| [docs/proyectos.md](docs/proyectos.md) | Publicar un caso de estudio. |
+| [docs/proyectos.md](docs/proyectos.md) | Publicar un proyecto. |
 | [docs/paginas.md](docs/paginas.md) | Crear o editar páginas estáticas. |
 | [docs/idiomas.md](docs/idiomas.md) | Cambiar el idioma o añadir uno nuevo. |
 | [docs/seo.md](docs/seo.md) | Cómo funciona el SEO de cada URL. |
@@ -27,7 +27,7 @@ Para hacerlo tuyo, edita **`site.config.ts`** — es el único archivo con tus d
 - **Configuración en un solo archivo**: dominio, subruta, idioma, identidad, navegación, textos del hero y ajustes SEO.
 - **Instalable en cualquier URL**: en la raíz de un dominio o en una subcarpeta, con un solo campo (`basePath`).
 - **Cualquier idioma**: los textos de la interfaz viven en `src/i18n/`; vienen inglés y español.
-- **Casos de estudio** como Markdown tipado, filtrables por categoría desde la portada.
+- **Proyectos** como Markdown tipado, filtrables por categoría desde la portada. Las categorías las defines tú: disciplinas, tipos de encargo, clientes…
 - **Páginas de contenido** (acerca de, servicios y legales) también en Markdown.
 - **Modo claro/oscuro** mediante design tokens (`src/styles/tokens.css`).
 - **SEO y GEO**: Open Graph completo, Twitter Cards y datos estructurados (`Person`, `CreativeWork`, `BreadcrumbList`).
@@ -63,7 +63,7 @@ Para hacerlo tuyo, edita **`site.config.ts`** — es el único archivo con tus d
     └── styles/
 ```
 
-## 📝 Añadir un caso de estudio
+## 📝 Añadir un proyecto
 
 Crea un Markdown en la carpeta de tu idioma: `src/content/projects/en/` o `src/content/projects/es/`. El nombre del archivo es la URL, salvo que declares un `slug` propio. Puedes añadir tantos como quieras.
 
@@ -78,7 +78,7 @@ date: 2026-01-15
 tags: [checkout, ecommerce]
 ---
 
-Contenido del caso de estudio…
+Contenido del proyecto…
 ```
 
 Los detalles —campos opcionales, imágenes, borradores— están en [docs/proyectos.md](docs/proyectos.md).
