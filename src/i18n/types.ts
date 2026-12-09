@@ -97,16 +97,14 @@ export interface UiStrings {
    */
   credit: {
     /**
-     * El texto de la isla, partido en tres para dejar los dos enlaces en medio:
+     * El texto de la isla, delante del enlace:
      *
-     *   {before} [Juanpol] {between} [Comunidad UX Fomo]{after}
+     *   {before} [Juanpol]
      *
-     * Los dos nombres son marcas y no se traducen. Tampoco «Juanpol» dentro
-     * de `dialog.contact`.
+     * «Juanpol» es una marca y no se traduce, tampoco dentro de
+     * `dialog.contact`.
      */
     before: string;
-    between: string;
-    after: string;
     /** Nombre de la isla como región. Solo lo oye un lector de pantalla. */
     region: string;
     /**

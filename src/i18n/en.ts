@@ -52,8 +52,6 @@ export const en: UiStrings = {
 
   credit: {
     before: 'Created by',
-    between: 'and the',
-    after: '.',
     region: 'Template credit',
     trigger: 'Remove this credit',
     dialog: {

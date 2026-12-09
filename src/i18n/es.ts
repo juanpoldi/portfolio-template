@@ -52,8 +52,6 @@ export const es: UiStrings = {
 
   credit: {
     before: 'Creado por',
-    between: 'y la',
-    after: '.',
     region: 'Crédito de la plantilla',
     trigger: 'Quitar este crédito',
     dialog: {
