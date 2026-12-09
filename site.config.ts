@@ -68,7 +68,7 @@ export interface SiteConfig {
    *
    *   '/'                        → https://midominio.com
    *   '/portfolio'               → https://midominio.com/portfolio
-   *   '/proyectos/portfolio'     → https://midominio.com/proyectos/portfolio
+   *   '/proyectos/portfolio-template' → https://midominio.com/proyectos/portfolio-template
    *
    * Da igual si la escribes con o sin barras a los lados: se normaliza.
    * La variable de entorno `PUBLIC_BASE_PATH` tiene prioridad sobre este

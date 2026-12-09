@@ -1,5 +1,5 @@
 {
-  "name": "portfolio",
+  "name": "portfolio-template",
   "type": "module",
   "version": "0.0.1",
   "description": "Plantilla de portfolio para diseñadores UX, construida con Astro.",
