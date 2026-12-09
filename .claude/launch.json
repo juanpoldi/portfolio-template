@@ -2,13 +2,13 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "portfolio-ux",
+      "name": "portfolio",
       "runtimeExecutable": "npx",
       "runtimeArgs": ["astro", "preview", "--port", "4330"],
       "port": 4330
     },
     {
-      "name": "portfolio-ux-dev",
+      "name": "portfolio-dev",
       "runtimeExecutable": "npx",
       "runtimeArgs": ["astro", "dev", "--port", "4331"],
       "port": 4331

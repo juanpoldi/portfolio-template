@@ -85,7 +85,7 @@ nombre_corto:                     # para el acceso directo del móvil; Android c
 
 # ─── Identidad ──────────────────────────────────────────────────
 rol: Diseñador UX                 # tu profesión; aparece en los datos estructurados
-tagline: Portfolio UX             # descriptor corto; a mano para tus textos, no alimenta ninguna etiqueta
+tagline: Portfolio Template       # descriptor corto; a mano para tus textos, no alimenta ninguna etiqueta
 descripcion: >                    # pie de página y respaldo SEO (máx. 160 caracteres)
   Diseñador UX enfocado en productos digitales claros y accesibles.
 descripcion_home: >               # meta description de la home (máx. 160 caracteres)

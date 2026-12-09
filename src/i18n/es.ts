@@ -56,8 +56,8 @@ export const es: UiStrings = {
     trigger: 'Quitar este crédito',
     dialog: {
       title: '¿Quieres quitar el crédito? Hablemos.',
-      body: 'Esta plantilla es gratuita, y este crédito es lo que la mantiene así. Si necesitas quitarlo —porque es el portfolio de un cliente, porque hay una marca detrás o por cualquier otra razón—, escríbeme y lo vemos. Casi siempre hay una forma de que encaje.',
-      note: 'Quitarlo requiere una licencia Pro, pero no te la vendo desde aquí: cuéntame primero tu caso.',
+      body: 'Esta plantilla es gratuita para uso no comercial, y este crédito es lo que la mantiene así. Quitarlo, o usarla con fines comerciales —el portfolio de un cliente, una marca—, requiere una licencia comercial, que todavía no está disponible. Si te interesa, escríbeme.',
+      note: 'Mientras tanto, el crédito tiene que quedarse visible: lo exige la licencia.',
       contact: 'Hablar con Juanpol',
       dismiss: 'Entendido',
     },

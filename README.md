@@ -1,4 +1,4 @@
-# Portfolio UX
+# Portfolio Template
 
 Portfolio personal de diseño UX construido con [Astro](https://astro.build). Sitio estático, accesible y orientado a contenido, con casos de estudio gestionados como colecciones de Markdown, modo claro/oscuro y SEO listo para producción.
 
@@ -109,22 +109,26 @@ La plantilla viene en inglés. El idioma se cambia con un campo, `lang`, que eli
 
 ## 📄 Licencia
 
-[Portfolio UX Community License v1.0](LICENSE.md) — gratuita, con el código a la vista.
+[Portfolio Template Noncommercial License v1.0](LICENSE.md) — gratuita para uso no comercial.
 
 **Puedes**, sin pedir permiso ni pagar nada:
 
-- Publicar tu portfolio con ella y **cobrar por tu trabajo**.
-- Construir con ella el sitio de un cliente y facturárselo.
+- Publicar tu propio portfolio personal, también para buscar trabajo o encargos.
 - Cambiar lo que quieras: colores, tipografía, componentes, estructura.
+- Usarla para aprender, en clase o en proyectos sin ánimo de lucro.
 - Publicar en abierto el repositorio de *tu* sitio ya personalizado.
 
 **No puedes**:
 
+- Usarla con fines comerciales: sitios para clientes, de empresas o marcas, o
+  dentro de productos, servicios o cursos de pago.
 - Redistribuir o revender la plantilla como plantilla, tema o kit de inicio.
-- Quitar el crédito de la plantilla (`showCredit` en `site.config.ts`), que se
-  muestra en una isla flotante en todas las páginas. Desactivarlo requiere una
-  licencia Pro; si lo necesitas, escríbeme antes y lo vemos.
+- Quitar el crédito «Creado por Juanpol» (`showCredit` en `site.config.ts`), que
+  se muestra en una isla flotante en todas las páginas.
+
+**¿Uso comercial?** La licencia comercial todavía no está disponible. Si te
+interesa, escríbeme a juan@juanpol.com.
 
 El resumen es orientativo; lo que obliga es el [texto de la licencia](LICENSE.md).
-Las dependencias, los iconos y la tipografía tienen sus propias licencias, todas
-compatibles con el uso comercial: están en [THIRD-PARTY.md](THIRD-PARTY.md).
+Las dependencias, los iconos y la tipografía tienen sus propias licencias: están
+en [THIRD-PARTY.md](THIRD-PARTY.md).

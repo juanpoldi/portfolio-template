@@ -1,6 +1,6 @@
 # Componentes de terceros
 
-Portfolio UX incorpora software y tipografías de terceros. Cada uno se rige por
+Portfolio Template incorpora software y tipografías de terceros. Cada uno se rige por
 su propia licencia, no por la [licencia de la plantilla](LICENSE.md). Sus
 condiciones prevalecen sobre esta en lo que a ellos respecta.
 

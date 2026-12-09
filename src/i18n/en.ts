@@ -56,8 +56,8 @@ export const en: UiStrings = {
     trigger: 'Remove this credit',
     dialog: {
       title: 'Want to remove the credit? Let’s talk.',
-      body: 'This template is free, and this credit is what keeps it that way. If you need to remove it — a client portfolio, a brand behind it, whatever the reason — drop me a line and we’ll work it out. There is almost always a way.',
-      note: 'Removing it needs a Pro licence, but I’m not selling you one here: tell me about your case first.',
+      body: 'This template is free for non-commercial use, and this credit is what keeps it that way. Removing it, or using the template commercially — a client portfolio, a brand — needs a commercial licence, which isn’t available yet. If you’re interested, drop me a line.',
+      note: 'In the meantime, the credit has to stay visible: the licence requires it.',
       contact: 'Talk to Juanpol',
       dismiss: 'Got it',
     },

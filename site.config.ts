@@ -68,7 +68,7 @@ export interface SiteConfig {
    *
    *   '/'                        → https://midominio.com
    *   '/portfolio'               → https://midominio.com/portfolio
-   *   '/proyectos/portfolio-ux'  → https://midominio.com/proyectos/portfolio-ux
+   *   '/proyectos/portfolio'     → https://midominio.com/proyectos/portfolio
    *
    * Da igual si la escribes con o sin barras a los lados: se normaliza.
    * La variable de entorno `PUBLIC_BASE_PATH` tiene prioridad sobre este
@@ -152,9 +152,10 @@ export interface SiteConfig {
    * Crédito de la plantilla: la isla flotante que aparece abajo a la derecha
    * en todas las páginas.
    *
-   * La licencia gratuita obliga a mantenerlo en `true`: es lo que pagas por
-   * usar la plantilla sin pagar. Desactivarlo requiere una licencia Pro, y
-   * tampoco vale neutralizarlo por CSS o JavaScript.
+   * La licencia (gratuita, solo para uso no comercial) obliga a mantenerlo en
+   * `true`: es lo que pagas por usar la plantilla sin pagar. Tampoco vale
+   * neutralizarlo por CSS o JavaScript. Solo la futura licencia comercial,
+   * que todavía no está disponible, permitirá desactivarlo.
    *
    * Si necesitas quitarlo, el botón de la propia isla te explica cómo.
    *
