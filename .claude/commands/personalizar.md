@@ -27,7 +27,9 @@ Si faltan datos **obligatorios** (`dominio`, `nombre`, `email`), pregúntalos **
 
 Rellena todos los campos con los datos recibidos, respetando la interfaz `SiteConfig` y **conservando los comentarios explicativos** del archivo.
 
-`basePath` sale de `subruta` (normalízalo a `/` o a `/algo`), `lang` de `idioma` y `footerNote` de `nota_pie`; si `nota_pie` viene vacío, deja el campo fuera y el pie no pinta nada. **`locale` déjalo sin declarar** salvo que lo pidan: se deriva solo de `lang`.
+La configuración viene con textos de ejemplo: los campos valen `example.name`, `example.heroTitle`, `example.pages[0]`… Sustituye cada uno por el texto del formulario, entre comillas. Los que el formulario no traiga, déjalos como `example.…`: siguen mostrando el marcador en el idioma correcto. Las categorías se llaman `category-1`, `category-2` y `category-3`; si cambias sus `id`, cambia también el `category` de los proyectos.
+
+`lang` es una constante justo encima de `export const site` (`const lang = 'en';`), no un campo del objeto. `basePath` sale de `subruta` (normalízalo a `/` o a `/algo`), `lang` de `idioma` y `footerNote` de `nota_pie`; si `nota_pie` viene vacío, deja el campo fuera y el pie no pinta nada. **`locale` déjalo sin declarar** salvo que lo pidan: se deriva solo de `lang`.
 
 No toques `showCredit`: el crédito de la plantilla (la isla flotante de abajo a la derecha) es una condición de la licencia. Si preguntan por quitarlo, remítelos a `LICENSE.md`.
 
@@ -41,27 +43,27 @@ Si el formulario no trae redes, deja `socials: []` — el componente no renderiz
 
 ## 4. Actualizar las páginas de contenido
 
-El nombre y el correo están escritos dentro del texto de estas páginas. Sustitúyelos **todos**:
+Las páginas están en la carpeta del idioma de `lang`: `src/content/pages/<idioma>/` (`en` o `es`). Las de los otros idiomas no se publican: no las toques. El correo de ejemplo aparece dentro del texto: sustitúyelo **siempre**.
 
 | Archivo | Qué contiene |
 |---|---|
-| `src/content/pages/about.md` | `description` del frontmatter, nombre en el cuerpo, correo en el enlace de contacto |
-| `src/content/pages/services.md` | `description`, correo de contacto |
-| `src/content/pages/legal-notice.md` | `description`, marcadores `[placeholder]` |
-| `src/content/pages/privacy.md` | `description`, marcadores `[placeholder]` |
-| `src/content/pages/cookies.md` | `description`, marcadores `[placeholder]` |
-| `src/content/pages/terms.md` | `description`, marcadores `[placeholder]` |
+| `src/content/pages/<idioma>/about.md` | «Page 1»: página de ejemplo que explica cómo se escribe |
+| `src/content/pages/<idioma>/services.md` | «Page 2»: página de ejemplo, con el correo de ejemplo al final |
+| `src/content/pages/<idioma>/legal-notice.md` | `description`, marcadores entre corchetes |
+| `src/content/pages/<idioma>/privacy.md` | `description`, marcadores entre corchetes |
+| `src/content/pages/<idioma>/cookies.md` | `description`, marcadores entre corchetes |
+| `src/content/pages/<idioma>/terms.md` | `description`, marcadores entre corchetes |
 
 **Las cuatro páginas legales son plantillas neutras**, con marcadores visibles (`[your name]`, `[your country or region]`…) y un aviso al principio de que no son asesoramiento legal. Rellena solo los marcadores para los que tengas el dato (nombre, correo, NIF, proveedor de hosting, país). **Deja los demás como están y no borres el aviso**: no inventes datos legales ni des por hecha una jurisdicción. Al terminar, di qué marcadores siguen sin rellenar.
 
-**En `about.md`, pregunta antes de tocar** la biografía, los años de experiencia, la tabla de trayectoria y las herramientas. Son afirmaciones sobre una persona real: no las inventes. Si no te dan esos datos, sustituye solo el nombre y el correo y avisa de que el resto sigue siendo texto de ejemplo.
+**En `about.md` y `services.md`, no inventes contenido.** Son páginas de ejemplo que explican cómo se escriben. Si te dan su texto (biografía, servicios…), escríbelo; si no, déjalas como están y avisa de que siguen siendo de ejemplo. Una biografía inventada son afirmaciones falsas sobre una persona real.
 
 ## 5. Proyectos de ejemplo
 
-Los 13 archivos de `src/content/projects/` son casos ficticios con imágenes de stock.
+Los 6 archivos de `src/content/projects/<idioma>/` son proyectos de ejemplo («Project 1»…) que explican cómo se escribe uno.
 
 - Si `borrar_proyectos_ejemplo: si`, bórralos y avisa de que la home quedará vacía hasta que publiquen el primero (`docs/proyectos.md` explica cómo).
-- Si no, déjalos **intactos** y recuérdales que son ficticios.
+- Si no, déjalos **intactos** y recuérdales que son de ejemplo.
 
 **Nunca los reescribas por tu cuenta**: inventar casos de estudio atribuidos a una persona real no es aceptable.
 
@@ -79,10 +81,10 @@ npm run build
 Después, busca restos de los datos de ejemplo:
 
 ```bash
-grep -rn "Elena Fomo\|elenafomo\|example.com" dist/ src/
+grep -rn "example.com\|Your Name\|Tu nombre" dist/ src/content/
 ```
 
-No debería quedar ninguno. Si alguno persiste, corrígelo y repite.
+No debería quedar ninguno, salvo en las páginas y proyectos de ejemplo que la persona decidió conservar. Si alguno persiste, corrígelo y repite.
 
 ## 8. Resumen
 
@@ -91,7 +93,7 @@ Termina con:
 - Los archivos que has modificado.
 - Los marcadores `[placeholder]` que siguen sin rellenar en las páginas legales.
 - Lo que queda **por hacer a mano**: copiar el avatar en `src/assets/` (de él salen el favicon y los iconos de móvil, no hay nada más que preparar), sustituir `public/og/default.png` (1200×630), subir la imagen del hero, apuntar el dominio en el hosting y validar el JSON-LD en validator.schema.org.
-- Si dejaste texto de ejemplo en `about.md`, dilo claramente.
+- Si dejaste texto de ejemplo en `about.md`, `services.md` o en `site.config.ts` (`example.…`), dilo claramente.
 
 ## Reglas
 

@@ -1,6 +1,14 @@
 import { defineCollection } from 'astro:content';
 import { z } from 'zod';
 import { glob } from 'astro/loaders';
+import { site } from '@config';
+import { contentDir } from './lib/content-dir';
+
+/**
+ * Ids de las categorías declaradas en `site.config.ts`. Un proyecto con una
+ * categoría que no está ahí detiene el build diciendo cuáles valen.
+ */
+const categoryIds = site.categories.map((c) => c.id) as [string, ...string[]];
 
 /** Campos SEO comunes a todas las colecciones. */
 const seoFields = {
@@ -19,14 +27,14 @@ const seoFields = {
 };
 
 const projects = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
+  loader: glob({ pattern: '**/*.md', base: `./${contentDir('projects', site.lang)}` }),
   schema: z
     .object({
       title: z.string(),
       description: z.string(),
       /** Slug de la URL. Si se omite, se usa el nombre del archivo. */
       slug: z.string().optional(),
-      category: z.enum(['product', 'research', 'systems']),
+      category: z.enum(categoryIds),
       /**
        * Portada del proyecto. Si se omite, se pinta un marcador en su lugar y
        * el build no falla: así se puede empezar un caso de estudio antes de
@@ -57,7 +65,7 @@ const projects = defineCollection({
 });
 
 const pages = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/pages' }),
+  loader: glob({ pattern: '**/*.md', base: `./${contentDir('pages', site.lang)}` }),
   schema: z.object({
     title: z.string(),
     description: z.string(),

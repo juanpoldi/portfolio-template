@@ -1,13 +1,13 @@
 # Publicar un proyecto
 
-Un caso de estudio es un archivo Markdown en `src/content/projects/`. No hay que tocar ningún `.astro`: la página, la URL, la entrada del RSS y la del sitemap se generan solas.
+Un caso de estudio es un archivo Markdown en la carpeta de tu idioma: `src/content/projects/en/` o `src/content/projects/es/`, según `lang` en `site.config.ts`. Puedes tener tantos como quieras. No hay que tocar ningún `.astro`: la página, la URL, la entrada del RSS y la del sitemap se generan solas.
 
 ---
 
 ## 1. Crea el archivo
 
 ```
-src/content/projects/mi-caso.md
+src/content/projects/es/mi-caso.md
 ```
 
 **El nombre del archivo es la URL.** `mi-caso.md` se publica en `/projects/mi-caso`. Si lo renombras después de publicarlo, la URL antigua deja de existir y pierdes su posicionamiento.
@@ -19,7 +19,7 @@ Usa minúsculas, guiones y sin acentos: `rediseno-checkout.md`, no `Rediseño Ch
 Puedes organizar los casos por año o por cliente sin que cambie la URL:
 
 ```
-src/content/projects/2026/mi-caso.md   →  /projects/mi-caso
+src/content/projects/es/2026/mi-caso.md   →  /projects/mi-caso
 ```
 
 La URL es siempre plana. La carpeta es solo para tu orden interno.
@@ -46,7 +46,7 @@ El que gana el slug base es el menos anidado, así que archivar un caso viejo en
 ---
 title: Rediseño del checkout
 description: Cómo reducimos el abandono del carrito un 23 % simplificando el proceso de pago a dos pasos.
-category: product
+category: category-1
 cover: src/assets/checkout-portada.jpg
 coverAlt: Persona comprando desde el móvil con la pantalla de pago abierta
 date: 2025-03-14
@@ -57,7 +57,7 @@ date: 2025-03-14
 |---|---|
 | `title` | Título del caso. Aparece como `<h1>` y en el `<title>` de la pestaña. |
 | `description` | Resumen de una o dos frases. Es la meta description, así que apunta a 150–160 caracteres. |
-| `category` | **Solo** `product`, `research` o `systems`. Cualquier otro valor detiene el build. |
+| `category` | Uno de los `id` de `categories` en `site.config.ts` (de serie, `category-1`, `category-2` y `category-3`). Cualquier otro valor detiene el build. |
 | `date` | **Sin comillas**: `date: 2025-03-14`. Ordena la home y es la fecha de publicación en el RSS y en los datos estructurados. |
 
 ### La portada es opcional
@@ -179,7 +179,7 @@ Si el build pasa, se ha generado `dist/projects/mi-caso/index.html`.
 | Sitio | Nota |
 |---|---|
 | Home | Ordenado por `date`, del más reciente al más antiguo. |
-| Filtro de la home | Al pulsar su categoría (`/#research`). |
+| Filtro de la home | Al pulsar su categoría (`/#category-2`). |
 | «Más proyectos» | Al pie de los casos de su misma categoría, máximo 3. |
 | `/rss.xml` | Con su título, descripción, fecha y tags. |
 | `sitemap-0.xml` | Salvo que lleve `noindex: true`. |
@@ -204,10 +204,10 @@ Para publicarlo, cambia a `draft: false` o borra la línea.
 Por la fecha. El campo `order` existe en el esquema pero hoy no se usa.
 
 **¿Puedo añadir una categoría nueva?**
-Sí, pero hay que tocar dos sitios: `categories` en `site.config.ts` y el enum `category` en `src/content.config.ts`. Deben coincidir.
+Sí: añádela a `categories` en `site.config.ts`, con un `id` sin espacios ni tildes, y úsalo en el `category` de tus proyectos. No hay que tocar nada más.
 
 **¿Cómo borro los proyectos de ejemplo?**
-Borra los `.md` que no quieras de `src/content/projects/`. Son casos ficticios de demostración. Si los borras todos, la home queda vacía hasta que publiques el primero.
+Borra los `.md` que no quieras de `src/content/projects/<idioma>/`. Son proyectos de ejemplo que explican cómo se escribe uno. Si los borras todos, la home queda vacía hasta que publiques el primero.
 
 **¿Y las categorías vacías?**
 Su página sigue existiendo y muestra un aviso de que aún no hay proyectos.

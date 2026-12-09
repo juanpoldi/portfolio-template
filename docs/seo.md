@@ -13,11 +13,11 @@ El sitio es estático y se sirve **sin barra final** (`trailingSlash: 'never'`).
 | Tipo | URL | Origen |
 |---|---|---|
 | Home | `/` | `src/pages/index.astro` |
-| Páginas | `/about`, `/services` | `src/content/pages/*.md` + envoltorio |
-| Legales | `/legal/privacy`, … | `src/content/pages/*.md` + envoltorio |
-| Proyectos | `/projects/<slug>` | `src/content/projects/*.md` |
+| Páginas | `/about`, `/services` | `src/content/pages/<idioma>/*.md` + envoltorio |
+| Legales | `/legal/privacy`, … | `src/content/pages/<idioma>/*.md` + envoltorio |
+| Proyectos | `/projects/<slug>` | `src/content/projects/<idioma>/*.md` |
 
-Las categorías **no** tienen URL propia: son un filtro de la home, expresado como fragmento (`/#research`). Los fragmentos no se indexan por separado, así que la señal temática la llevan el `ItemList` de la home y el `about` de cada proyecto (ver §6).
+Las categorías **no** tienen URL propia: son un filtro de la home, expresado como fragmento (`/#category-2`). Los fragmentos no se indexan por separado, así que la señal temática la llevan el `ItemList` de la home y el `about` de cada proyecto (ver §6).
 
 ### Reglas
 
@@ -144,11 +144,11 @@ Los borradores (`draft: true`) también quedan fuera del sitemap, y además no g
 
 Para que funcione, rellena `socials` en `site.config.ts`: sin `sameAs` no hay nada que enlazar.
 
-**Un solo nombre.** El portfolio se presenta con el mismo nombre (`siteName`) en el `<title>`, el `og:title`, el `og:site_name`, el `WebSite` de Schema.org, el manifiesto y el RSS. Un motor generativo reconoce una entidad por repetición coherente: si cada canal la llama de una forma —o si el nombre viene mezclado con un descriptor— la señal se diluye. Por eso el título de la home es el nombre a secas, sin sufijo ni añadidos, y el resto de páginas lo llevan al final: `Acerca de - Elena Fomo`.
+**Un solo nombre.** El portfolio se presenta con el mismo nombre (`siteName`) en el `<title>`, el `og:title`, el `og:site_name`, el `WebSite` de Schema.org, el manifiesto y el RSS. Un motor generativo reconoce una entidad por repetición coherente: si cada canal la llama de una forma —o si el nombre viene mezclado con un descriptor— la señal se diluye. Por eso el título de la home es el nombre a secas, sin sufijo ni añadidos, y el resto de páginas lo llevan al final: `Page 1 - Your Name`.
 
 **Entidades y semántica.** La home declara un `ItemList` con todos los proyectos publicados: su título, su URL y su tema (`about`). Es un índice legible por máquina de todo el portfolio, y hace el trabajo que antes repartían las páginas de categoría — con la ventaja de que un motor generativo lo lee de una sola pasada. Cada proyecto aporta además su propio `about` (categoría) y `keywords` (tags), y los breadcrumbs declaran la jerarquía `Inicio > Proyecto`.
 
-> Los filtros de la home son fragmentos (`/#research`) y Google los normaliza: no son URLs indexables ni deben declararse como tales. Por eso el breadcrumb tiene dos niveles y no tres — el visible y el del `BreadcrumbList` coinciden, que es lo que pide Google.
+> Los filtros de la home son fragmentos (`/#category-2`) y Google los normaliza: no son URLs indexables ni deben declararse como tales. Por eso el breadcrumb tiene dos niveles y no tres — el visible y el del `BreadcrumbList` coinciden, que es lo que pide Google.
 
 **Calidad.** HTML semántico (`<header>`, `<main>`, `<nav>`, `<article>`), un solo `<h1>` por página, `alt` descriptivo en todas las imágenes y contraste accesible en ambos temas.
 

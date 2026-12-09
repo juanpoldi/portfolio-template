@@ -48,8 +48,8 @@ Para hacerlo tuyo, edita **`site.config.ts`** — es el único archivo con tus d
     ├── assets/             # Tus imágenes: avatar, hero, portadas
     ├── components/         # Header, Hero, ProjectCard, Seo, SocialLinks…
     ├── content/
-    │   ├── projects/       # Casos de estudio
-    │   └── pages/          # Acerca de, servicios, legales
+    │   ├── projects/       # Proyectos, una carpeta por idioma (en/, es/)
+    │   └── pages/          # Page 1, Page 2 y legales, una carpeta por idioma
     ├── content.config.ts   # Esquemas del frontmatter
     ├── layouts/
     ├── lib/                # Slugs, URLs de proyecto e iconos del sitio
@@ -65,13 +65,13 @@ Para hacerlo tuyo, edita **`site.config.ts`** — es el único archivo con tus d
 
 ## 📝 Añadir un caso de estudio
 
-Crea un Markdown en `src/content/projects/`. El nombre del archivo es la URL, salvo que declares un `slug` propio.
+Crea un Markdown en la carpeta de tu idioma: `src/content/projects/en/` o `src/content/projects/es/`. El nombre del archivo es la URL, salvo que declares un `slug` propio. Puedes añadir tantos como quieras.
 
 ```markdown
 ---
 title: Rediseño del checkout
 description: Cómo redujimos el abandono del carrito un 23 %.
-category: product          # product | research | systems
+category: category-1       # uno de los ids de `categories` en site.config.ts
 cover: /images/portada.jpg
 coverAlt: Persona comprando desde el móvil
 date: 2026-01-15

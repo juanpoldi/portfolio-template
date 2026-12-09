@@ -5,6 +5,7 @@ import sitemap from '@astrojs/sitemap';
 import icon from 'astro-icon';
 import { site as siteConfig, normalizeBasePath } from './site.config';
 import { resolveSlugs } from './src/lib/slug';
+import { contentDir } from './src/lib/content-dir';
 
 /** Devuelve el bloque de frontmatter de un archivo Markdown. */
 function frontmatterOf(path: string): string {
@@ -53,7 +54,7 @@ function collectNoindexRoutes(): Set<string> {
   const routes = new Set(siteConfig.seo.excludeFromSitemap);
 
   // ── Proyectos ────────────────────────────────────────────────────────
-  const projectsDir = 'src/content/projects';
+  const projectsDir = contentDir('projects', siteConfig.lang);
   const projects = markdownFilesIn(projectsDir).map((file) => {
     const frontmatter = frontmatterOf(join(projectsDir, file));
     return {
@@ -80,7 +81,7 @@ function collectNoindexRoutes(): Set<string> {
     terms: '/legal/terms',
   };
 
-  const pagesDir = 'src/content/pages';
+  const pagesDir = contentDir('pages', siteConfig.lang);
   for (const file of markdownFilesIn(pagesDir)) {
     if (!isHidden(frontmatterOf(join(pagesDir, file)))) continue;
     const slug = file.replace(/\.md$/, '');

@@ -1,6 +1,6 @@
 # Personalizar el portfolio
 
-Este portfolio viene con los datos de una diseñadora ficticia. Para hacerlo tuyo hay que sustituirlos por los tuyos.
+Este portfolio viene con textos de ejemplo genéricos —«Your Name», «Category 1», «Page 1», «Link 1»— que marcan dónde va cada cosa. Para hacerlo tuyo hay que sustituirlos por los tuyos.
 
 **Dos formas de hacerlo:**
 
@@ -48,16 +48,21 @@ En despliegues de previsualización puedes definir la variable de entorno `PUBLI
 
 ## Tu idioma
 
-La plantilla viene **en inglés**. El idioma se declara en un solo campo:
+La plantilla viene **en inglés**. El idioma se declara en una sola línea, justo encima de la configuración:
 
 ```ts
 // site.config.ts
-lang: 'en',          // 'en' y 'es' vienen incluidos
+const lang = 'en';   // 'en' y 'es' vienen incluidos
 ```
 
-Ese valor hace tres cosas: pone el `lang` del `<html>`, elige los textos que la plantilla escribe por su cuenta (los rótulos del menú, «All», la página de error, las etiquetas para lectores de pantalla) y, si no declaras `locale`, deriva el `og:locale` (`en` → `en_US`, `pt-BR` → `pt_BR`).
+Ese valor elige el idioma de todo el portfolio:
 
-Lo que **no** traduce es tu contenido: los textos de `site.config.ts` (rol, tagline, hero, etiquetas del menú y de las categorías), las páginas de `src/content/pages/` y los casos de `src/content/projects/` los escribes tú.
+- **El contenido de ejemplo.** Las páginas y los proyectos viven en una carpeta por idioma (`src/content/pages/en/`, `src/content/pages/es/`, y lo mismo en `projects/`), y solo se publica la del idioma elegido. Los textos de ejemplo de `site.config.ts` —nombre, titular, categorías, menú, pie— también salen en ese idioma.
+- **La interfaz.** Pone el `lang` del `<html>`, elige los textos que la plantilla escribe por su cuenta (los rótulos del menú, «All», la página de error, las etiquetas para lectores de pantalla) y, si no declaras `locale`, deriva el `og:locale` (`en` → `en_US`, `pt-BR` → `pt_BR`).
+
+Al personalizar, tu contenido lo escribes tú en tu idioma: los textos de `site.config.ts` y los Markdown de tu carpeta. Las carpetas de los otros idiomas puedes borrarlas.
+
+Para un idioma que no viene incluido, copia las carpetas `en/` de `src/content/pages/` y `src/content/projects/` con el código de tu idioma (`fr/`, `pt/`…). Si falta la carpeta, el build se detiene y te lo dice.
 
 Si pones un idioma que no está en `src/i18n/`, el build se detiene con instrucciones en vez de publicar un sitio a medio traducir. Añadirlo es copiar un archivo: está explicado en [docs/idiomas.md](docs/idiomas.md), junto con cómo traducir también las URLs.
 
@@ -135,12 +140,12 @@ navegacion:
 nota_pie: 
 
 # ─── Categorías de proyectos ────────────────────────────────────
-# Los identificadores (product, research, systems) son fijos:
-# cambiarlos obliga a tocar también src/content.config.ts.
+# El identificador es lo que escribes en el `category` de cada
+# proyecto. Sin espacios ni tildes. Puedes tener las que quieras.
 categorias:
-  product: Diseño de Producto | Descripción para el SEO de la categoría.
-  research: Investigación UX | Descripción para el SEO de la categoría.
-  systems: Sistemas de Diseño | Descripción para el SEO de la categoría.
+  category-1: Diseño de Producto | Descripción para el SEO de la categoría.
+  category-2: Investigación UX | Descripción para el SEO de la categoría.
+  category-3: Sistemas de Diseño | Descripción para el SEO de la categoría.
 
 # ─── Datos legales (para el aviso legal y la privacidad) ────────
 titular: Tu Nombre Completo
@@ -153,7 +158,7 @@ analytics_script:
 analytics_dominio:
 
 # ─── Contenido de ejemplo ───────────────────────────────────────
-borrar_proyectos_ejemplo: no      # si | no — hay 13 casos ficticios
+borrar_proyectos_ejemplo: no      # si | no — hay 6 proyectos de ejemplo por idioma
 ```
 
 ### Iconos disponibles para las redes
@@ -171,17 +176,19 @@ El correo y el teléfono se añaden solos desde `email` y `telefono`: no hace fa
 | Archivo | Qué contiene |
 |---|---|
 | `site.config.ts` | Todo el formulario de arriba. |
-| `src/content/pages/about.md` | Tu biografía, experiencia y herramientas. |
-| `src/content/pages/services.md` | Los servicios que ofreces. |
-| `src/content/pages/legal-notice.md` | Plantilla legal genérica, con marcadores `[placeholder]`. |
-| `src/content/pages/privacy.md` | Plantilla legal genérica, con marcadores `[placeholder]`. |
-| `src/content/pages/cookies.md` | Plantilla legal genérica, con marcadores `[placeholder]`. |
-| `src/content/pages/terms.md` | Plantilla legal genérica, con marcadores `[placeholder]`. |
-| `src/content/projects/*.md` | 13 casos de estudio ficticios. |
+| `src/content/pages/<idioma>/about.md` | «Page 1»: una página libre en Markdown (biografía, experiencia…). |
+| `src/content/pages/<idioma>/services.md` | «Page 2»: otra página libre en Markdown (servicios, proceso…). |
+| `src/content/pages/<idioma>/legal-notice.md` | Plantilla legal genérica, con marcadores visibles. |
+| `src/content/pages/<idioma>/privacy.md` | Plantilla legal genérica, con marcadores visibles. |
+| `src/content/pages/<idioma>/cookies.md` | Plantilla legal genérica, con marcadores visibles. |
+| `src/content/pages/<idioma>/terms.md` | Plantilla legal genérica, con marcadores visibles. |
+| `src/content/projects/<idioma>/*.md` | 6 proyectos de ejemplo. Añade tantos como quieras. |
+
+`<idioma>` es `en` o `es`, según `lang`. Cada archivo de ejemplo explica en su propio texto cómo se escribe.
 
 **Las cuatro páginas legales son un punto de partida, no asesoramiento legal.** Están escritas en neutro, con marcadores visibles del tipo `[your company]` y un aviso al principio de cada una. Hay que rellenar esos huecos y comprobar qué exige la normativa de tu país antes de publicar.
 
-**El nombre y el correo aparecen dentro del texto de las páginas.** No se sustituyen solos: hay que editarlos (o dejar que `/personalizar` lo haga).
+**El correo aparece dentro del texto de las páginas legales y de «Page 2».** No se sustituye solo: hay que editarlo (o dejar que `/personalizar` lo haga).
 
 ---
 
@@ -189,7 +196,7 @@ El correo y el teléfono se añaden solos desde `email` y `telefono`: no hace fa
 
 1. **Pon tu avatar.** Copia tu foto en `src/assets/` (cuadrada, 512 px o más) y apunta `avatar` a ella. De esa imagen salen también el favicon del navegador y los iconos de iOS y Android: no hay que preparar ningún tamaño a mano.
 2. **Sustituye `public/og/default.png`** (1200×630), que es lo que se ve al compartir el sitio, y **cambia la imagen del hero**. Si alguna imagen es una URL, añade su dominio a `remoteImageHosts` o **el build fallará**.
-3. **Revisa los proyectos de ejemplo**: son ficticios. Bórralos o sustitúyelos siguiendo [docs/proyectos.md](docs/proyectos.md).
+3. **Sustituye los proyectos de ejemplo** por los tuyos, siguiendo [docs/proyectos.md](docs/proyectos.md). Son marcadores: bórralos cuando tengas los tuyos.
 4. **Comprueba que todo va bien:**
 
    ```bash

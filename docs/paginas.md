@@ -1,6 +1,6 @@
 # Páginas estáticas
 
-Son las páginas fijas del sitio: «Acerca de», «Servicios» y las cuatro legales. A diferencia de los proyectos, **una página son dos archivos**.
+Son las páginas fijas del sitio: «Page 1», «Page 2» y las cuatro legales. Su contenido vive en la carpeta de tu idioma, `src/content/pages/en/` o `src/content/pages/es/`, según `lang` en `site.config.ts`. A diferencia de los proyectos, **una página son dos archivos**.
 
 Este es el punto que no se adivina leyendo el código: crear solo el Markdown no publica nada.
 
@@ -10,12 +10,12 @@ Este es el punto que no se adivina leyendo el código: crear solo el Markdown no
 
 | Contenido | Envoltorio | URL |
 |---|---|---|
-| `src/content/pages/about.md` | `src/pages/about.astro` | `/about` |
-| `src/content/pages/services.md` | `src/pages/services.astro` | `/services` |
-| `src/content/pages/legal-notice.md` | `src/pages/legal/legal-notice.astro` | `/legal/legal-notice` |
-| `src/content/pages/privacy.md` | `src/pages/legal/privacy.astro` | `/legal/privacy` |
-| `src/content/pages/cookies.md` | `src/pages/legal/cookies.astro` | `/legal/cookies` |
-| `src/content/pages/terms.md` | `src/pages/legal/terms.astro` | `/legal/terms` |
+| `src/content/pages/<idioma>/about.md` | `src/pages/about.astro` | `/about` |
+| `src/content/pages/<idioma>/services.md` | `src/pages/services.astro` | `/services` |
+| `src/content/pages/<idioma>/legal-notice.md` | `src/pages/legal/legal-notice.astro` | `/legal/legal-notice` |
+| `src/content/pages/<idioma>/privacy.md` | `src/pages/legal/privacy.astro` | `/legal/privacy` |
+| `src/content/pages/<idioma>/cookies.md` | `src/pages/legal/cookies.astro` | `/legal/cookies` |
+| `src/content/pages/<idioma>/terms.md` | `src/pages/legal/terms.astro` | `/legal/terms` |
 
 **Solo editar el texto:** abre el `.md` y escribe. No hace falta nada más.
 
@@ -25,7 +25,7 @@ Este es el punto que no se adivina leyendo el código: crear solo el Markdown no
 
 ### Paso 1 — El contenido
 
-`src/content/pages/contacto.md`
+`src/content/pages/es/contacto.md`
 
 ```yaml
 ---

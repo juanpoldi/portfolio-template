@@ -75,8 +75,8 @@ npx license-checker --summary
 
 ## Contenido de ejemplo
 
-Los 13 casos de estudio, la identidad ficticia y los textos de las páginas
-legales son material de relleno escrito para la plantilla. Se distribuyen bajo la
+Los proyectos y páginas de ejemplo, en inglés y en español, los textos de
+ejemplo de la configuración y las páginas legales son material de relleno escrito para la plantilla. Se distribuyen bajo la
 misma licencia que la plantilla y están pensados para que los borres.
 
 La plantilla **no incluye fotografías de terceros**: las portadas se muestran con

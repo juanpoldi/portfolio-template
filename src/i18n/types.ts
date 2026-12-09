@@ -27,7 +27,7 @@ export interface UiStrings {
   home: {
     /** Texto del primer nivel de las migas de pan. */
     link: string;
-    /** Logotipo de la cabecera y del pie: 'Inicio — Elena Fomo'. */
+    /** Logotipo de la cabecera y del pie: 'Inicio — Tu nombre'. */
     linkLabel: (name: string) => string;
   };
 

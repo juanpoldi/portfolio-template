@@ -13,6 +13,8 @@
  * configuración. Solo datos.
  */
 
+import { exampleText } from './src/i18n/examples';
+
 /** Enlace a un perfil social. El icono debe existir en `@iconify-json/ph`. */
 export interface SocialLink {
   /** Identificador libre, solo para tu referencia: 'linkedin', 'github'… */
@@ -45,8 +47,11 @@ export interface LinkItem {
 
 /** Categoría de proyectos. Alimenta las pestañas de filtro de la home. */
 export interface Category {
-  /** Debe coincidir con el enum `category` de `src/content.config.ts`. */
-  id: 'product' | 'research' | 'systems';
+  /**
+   * Identificador: es lo que escribes en el `category` de cada proyecto y lo
+   * que aparece en la URL al filtrar (`/#category-1`). Sin espacios ni tildes.
+   */
+  id: string;
   /** Nombre visible: 'Product Design'. */
   label: string;
   /** Descripción para el SEO de la página de categoría. */
@@ -165,7 +170,7 @@ export interface SiteConfig {
    * flotante, y está para que pongas lo tuyo: el aviso de copyright, la
    * razón social, un número de registro, una frase de despedida…
    *
-   *   footerNote: '© 2026 Elena Fomo. All rights reserved.'
+   *   footerNote: '© 2026 Your Name. All rights reserved.'
    *
    * Texto plano: no admite HTML ni Markdown, se pinta tal cual. Los saltos
    * de línea sí se respetan, así que puedes escribirlo en varias líneas.
@@ -214,21 +219,34 @@ export interface SiteConfig {
   legal?: { holder?: string; taxId?: string; hostingProvider?: string };
 }
 
+/**
+ * Idioma del portfolio: 'en', 'es'… Ver `lang` más arriba.
+ *
+ * Elige a la vez los textos de la interfaz (`src/i18n/`), la carpeta de
+ * contenido que se publica (`src/content/projects/<idioma>/` y
+ * `src/content/pages/<idioma>/`) y los textos de ejemplo de este archivo.
+ */
+const lang = 'en';
+
+/**
+ * Textos de ejemplo en el idioma de `lang`: «Your Name», «Category 1»,
+ * «Page 1»… Sustituye cada `example.…` por tu propio texto entre comillas.
+ */
+const example = exampleText(lang);
+
 export const site: SiteConfig = {
   url: 'https://juanpol.dev',
   basePath: '/',
-  lang: 'en',
+  lang,
 
-  name: 'Elena Fomo',
-  siteName: 'Elena Fomo',
-  role: 'UX Designer',
-  tagline: 'UX Portfolio',
-  description:
-    'UX designer focused on building digital products that are clear, accessible and purposeful.',
-  homeDescription:
-    'UX designer specialising in digital product design, qualitative research and design systems.',
+  name: example.name,
+  siteName: example.name,
+  role: example.role,
+  tagline: example.tagline,
+  description: example.description,
+  homeDescription: example.homeDescription,
 
-  email: 'hello@elenafomo.com',
+  email: 'hello@example.com',
 
   avatar: 'src/assets/avatar-placeholder.png',
   ogImage: '/og/default.png',
@@ -244,15 +262,15 @@ export const site: SiteConfig = {
   footerNote: undefined,
 
   nav: [
-    { href: '/about', label: 'About', icon: 'ph:user', variant: 'secondary' },
-    { href: '/services', label: 'Services', icon: 'ph:briefcase', variant: 'secondary' },
+    { href: '/about', label: example.pages[0], icon: 'ph:user', variant: 'secondary' },
+    { href: '/services', label: example.pages[1], icon: 'ph:briefcase', variant: 'secondary' },
   ],
 
   legalLinks: [
-    { href: '/legal/legal-notice', label: 'Legal notice' },
-    { href: '/legal/privacy', label: 'Privacy' },
-    { href: '/legal/cookies', label: 'Cookies' },
-    { href: '/legal/terms', label: 'Terms' },
+    { href: '/legal/legal-notice', label: example.links[0] },
+    { href: '/legal/privacy', label: example.links[1] },
+    { href: '/legal/cookies', label: example.links[2] },
+    { href: '/legal/terms', label: example.links[3] },
   ],
 
   /**
@@ -271,38 +289,22 @@ export const site: SiteConfig = {
   socials: [],
 
   hero: {
-    title: 'I design digital experiences built around people',
-    intro:
-      'Specialising in product design, qualitative research and design systems. I help teams build interfaces that are clear, consistent and ready to scale.',
+    title: example.heroTitle,
+    intro: example.heroIntro,
     // Pon aquí tu imagen ('src/assets/mi-foto.jpg') y descríbela en `imageAlt`.
     // Mientras no la definas, la portada muestra un marcador del mismo tamaño.
     image: undefined,
     imageAlt: undefined,
     ctas: [
-      { href: '/about', label: 'About', icon: 'ph:user', variant: 'secondary' },
-      { href: '/services', label: 'Services', icon: 'ph:briefcase', variant: 'secondary' },
+      { href: '/about', label: example.pages[0], icon: 'ph:user', variant: 'secondary' },
+      { href: '/services', label: example.pages[1], icon: 'ph:briefcase', variant: 'secondary' },
     ],
   },
 
   categories: [
-    {
-      id: 'product',
-      label: 'Product Design',
-      description:
-        'Digital product design case studies: flows, interfaces and design decisions driven by business goals.',
-    },
-    {
-      id: 'research',
-      label: 'UX Research',
-      description:
-        'Qualitative research with users: interviews, usability testing, ethnography and journey maps.',
-    },
-    {
-      id: 'systems',
-      label: 'Design Systems',
-      description:
-        'Design systems, component libraries and tokens: consistency and scale for product teams.',
-    },
+    { id: 'category-1', ...example.categories[0] },
+    { id: 'category-2', ...example.categories[1] },
+    { id: 'category-3', ...example.categories[2] },
   ],
 
   seo: {
