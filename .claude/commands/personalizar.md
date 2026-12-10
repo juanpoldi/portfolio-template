@@ -8,6 +8,8 @@ Personaliza este portfolio de Astro sustituyendo los datos de ejemplo por los de
 
 Datos recibidos: $ARGUMENTS
 
+El formulario de `PERSONALIZAR.md` está en inglés y en español: las claves pueden llegar en cualquiera de los dos idiomas (`domain` = `dominio`, `base_path` = `subruta`, `name` = `nombre`, `language` = `idioma`, `socials` = `redes`…). Trátalas como equivalentes y responde en el idioma en que te escriban.
+
 ## 1. Reunir los datos
 
 Si `$ARGUMENTS` trae el formulario, úsalo. Si viene vacío, lee `PERSONALIZAR.md` y comprueba si ya está relleno.

@@ -1,3 +1,23 @@
+# Your own images
+
+Your images go here: the avatar, the hero image and the project covers you
+don't load from a URL. Astro optimizes them at build time (format, size and
+densities), which it doesn't do with the ones in `public/`.
+
+To use one, write its path in `site.config.ts`:
+
+```ts
+avatar: 'src/assets/avatar.jpg',
+```
+
+The avatar should be square and 512 px or larger: the favicon and the mobile
+icons are generated from that same image.
+
+This file exists so the folder is kept in the repository even when it's
+empty. You can delete it once you add your first image.
+
+---
+
 # Imágenes propias
 
 Aquí van tus imágenes: el avatar, la del hero y las portadas de los proyectos
