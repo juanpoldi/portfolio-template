@@ -35,7 +35,7 @@ const localImages = import.meta.glob<{ default: ImageMetadata }>(
  * la compilación con un mensaje que dice qué falta.
  *
  * `field` solo sirve para ese mensaje: identifica de dónde salió la
- * referencia ('site.config.ts → avatar', 'portada de "onboarding-saas"'…).
+ * referencia ('site.config.ts → avatar', 'portada de "identidad-festival"'…).
  */
 export function resolveImage(reference: string, field: string): ImageMetadata | string {
   if (/^https?:\/\//.test(reference)) return reference;

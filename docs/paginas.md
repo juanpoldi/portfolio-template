@@ -30,7 +30,7 @@ Este es el punto que no se adivina leyendo el código: crear solo el Markdown no
 ```yaml
 ---
 title: Contacto
-description: Escríbeme para hablar de tu proyecto de diseño.
+description: Escríbeme para hablar de tu próximo proyecto.
 pageType: ContactPage
 updated: 2025-03-14
 ---

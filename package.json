@@ -2,7 +2,7 @@
   "name": "portfolio-template",
   "type": "module",
   "version": "0.0.1",
-  "description": "Plantilla de portfolio personal para mostrar tu trabajo, sea cual sea tu oficio. Construida con Astro.",
+  "description": "Plantilla de portfolio para diseñadores, creativos y creadores de contenido. Construida con Astro.",
   "author": "Juanpol (https://www.juanpol.dev)",
   "license": "SEE LICENSE IN LICENSE.md",
   "private": true,

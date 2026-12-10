@@ -1,6 +1,6 @@
 # Portfolio Template
 
-Plantilla de portfolio personal construida con [Astro](https://astro.build), para cualquier persona que quiera mostrar su trabajo: diseño, desarrollo, fotografía, ilustración, arquitectura, escritura, consultoría… Sitio estático, accesible y orientado a contenido, con los proyectos gestionados como colecciones de Markdown, modo claro/oscuro y SEO listo para producción.
+Plantilla de portfolio construida con [Astro](https://astro.build) para diseñadores, creativos y creadores de contenido: diseño gráfico, ilustración, fotografía, vídeo, motion, escritura… Sitio estático, accesible y orientado a contenido, con los proyectos gestionados como colecciones de Markdown, modo claro/oscuro y SEO listo para producción.
 
 ## 🚀 Empezar
 
@@ -69,13 +69,13 @@ Crea un Markdown en la carpeta de tu idioma: `src/content/projects/en/` o `src/c
 
 ```markdown
 ---
-title: Rediseño del checkout
-description: Cómo redujimos el abandono del carrito un 23 %.
+title: Identidad visual para un festival
+description: Logotipo, cartelería y piezas para redes de la edición 2026.
 category: category-1       # uno de los ids de `categories` en site.config.ts
 cover: /images/portada.jpg
-coverAlt: Persona comprando desde el móvil
+coverAlt: Carteles del festival en una pared
 date: 2026-01-15
-tags: [checkout, ecommerce]
+tags: [identidad, cartelería]
 ---
 
 Contenido del proyecto…

@@ -12,7 +12,7 @@ src/content/projects/es/mi-proyecto.md
 
 **El nombre del archivo es la URL.** `mi-proyecto.md` se publica en `/projects/mi-proyecto`. Si lo renombras después de publicarlo, la URL antigua deja de existir y pierdes su posicionamiento.
 
-Usa minúsculas, guiones y sin acentos: `rediseno-checkout.md`, no `Rediseño Checkout.md`.
+Usa minúsculas, guiones y sin acentos: `identidad-festival.md`, no `Identidad Festival.md`.
 
 ### Subcarpetas
 
@@ -44,11 +44,11 @@ El que gana el slug base es el menos anidado, así que archivar un proyecto viej
 
 ```yaml
 ---
-title: Rediseño del checkout
-description: Cómo reducimos el abandono del carrito un 23 % simplificando el proceso de pago a dos pasos.
+title: Identidad visual para un festival
+description: Logotipo, cartelería y piezas para redes de la edición 2026 de un festival de música.
 category: category-1
-cover: src/assets/checkout-portada.jpg
-coverAlt: Persona comprando desde el móvil con la pantalla de pago abierta
+cover: src/assets/festival-portada.jpg
+coverAlt: Carteles del festival pegados en una pared de ladrillo
 date: 2025-03-14
 ---
 ```
@@ -79,8 +79,8 @@ que lo escribas tú.
 
 ```yaml
 updated: 2025-06-01          # fecha de la última revisión
-tags: [checkout, ecommerce]  # temas del proyecto; aparecen en el RSS
-slug: rediseno-checkout      # URL propia, distinta del nombre del archivo
+tags: [identidad, cartelería]  # temas del proyecto; aparecen en el RSS
+slug: festival-2026           # URL propia, distinta del nombre del archivo
 draft: true                  # ver más abajo
 seoTitle: Título alternativo solo para Google
 seoDescription: Descripción alternativa solo para buscadores y redes
@@ -116,7 +116,7 @@ cover: /images/mi-proyecto/portada.jpg
 
 Las locales funcionan, pero Astro no las optimiza: guárdalas ya comprimidas y a un tamaño razonable (1200 px de ancho basta).
 
-**Escribir un buen `coverAlt`.** Describe lo que se ve, no lo que significa. «Persona comprando desde el móvil con la pantalla de pago abierta», no «Imagen del proyecto de checkout» ni «Portada».
+**Escribir un buen `coverAlt`.** Describe lo que se ve, no lo que significa. «Carteles del festival pegados en una pared de ladrillo», no «Imagen del proyecto del festival» ni «Portada».
 
 **`ogImage` aparte.** La portada se recorta a 4:3, pero las redes sociales usan 1200×630. Si no defines `ogImage`, se comparte la portada y se recortará mal. Para los proyectos que quieras difundir, añade una imagen 1200×630.
 
@@ -140,7 +140,7 @@ Qué queríamos conseguir, con una cifra si la hay.
 1. Qué hiciste primero
 2. Y después
 
-> Una cita del cliente o de una persona usuaria.
+> Una cita de un cliente o colaborador.
 
 ```js
 // Los bloques de código se resaltan solos
