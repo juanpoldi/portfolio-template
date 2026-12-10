@@ -5,7 +5,7 @@
  * Todo lo demás (canonical, Open Graph, sitemap, RSS, robots.txt, navegación,
  * textos del hero y datos estructurados) se deriva de aquí.
  *
- * Para rellenarlo de forma guiada, consulta PERSONALIZAR.md.
+ * Para rellenarlo de forma guiada, consulta CUSTOMIZE.es.md (en inglés, CUSTOMIZE.md).
  *
  * IMPORTANTE: este archivo lo importa `astro.config.ts`, que se ejecuta antes
  * de que exista el entorno de Astro. No añadas aquí imports de `astro:*`,

@@ -1,6 +1,6 @@
 ---
 description: Personaliza el portfolio con tus datos (dominio, nombre, correo, redes, hero, SEO)
-argument-hint: "[pega el formulario de PERSONALIZAR.md, o nada para rellenarlo juntos]"
+argument-hint: "[pega el formulario de CUSTOMIZE.md o CUSTOMIZE.es.md, o nada para rellenarlo juntos]"
 allowed-tools: Read, Edit, Write, Glob, Grep, Bash(npm run build), Bash(npx astro check)
 ---
 
@@ -8,18 +8,18 @@ Personaliza este portfolio de Astro sustituyendo los datos de ejemplo por los de
 
 Datos recibidos: $ARGUMENTS
 
-El formulario de `PERSONALIZAR.md` está en inglés y en español: las claves pueden llegar en cualquiera de los dos idiomas (`domain` = `dominio`, `base_path` = `subruta`, `name` = `nombre`, `language` = `idioma`, `socials` = `redes`…). Trátalas como equivalentes y responde en el idioma en que te escriban.
+El formulario está en inglés (`CUSTOMIZE.md`) y en español (`CUSTOMIZE.es.md`): las claves pueden llegar en cualquiera de los dos idiomas (`domain` = `dominio`, `base_path` = `subruta`, `name` = `nombre`, `language` = `idioma`, `socials` = `redes`…). Trátalas como equivalentes y responde en el idioma en que te escriban.
 
 ## 1. Reunir los datos
 
-Si `$ARGUMENTS` trae el formulario, úsalo. Si viene vacío, lee `PERSONALIZAR.md` y comprueba si ya está relleno.
+Si `$ARGUMENTS` trae el formulario, úsalo. Si viene vacío, lee `CUSTOMIZE.md` y `CUSTOMIZE.es.md` y comprueba si alguno ya está relleno.
 
 Si faltan datos **obligatorios** (`dominio`, `nombre`, `email`), pregúntalos **todos de una vez**, nunca de uno en uno. Si no viene `subruta`, asume `/` (la raíz del dominio); si no viene `idioma`, deja el que ya trae la configuración. El resto tiene valores razonables por defecto: no bloquees la ejecución por ellos.
 
 ## 2. Validar antes de escribir
 
 - `dominio` empieza por `https://`, sin barra final y **sin subcarpeta**: la subcarpeta va aparte, en `subruta` → `basePath`. Si alguien pone `https://x.com/portfolio` en `dominio`, repártelo (`url: 'https://x.com'`, `basePath: '/portfolio'`) y dilo.
-- `idioma` tiene que estar registrado en `src/i18n/` (de serie, `en` y `es`). Si piden otro, **no lo inventes a medias**: avisa de que hay que añadirlo siguiendo `docs/idiomas.md`, porque un idioma sin traducir detiene el build.
+- `idioma` tiene que estar registrado en `src/i18n/` (de serie, `en` y `es`). Si piden otro, **no lo inventes a medias**: avisa de que hay que añadirlo siguiendo `docs/languages.md` (en español, `docs/languages.es.md`), porque un idioma sin traducir detiene el build.
 - `nota_pie` es texto plano: sin HTML ni Markdown.
 - `email` contiene `@`.
 - Los iconos de redes existen en `@iconify-json/ph`. Los logos llevan sufijo `-logo`: `ph:linkedin-logo`, no `ph:linkedin`. Un icono inexistente **rompe el build**.
@@ -64,14 +64,14 @@ Las páginas están en la carpeta del idioma de `lang`: `src/content/pages/<idio
 
 Los 6 archivos de `src/content/projects/<idioma>/` son proyectos de ejemplo («Project 1»…) que explican cómo se escribe uno.
 
-- Si `borrar_proyectos_ejemplo: si`, bórralos y avisa de que la home quedará vacía hasta que publiquen el primero (`docs/proyectos.md` explica cómo).
+- Si `borrar_proyectos_ejemplo: si`, bórralos y avisa de que la home quedará vacía hasta que publiquen el primero (`docs/projects.md` y `docs/projects.es.md` explican cómo).
 - Si no, déjalos **intactos** y recuérdales que son de ejemplo.
 
 **Nunca los reescribas por tu cuenta**: inventar proyectos atribuidos a una persona real no es aceptable.
 
 ## 6. README
 
-Revisa que la sección «Configuración» y el árbol de estructura siguen siendo correctos tras los cambios. Actualiza solo lo que haya quedado desfasado.
+Revisa en `README.md` y `README.es.md` que la sección de configuración y el árbol de estructura siguen siendo correctos tras los cambios. Actualiza solo lo que haya quedado desfasado.
 
 ## 7. Comprobar
 

@@ -262,7 +262,7 @@ el Sitio que publiques. El resultado de usar la Plantilla es tuyo por completo.
 ## 6. Componentes de terceros
 
 La Plantilla incorpora software y tipografías de terceros que se rigen por sus
-propias licencias, no por esta. Están relacionados en [THIRD-PARTY.md](THIRD-PARTY.md)
+propias licencias, no por esta. Están relacionados en [THIRD-PARTY.es.md](THIRD-PARTY.es.md)
 y sus condiciones prevalecen sobre este documento en lo que a ellos respecta.
 
 ## 7. Vigencia y terminación

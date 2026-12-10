@@ -1,0 +1,121 @@
+# Languages
+
+**English** · [Español](languages.es.md)
+
+The template comes in English and includes Spanish, sample content included. Nothing
+language-related is written inside the components: it all comes from `site.config.ts`,
+`src/i18n/` and each language's content folder.
+
+---
+
+## 1. The only field that decides the language
+
+```ts
+// site.config.ts
+const lang = 'en';
+```
+
+That value does five things:
+
+| What | Where you see it |
+|---|---|
+| The document attribute | `<html lang="en">` |
+| The text the template writes | menu, "All", 404 page, screen reader labels |
+| The Open Graph `og:locale` | derived from `lang` if you don't declare `locale` |
+| The content that gets published | `src/content/pages/<language>/` and `src/content/projects/<language>/` |
+| The configuration's sample text | "Your Name" / "Tu nombre", "Category 1" / "Categoría 1"… (`src/i18n/examples.ts`) |
+
+It accepts regional codes: `es-MX`, `pt-BR`, `en-GB`. The text uses the base language
+(`es-MX` uses Spanish), so you don't need one file per region.
+
+## 2. `lang` and `locale`
+
+`locale` is the format Open Graph tags expect (`en_US`, `es_ES`) and it's
+**optional**. If you don't declare it, it's derived from `lang`:
+
+```
+'en'     → en_US
+'es'     → es_ES
+'pt-BR'  → pt_BR
+'en-GB'  → en_GB
+```
+
+Only declare it if you want a different country than the one the template assumes — for
+example `const lang = 'es'` with `locale: 'es_AR'`.
+
+## 3. What `lang` translates and what it doesn't
+
+**`lang` translates:** the labels the template adds on its own. They live in
+`src/i18n/` and aren't edited from the configuration.
+
+**You write, in your language:**
+
+- `site.config.ts`: `name`, `role`, `tagline`, `description`, `homeDescription`, the
+  `nav` and `legalLinks` labels, the whole `hero` block, the `label` and
+  `description` of `categories`, and `footerNote`. They come with sample text
+  (`example.…`) in the `lang` language: replace it with your own.
+- `src/content/pages/<language>/*.md`: the six pages.
+- `src/content/projects/<language>/*.md`: the projects, as many as you want.
+
+You can delete the folders for the languages you don't use.
+
+## 4. Adding a language
+
+If you set a `lang` that isn't registered, **the build stops** with a message
+explaining what to do. That's on purpose: better not to publish than to publish half-translated.
+
+It takes four steps:
+
+1. Copy `src/i18n/en.ts` to `src/i18n/<code>.ts` (for example `fr.ts`) and translate the
+   values. Don't change the keys or the `${…}` inside them: they're the slots where the
+   template inserts the name, the title or the number.
+
+2. Register it in `src/i18n/index.ts`:
+
+   ```ts
+   import { fr } from './fr';
+
+   const translations: Record<string, UiStrings> = {
+     en,
+     es,
+     fr,        // ← new
+   };
+   ```
+
+3. Copy the `src/content/pages/en/` and `src/content/projects/en/` folders as
+   `fr/` and write your content there. Without them, the build stops too.
+
+4. Set `const lang = 'fr';` in `site.config.ts` and restart `npm run dev`.
+
+The text contract is in `src/i18n/types.ts`, documented key by key. If
+you forget one, TypeScript warns you: `npx astro check`.
+
+## 5. Translating the URLs too
+
+The template's routes are files, so you translate them by renaming them. To change
+`/about` to `/sobre-mi`:
+
+1. Rename `src/pages/about.astro` → `src/pages/sobre-mi.astro`.
+2. Rename `src/content/pages/es/about.md` → `src/content/pages/es/sobre-mi.md`
+   (the file name is the key the page is looked up by).
+3. Open the renamed `.astro` and change the `getEntry` so it points to the new
+   key.
+4. Change the `href` in `site.config.ts` (`nav`, `legalLinks`, `hero.ctas`).
+5. Change the route in the `pageRoutes` map in `astro.config.ts`, which the sitemap
+   filter uses.
+
+Projects are simpler: **the file name in `src/content/projects/<language>/` is the
+URL slug**, and the route is built in a single place (`src/lib/projects.ts`). If you
+want `/proyectos/` instead of `/projects/`, rename the `src/pages/projects/` folder and
+change that line.
+
+> After renaming routes, build (`npm run build`) and check there are no broken
+> links left: the build doesn't warn you about an `href` pointing to a route that no longer exists.
+
+## 6. One language per site
+
+The template publishes **one language**. There are no per-language routes (`/en/`, `/es/`) or switcher.
+If you need a bilingual portfolio, the sensible option is to publish the same
+repository twice with different `lang` and `basePath`, or to set up Astro's i18n, which is an
+architecture change, not a configuration tweak.
+
