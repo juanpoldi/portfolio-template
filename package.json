@@ -1,7 +1,7 @@
 {
   "name": "portfolio-template",
   "type": "module",
-  "version": "0.0.1",
+  "version": "0.2.0",
   "description": "A portfolio template for designers, creatives and content creators, built with Astro.",
   "author": "Juanpol (https://www.juanpol.dev)",
   "license": "SEE LICENSE IN LICENSE.md",

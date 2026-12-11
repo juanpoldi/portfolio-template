@@ -22,6 +22,7 @@ To make it yours, edit **`site.config.ts`**: it is the only file with your detai
 | [docs/pages.md](docs/pages.md) | Create or edit static pages. |
 | [docs/languages.md](docs/languages.md) | Change the language or add a new one. |
 | [docs/seo.md](docs/seo.md) | How SEO works for each URL. |
+| [CHANGELOG.md](CHANGELOG.md) | What changes in each version and how to update. |
 
 Every guide has a Spanish version: the same name ending in `.es.md`.
 

@@ -22,6 +22,7 @@ Para hacerlo tuyo, edita **`site.config.ts`** — es el único archivo con tus d
 | [docs/pages.es.md](docs/pages.es.md) | Crear o editar páginas estáticas. |
 | [docs/languages.es.md](docs/languages.es.md) | Cambiar el idioma o añadir uno nuevo. |
 | [docs/seo.es.md](docs/seo.es.md) | Cómo funciona el SEO de cada URL. |
+| [CHANGELOG.es.md](CHANGELOG.es.md) | Qué cambia en cada versión y cómo actualizar. |
 
 Cada guía tiene su versión en inglés: el mismo nombre sin el `.es`.
 
