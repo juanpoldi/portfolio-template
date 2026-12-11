@@ -109,7 +109,7 @@ The template ships in English. The language is changed with one field, `lang`, w
 
 ## 📦 Requirements
 
-- Node.js `>= 22.12.0`
+- Node.js `>= 22.23.4`
 
 ## 📄 License
 

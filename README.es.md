@@ -109,7 +109,7 @@ La plantilla viene en inglés. El idioma se cambia con un campo, `lang`, que eli
 
 ## 📦 Requisitos
 
-- Node.js `>= 22.12.0`
+- Node.js `>= 22.23.4`
 
 ## 📄 Licencia
 
