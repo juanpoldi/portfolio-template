@@ -4,14 +4,38 @@
     {
       "name": "portfolio-template",
       "runtimeExecutable": "npx",
-      "runtimeArgs": ["astro", "preview", "--port", "4330"],
+      "runtimeArgs": [
+        "astro",
+        "preview",
+        "--port",
+        "4330"
+      ],
       "port": 4330
     },
     {
       "name": "portfolio-template-dev",
       "runtimeExecutable": "npx",
-      "runtimeArgs": ["astro", "dev", "--port", "4331"],
+      "runtimeArgs": [
+        "astro",
+        "dev",
+        "--port",
+        "4331"
+      ],
       "port": 4331
+    },
+    {
+      "name": "landing-temp",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "../portfolio-landing",
+        "run",
+        "dev",
+        "--",
+        "--port",
+        "4340"
+      ],
+      "port": 4340
     }
   ]
 }
