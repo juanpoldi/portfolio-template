@@ -292,4 +292,13 @@ const jsonLd = {
 {twitterHandle && <meta name="twitter:site" content={twitterHandle} />}
 {twitterHandle && <meta name="twitter:creator" content={twitterHandle} />}
 
-<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} is:inline />
+{/*
+  Se escapa `<` como <: el JSON-LD lleva títulos y descripciones del
+  frontmatter, y un `</script>` en ellos cerraría el bloque antes de tiempo.
+  El JSON resultante es idéntico al interpretarlo.
+*/}
+<script
+  type="application/ld+json"
+  set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')}
+  is:inline
+/>
